@@ -1,0 +1,21 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme inline {
+  --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --color-obsidian: #121214;
+  --color-surface: #1A1A1E;
+  --color-surface-elevated: #222227;
+  --color-purple-brand: #9553FF;
+  --color-purple-vivid: #8942FF;
+  --color-cream: #F3DEC8;
+  --color-cream-hover: #F8E8D7;
+}
+
+@layer base {
+  body {
+    background-color: #121214;
+    color: #ffffff;
+  }
+}

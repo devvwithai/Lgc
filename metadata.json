@@ -1,0 +1,6 @@
+{
+  "name": "Innotec",
+  "description": "Your partner for comprehensive IT solutions — custom software development, cloud computing, cybersecurity, and AI integration.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

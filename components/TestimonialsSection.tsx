@@ -1,0 +1,183 @@
+'use client';
+
+import React, { useState } from 'react';
+import Image, { StaticImageData } from 'next/image';
+import { motion, AnimatePresence } from 'motion/react';
+import { ArrowLeft, ArrowRight, Quote } from 'lucide-react';
+import womanPortrait from '@/src/assets/images/collaborate_woman_laptop_1797115315964.jpg';
+import heroPortrait from '@/src/assets/images/hero_man_laptop_1797115314640.jpg';
+import footerMan from '@/src/assets/images/footer_man_pointing_1797115318162.jpg';
+import teamOffice from '@/src/assets/images/team_office_meeting_1797115315052.jpg';
+
+interface Testimonial {
+  quote: string;
+  name: string;
+  role: string;
+  accent: 'purple' | 'cream';
+  avatar: StaticImageData;
+  avatarPos: string;
+}
+
+const testimonialPages: Testimonial[][] = [
+  [
+    {
+      quote:
+        'Working with Innotec was a game-changer for my e-commerce business. Their team understood our challenges and delivered a revamped website that not only looks fantastic but also performs exceptionally well.',
+      name: 'Sandra M.',
+      role: 'E-Commerce Entrepreneur',
+      accent: 'purple',
+      avatar: womanPortrait,
+      avatarPos: 'object-top',
+    },
+    {
+      quote:
+        "Innotec exceeded our expectations in every aspect. The team's commitment to quality and efficiency is commendable, making them our go-to partner for future projects.",
+      name: 'John K.',
+      role: 'Tech Startup Founder',
+      accent: 'cream',
+      avatar: heroPortrait,
+      avatarPos: 'object-top',
+    },
+    {
+      quote:
+        'Their tailored software solutions have brought about a remarkable improvement in efficiency and productivity. The Innotec team is not just a service provider; they are true partners invested in our success.',
+      name: 'Emily T.',
+      role: 'Corporate IT Manager',
+      accent: 'purple',
+      avatar: teamOffice,
+      avatarPos: 'object-center',
+    },
+  ],
+  [
+    {
+      quote:
+        'Migrating our multi-region ledger to the cloud with zero downtime felt impossible until Innotec stepped in. Their engineers communicated clearly every single sprint.',
+      name: 'Marcus V.',
+      role: 'VP of Engineering, FinPulse',
+      accent: 'cream',
+      avatar: footerMan,
+      avatarPos: 'object-top',
+    },
+    {
+      quote:
+        'From security audits to automated CI/CD deployment pipelines, Innotec elevated our entire engineering organization within two quarters.',
+      name: 'Priya S.',
+      role: 'Chief Information Officer',
+      accent: 'purple',
+      avatar: womanPortrait,
+      avatarPos: 'object-top',
+    },
+    {
+      quote:
+        'Their AI workflow automation trimmed our manual order exception handling by more than half while giving operations teams crystal-clear visibility.',
+      name: 'Daniel R.',
+      role: 'Operations Director',
+      accent: 'cream',
+      avatar: heroPortrait,
+      avatarPos: 'object-top',
+    },
+  ],
+];
+
+export default function TestimonialsSection() {
+  const [page, setPage] = useState(0);
+
+  const handlePrev = () => {
+    setPage((prev) => (prev === 0 ? testimonialPages.length - 1 : prev - 1));
+  };
+
+  const handleNext = () => {
+    setPage((prev) => (prev === testimonialPages.length - 1 ? 0 : prev + 1));
+  };
+
+  return (
+    <section id="testimonials" className="relative py-16 md:py-24">
+      <div className="max-w-[1200px] mx-auto px-5 md:px-8">
+        {/* Header Row */}
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+          <h2 className="font-display font-bold uppercase tracking-tight leading-[1.1] text-2xl sm:text-3xl lg:text-[34px] text-white">
+            HERE IS WHAT OUR
+            <br />
+            CLIENTS HAVE TO SAY
+          </h2>
+
+          <div className="flex items-center gap-3 shrink-0">
+            <button
+              type="button"
+              onClick={handlePrev}
+              aria-label="Previous testimonials"
+              className="w-11 h-11 rounded-full border border-white/20 hover:border-white/50 text-white/60 hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+            >
+              <ArrowLeft className="w-4 h-4" />
+            </button>
+            <button
+              type="button"
+              onClick={handleNext}
+              aria-label="Next testimonials"
+              className="w-11 h-11 rounded-full border border-[#9553FF] text-[#9553FF] hover:bg-[#9553FF] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+            >
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+
+        {/* 3 Dark Glassmorphic Testimonial Cards */}
+        <div className="mt-10">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={page}
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -14 }}
+              transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+              className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6"
+            >
+              {testimonialPages[page].map((item) => (
+                <article
+                  key={item.name}
+                  className="rounded-[24px] bg-[#1B1B1F] border border-white/[0.06] p-7 flex flex-col justify-between min-h-[290px] hover:border-white/15 transition-colors"
+                >
+                  <div>
+                    <Quote
+                      className={`w-10 h-10 mb-5 rotate-180 ${
+                        item.accent === 'purple'
+                          ? 'text-[#9553FF]'
+                          : 'text-[#F3DEC8]'
+                      }`}
+                      fill="currentColor"
+                      aria-hidden="true"
+                    />
+                    <p className="text-xs sm:text-[13px] leading-[1.7] text-white/75">
+                      &ldquo;{item.quote}&rdquo;
+                    </p>
+                  </div>
+
+                  <div className="mt-7 pt-5 border-t border-white/[0.06] flex items-center gap-3.5">
+                    <div className="relative w-11 h-11 rounded-full overflow-hidden ring-2 ring-white/10 shrink-0">
+                      <Image
+                        src={item.avatar}
+                        alt={item.name}
+                        fill
+                        referrerPolicy="no-referrer"
+                        sizes="44px"
+                        className={`object-cover ${item.avatarPos}`}
+                      />
+                    </div>
+                    <div>
+                      <div className="font-display font-bold text-sm text-white">
+                        {item.name}
+                      </div>
+                      <div className="text-[11px] text-white/50 mt-0.5">
+                        {item.role}
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </motion.div>
+          </AnimatePresence>
+        </div>
+      </div>
+    </section>
+  );
+}
