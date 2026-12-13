@@ -13,78 +13,78 @@ interface FaqItem {
 const leftFaqs: FaqItem[] = [
   {
     id: 'uptime',
-    question: 'What server uptime guarantee does Legacy Cloud provide?',
+    question: 'Will my server actually stay online?',
     answer:
-      'Legacy Cloud backs all VPS Hosting, VDS, Dedicated Servers, Game Servers, and Bot Hosting nodes with a 99.99% network uptime SLA—powered by redundant Tier-III data centers, dual power feeds, and multi-homed BGP routing.',
+      'Yep! We back every VPS, VDS, Dedicated Server, Game Server, and Bot Hosting plan with a 99.99% uptime promise. Our machines sit in top-tier data centers with backup power and fast multi-route networks so your world or app stays live.',
   },
   {
     id: 'ddos',
-    question: 'Is DDoS protection included with every server?',
+    question: 'Is DDoS protection included for free?',
     answer:
-      'Yes. Every server includes always-on enterprise L3, L4, and L7 DDoS protection at no additional cost, automatically scrubbing volumetric floods and game-specific attacks without adding noticeable latency.',
+      'Yes—every single server comes with always-on DDoS protection at zero extra cost. It filters out both huge network floods and game-specific attacks automatically without messing up your ping.',
   },
   {
     id: 'setup-time',
-    question: 'How fast is server setup time after I order?',
+    question: 'How long does setup take after I order?',
     answer:
-      'VPS Hosting, Game Servers, Bot Hosting, Web Hosting, and Domain registrations are deployed automatically within 60 seconds of checkout. Custom bare-metal Dedicated and AI Servers are typically provisioned within 1 to 4 hours.',
+      'VPS Hosting, Game Servers, Bot Hosting, Web Hosting, and Domains go live automatically in about 60 seconds. Custom bare-metal Dedicated and AI Servers are usually ready within 1 to 4 hours.',
   },
   {
     id: 'domains',
-    question: 'Can I register domains and manage DNS with Legacy Cloud?',
+    question: 'Can I grab a domain and set up DNS here too?',
     answer:
-      'Absolutely. We offer instant domain registration, seamless transfers, free automated SSL certificates, WHOIS privacy where supported, and high-speed anycast DNS directly inside your Legacy Cloud control panel.',
+      'For sure! You can register a brand-new domain or transfer one you already own right inside your Legacy Cloud dashboard—complete with free SSL certificates and fast DNS management.',
   },
   {
     id: 'minecraft-lavalink',
-    question: 'Do you support Minecraft, FiveM, and Lavalink hosting?',
+    question: 'Do you support Minecraft, FiveM, and Lavalink?',
     answer:
-      'Yes! Our Game Server plans feature one-click installers for Minecraft (Paper, Forge, Fabric, Purpur), FiveM, and Rust, while our Bot Hosting includes optimized 24/7 Lavalink audio nodes alongside Node.js, Python, and Java runtimes.',
+      '100%! Our Game Servers have 1-click installers for Minecraft (Paper, Forge, Fabric, Purpur), FiveM, and Rust. And our Bot Hosting supports 24/7 Lavalink music nodes along with Node.js, Python, and Java.',
   },
   {
     id: 'vps-vs-vds',
-    question: 'What is the difference between VPS, VDS, and Dedicated Servers?',
+    question: "What's the difference between VPS, VDS, and Dedicated?",
     answer:
-      'VPS Hosting provides high-speed virtualized resources on NVMe host nodes, VDS gives you dedicated CPU threads for consistent throughput, and Dedicated Servers deliver 100% single-tenant bare-metal hardware for maximum power.',
+      'A VPS is great for everyday apps, bots, and sites on fast shared CPUs. A VDS gives you your own dedicated CPU threads for steady speed, and a Dedicated Server hands you the whole physical machine.',
   },
 ];
 
 const rightFaqs: FaqItem[] = [
   {
     id: 'upgrades',
-    question: 'Can I upgrade my RAM, CPU, or NVMe storage anytime?',
+    question: 'Can I upgrade my RAM or storage later?',
     answer:
-      'Yes. You can instantly scale your VPS, Game Server, Bot Hosting, or Web Hosting resources up or down right from your Legacy Cloud dashboard with zero data loss and minimal interruption.',
+      'Anytime! You can bump up your RAM, CPU, or NVMe storage straight from your panel in a few clicks—no wiping your world, no losing files, and barely any downtime.',
   },
   {
     id: 'ai-servers',
-    question: 'Do you offer GPU-accelerated AI servers?',
+    question: 'Do you have GPU servers for AI projects?',
     answer:
-      'Yes. Legacy Cloud provides dedicated AI servers equipped with high-VRAM GPUs, Gen4 NVMe arrays, and pre-configured CUDA environments built for model training, inference APIs, and production LLM workloads.',
+      'Yes! We offer dedicated GPU AI servers loaded with high-VRAM cards, fast NVMe drives, and ready-to-go CUDA setups—great for running LLMs, image models, or training runs.',
   },
   {
     id: 'locations',
-    question: 'Where are Legacy Cloud data centers located?',
+    question: 'Where are your server locations?',
     answer:
-      'We operate low-latency edge data centers across North America, Europe, and Asia-Pacific so your players, bots, APIs, and website visitors always connect over the shortest possible network path.',
+      'We have low-ping locations across North America, Europe, and Asia-Pacific so your friends, players, and visitors always connect to a server close to them.',
   },
   {
     id: 'backups',
-    question: 'Are automated backups included for my servers and websites?',
+    question: 'Are backups included in case something breaks?',
     answer:
-      'All Game Servers, Bot Hosting, Web Hosting, and VPS plans support scheduled off-site automated backups and one-click restore points so your worlds, databases, and configs stay safe.',
+      'Yep! Game Servers, Bot Hosting, Web Hosting, and VPS plans all let you schedule automatic backups and roll back in one click if a bad plugin or update breaks things.',
   },
   {
     id: 'migrations',
-    question: 'Can Legacy Cloud help migrate my existing servers or sites?',
+    question: 'Can you help move my server from another host?',
     answer:
-      'Of course. Our 24/7 migration specialists transfer your existing Minecraft worlds, Discord bots, websites, domains, and VPS workloads over to Legacy Cloud with near-zero downtime.',
+      'Happy to! Just open a ticket or hop in our Discord, and our team will help move your Minecraft world, Discord bot, website, or VPS over to Legacy Cloud with almost zero downtime.',
   },
   {
     id: 'support',
-    question: 'How do I reach Legacy Cloud technical support?',
+    question: 'How fast can I get help if I run into an issue?',
     answer:
-      'Our in-house systems engineers are online 24/7/365 through live ticket support, our Discord community, and priority SLA channels for Dedicated Server and enterprise hosting customers.',
+      'Our team is around 24/7 on live tickets and Discord. You will always talk to a real human who knows hosting inside and out—never a frustrating bot loop.',
   },
 ];
 
@@ -155,13 +155,13 @@ export default function FaqSection() {
           className="text-center"
         >
           <span className="inline-block rounded-full bg-[#F3DEC8] text-[#141414] text-xs font-semibold px-6 py-2">
-            Have a Question?
+            Got Questions?
           </span>
 
           <h2 className="mt-4 sm:mt-5 font-display font-bold uppercase tracking-tight leading-[1.12] text-2xl sm:text-3xl md:text-4xl text-white">
             FREQUENTLY ASKED
             <br />
-            QUESTION
+            QUESTIONS
           </h2>
         </motion.div>
 

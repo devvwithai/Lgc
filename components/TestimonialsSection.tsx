@@ -22,27 +22,27 @@ const testimonialPages: Testimonial[][] = [
   [
     {
       quote:
-        'Moving our 800-player Minecraft network to Legacy Cloud Game Servers was night and day. Zero TPS drops, instant modpack deploys, and their DDoS protection absorbed a huge attack without a single player disconnecting.',
+        'Moving our 800-player Minecraft SMP over to Legacy Cloud was a total game-changer. Zero TPS drops, super quick modpack installs, and their DDoS shield tanked a massive attack without kicking a single player.',
       name: 'Marcus D.',
-      role: 'Minecraft Network Owner',
+      role: 'Minecraft Server Owner',
       accent: 'purple',
       avatar: womanPortrait,
       avatarPos: 'object-top',
     },
     {
       quote:
-        'I host three verified Discord bots and dedicated Lavalink nodes on Legacy Cloud Bot Hosting. Setup took under a minute, uptime has stayed rock solid at 99.99%, and support replies fast whenever I tweak configs.',
+        'I run three verified Discord bots and a couple of Lavalink nodes here. Setup literally took under a minute, my bots never go offline, and support actually answers like real people on Discord.',
       name: 'Ryan K.',
-      role: 'Discord Bot Developer',
+      role: 'Discord Bot Dev',
       accent: 'cream',
       avatar: heroPortrait,
       avatarPos: 'object-top',
     },
     {
       quote:
-        'We moved our web hosting, custom domains, and production VPS clusters onto Legacy Cloud. Page loads dropped by half, our VDS databases handle peak traffic effortlessly, and pricing is completely transparent.',
+        'We moved our websites, domains, and VPS boxes to Legacy Cloud last month. Everything loads way faster, our VDS handles traffic spikes like nothing, and there are zero surprise charges on the bill.',
       name: 'Elena V.',
-      role: 'CTO, ScaleCart Commerce',
+      role: 'Founder, ScaleCart',
       accent: 'purple',
       avatar: teamOffice,
       avatarPos: 'object-center',
@@ -51,27 +51,27 @@ const testimonialPages: Testimonial[][] = [
   [
     {
       quote:
-        "Legacy Cloud's high-clock Dedicated Servers keep our modded Rust and FiveM worlds running silky smooth all wipe long. Automated backups and live console telemetry make server management effortless.",
+        "Legacy Cloud's Dedicated Servers keep our modded Rust and FiveM servers running silky smooth all wipe long. Automatic backups and the clean control panel save me hours every week.",
       name: 'Devon T.',
-      role: 'FiveM & Rust Server Admin',
+      role: 'FiveM & Rust Admin',
       accent: 'cream',
       avatar: footerMan,
       avatarPos: 'object-top',
     },
     {
       quote:
-        'Deploying GPU-backed AI servers with Legacy Cloud cut our compute bill by over 40% compared to hyperscale clouds—with faster NVMe disk I/O and direct access to real systems engineers.',
+        'Running our GPU AI servers on Legacy Cloud cut our monthly bill by over 40% compared to big cloud hosts—plus the NVMe drives are blazing fast and support actually knows Linux.',
       name: 'Priya N.',
-      role: 'ML Infrastructure Lead',
+      role: 'Indie AI Builder',
       accent: 'purple',
       avatar: womanPortrait,
       avatarPos: 'object-top',
     },
     {
       quote:
-        'We run dozens of client websites, staging VPS nodes, and custom domain portfolios on Legacy Cloud. Instant 60-second provisioning and free automated SSL let our agency launch projects faster than ever.',
+        'We host dozens of client sites, test VPS nodes, and custom domains on Legacy Cloud. Getting a server online in 60 seconds with free SSL makes launching new projects effortless.',
       name: 'Alex H.',
-      role: 'Full-Stack Agency Founder',
+      role: 'Full-Stack Web Dev',
       accent: 'cream',
       avatar: heroPortrait,
       avatarPos: 'object-top',
@@ -99,9 +99,9 @@ export default function TestimonialsSection() {
         {/* Header Row */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5 sm:gap-6">
           <h2 className="font-display font-bold uppercase tracking-tight leading-[1.1] text-2xl sm:text-3xl lg:text-[34px] text-white break-words">
-            HERE IS WHAT OUR
+            WHAT PLAYERS &amp;
             <br />
-            CLIENTS HAVE TO SAY
+            DEVS SAY ABOUT US
           </h2>
 
           <div className="flex items-center gap-3 shrink-0">

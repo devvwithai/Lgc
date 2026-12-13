@@ -33,11 +33,11 @@ function ConsultationFormContent({
       return;
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
-      setError('Please enter a valid work email address.');
+      setError('Please enter a valid email address so we can reply.');
       return;
     }
     if (!message.trim()) {
-      setError('Please share your server specs, game/bot type, or hosting goal.');
+      setError('Tell us a bit about what you want to host (game, bot, VPS, domain, etc.).');
       return;
     }
     setError('');
@@ -54,20 +54,20 @@ function ConsultationFormContent({
           id="consultation-modal-title"
           className="font-display font-bold text-2xl text-white"
         >
-          Deployment Request Received
+          You&apos;re All Set!
         </h3>
         <p className="mt-2.5 text-sm text-white/65 leading-relaxed">
-          Thank you, {name}. Our Legacy Cloud hosting engineers have received
-          your request and will reach out to{' '}
-          <span className="text-white font-medium">{email}</span> shortly with
-          your tailored server configuration.
+          Thanks, {name}! A real human on our Legacy Cloud team just got your
+          note and will email{' '}
+          <span className="text-white font-medium">{email}</span> shortly to get
+          your server up and running.
         </p>
         <button
           type="button"
           onClick={onClose}
           className="mt-6 rounded-full bg-[#F3DEC8] hover:bg-[#FAF0E4] text-[#141414] font-semibold text-sm px-7 py-2.5 transition-colors cursor-pointer"
         >
-          Back to Page
+          Back to Site
         </button>
       </div>
     );
@@ -76,17 +76,18 @@ function ConsultationFormContent({
   return (
     <div>
       <span className="inline-block rounded-full bg-[#9553FF]/20 text-[#C296FF] text-xs font-semibold px-3.5 py-1 mb-3">
-        Instant Server Setup
+        Ready In Minutes
       </span>
       <h3
         id="consultation-modal-title"
         className="font-display font-bold text-2xl text-white pr-8"
       >
-        Deploy Your Server on Legacy Cloud
+        Let&apos;s Get Your Server Online
       </h3>
       <p className="mt-1.5 text-xs sm:text-sm text-white/60">
-        Tell us what you&apos;re hosting—VPS, VDS, Dedicated, Game, Bot, AI,
-        Web, or Domains—and we&apos;ll match you with the ideal node.
+        Minecraft SMP, Discord bot, VPS, VDS, Dedicated, AI server, web hosting,
+        or a domain—tell us what you&apos;re building and we&apos;ll hook you
+        up.
       </p>
 
       <form onSubmit={handleSubmit} className="mt-6 space-y-4">
@@ -129,14 +130,14 @@ function ConsultationFormContent({
             htmlFor="contact-message"
             className="block text-xs font-medium text-white/75 mb-1.5"
           >
-            Server Specs or Hosting Needs
+            What Are You Hosting?
           </label>
           <textarea
             id="contact-message"
             rows={3}
             value={message}
             onChange={(e) => setMessage(e.target.value)}
-            placeholder="e.g., 16GB Minecraft server, KVM VPS, Discord bot + Lavalink node, or custom domain..."
+            placeholder="e.g., Modded Minecraft SMP for 20 friends, 24/7 Discord bot + Lavalink, fast VPS, or a new domain..."
             className="w-full rounded-xl bg-[#121215] border border-white/10 px-4 py-3 text-sm text-white placeholder:text-white/35 focus:outline-none focus:border-[#9553FF] resize-none"
           />
         </div>
@@ -151,7 +152,7 @@ function ConsultationFormContent({
           type="submit"
           className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#F3DEC8] hover:bg-[#FAF0E4] text-[#141414] font-semibold text-sm py-3 transition-all hover:scale-[1.01] active:scale-[0.99] cursor-pointer"
         >
-          <span>Request Server Deployment</span>
+          <span>Let&apos;s Get Started</span>
           <ArrowUpRight className="w-4 h-4" />
         </button>
       </form>
@@ -322,11 +323,11 @@ export function CaseStudyModal({
                   onClick={() => {
                     const title = study.title;
                     onClose();
-                    onStartSimilar(`Deployment inspired by ${title}`);
+                    onStartSimilar(`I'd love a setup like ${title}`);
                   }}
                   className="inline-flex items-center gap-2 rounded-full bg-[#9553FF] hover:bg-[#A66BFF] text-white font-semibold text-xs px-5 py-2.5 transition-colors cursor-pointer"
                 >
-                  <span>Deploy a Similar Stack</span>
+                  <span>Build a Setup Like This</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </button>
               </div>

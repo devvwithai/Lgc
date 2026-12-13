@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { motion } from 'motion/react';
 import { ArrowDownRight, Users, SlidersHorizontal } from 'lucide-react';
 import teamBanner from '@/src/assets/images/team_office_meeting_1797115315052.jpg';
+import gamerDeskBanner from '@/src/assets/images/gamer_dev_desk_1797205168694.jpg';
 import heroPortrait from '@/src/assets/images/hero_man_laptop_1797115314640.jpg';
 import womanPortrait from '@/src/assets/images/collaborate_woman_laptop_1797115315964.jpg';
 import footerMan from '@/src/assets/images/footer_man_pointing_1797115318162.jpg';
@@ -59,7 +60,7 @@ export default function AdvantagesSection() {
               <a
                 href="#services"
                 aria-label="Explore our services"
-                className="group w-9 h-9 sm:w-10 sm:h-10 md:w-11 md:h-11 rounded-full border border-white/25 hover:border-[#9553FF] hover:bg-[#9553FF]/15 text-white flex items-center justify-center transition-all duration-300 ease-in-out shrink-0"
+                className="group w-9 h-9 sm:w-10 sm:h-10 md:w-11 md:h-11 rounded-full border border-white/25 hover:border-[#9553FF]/55 hover:bg-[#9553FF]/[0.08] text-white flex items-center justify-center transition-all duration-300 ease-in-out shrink-0"
               >
                 <ArrowDownRight className="w-4 h-4 transition-transform duration-300 ease-in-out group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
               </a>
@@ -69,16 +70,16 @@ export default function AdvantagesSection() {
           {/* Sculpted Pixel-Exact Inline SVG Clip-Path Media Card */}
           <AdvantagesOrganicClipFrame className="relative w-full min-h-[540px] sm:min-h-[520px] lg:min-h-[560px] overflow-hidden bg-[#1A1A1E] flex flex-col justify-end">
             <Image
-              src={teamBanner}
-              alt="Legacy Cloud engineers managing global cloud hosting infrastructure"
+              src={gamerDeskBanner}
+              alt="Dark gamer and developer multi-monitor desk setup with subtle purple and warm ambient lighting"
               fill
               referrerPolicy="no-referrer"
               sizes="(max-width: 1200px) 100vw, 1200px"
-              className="object-cover object-[50%_22%] md:object-center"
+              className="object-cover object-[48%_36%] md:object-[50%_38%]"
             />
 
-            {/* Measured dark gradient scrim for legibility across every luminance zone */}
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0D0D10]/95 via-[#0D0D10]/50 to-black/15" />
+            {/* Measured dark gradient scrim for crisp card and heading legibility */}
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0D0D10]/92 via-[#0D0D10]/45 to-[#0D0D10]/18" />
 
             {/* Bottom Overlay Content: Frosted Dark Advantages Lockup + Two Translucent White Glass Cards */}
             <div className="relative z-10 pt-36 sm:pt-44 lg:pt-0 p-4 sm:p-7 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-5 items-end">
@@ -89,14 +90,14 @@ export default function AdvantagesSection() {
                 </span>
                 <div className="rounded-[18px] sm:rounded-[20px] bg-[#121214]/82 backdrop-blur-md border border-white/10 px-5 py-3.5 sm:px-6 sm:py-4 shadow-xl max-w-full">
                   <h2 className="font-display font-bold uppercase tracking-tight leading-[1.08] text-xl sm:text-3xl lg:text-[32px] text-white">
-                    OUR
+                    BUILT FOR
                     <br />
-                    ADVANTAGES
+                    REAL SPEED
                   </h2>
                 </div>
               </div>
 
-              {/* Glassmorphic White Card 1: 24/7 Infrastructure Experts */}
+              {/* Glassmorphic White Card 1: Real Humans, 24/7 */}
               <div className="lg:col-span-4 w-full max-w-full rounded-[20px] sm:rounded-[22px] bg-white/90 backdrop-blur-xl border border-white/75 p-4 sm:p-6 text-[#141414] shadow-[0_20px_48px_rgba(0,0,0,0.28)] transition-all duration-300 ease-in-out hover:-translate-y-0.5">
                 <div className="flex items-start gap-3 sm:gap-3.5">
                   <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#141414]/[0.07] flex items-center justify-center shrink-0 mt-0.5">
@@ -104,18 +105,18 @@ export default function AdvantagesSection() {
                   </div>
                   <div className="min-w-0 flex-1">
                     <h3 className="font-display font-bold text-[15px] sm:text-lg text-[#141414]">
-                      24/7 Hosting Experts
+                      Real Humans, 24/7
                     </h3>
                     <p className="mt-1 sm:mt-1.5 text-xs sm:text-[13px] leading-relaxed text-[#36363D]">
-                      Our dedicated systems engineers and network specialists
-                      monitor every node around the clock to keep your servers
-                      fast, protected, and online.
+                      No endless robot replies or copy-paste tickets. Talk
+                      straight to friendly techs who play games, write code, and
+                      get your server sorted fast.
                     </p>
                   </div>
                 </div>
               </div>
 
-              {/* Glassmorphic White Card 2: Full Custom Control */}
+              {/* Glassmorphic White Card 2: Upgrade In Seconds */}
               <div className="lg:col-span-4 w-full max-w-full rounded-[20px] sm:rounded-[22px] bg-white/90 backdrop-blur-xl border border-white/75 p-4 sm:p-6 text-[#141414] shadow-[0_20px_48px_rgba(0,0,0,0.28)] transition-all duration-300 ease-in-out hover:-translate-y-0.5">
                 <div className="flex items-start gap-3 sm:gap-3.5">
                   <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#141414]/[0.07] flex items-center justify-center shrink-0 mt-0.5">
@@ -123,12 +124,12 @@ export default function AdvantagesSection() {
                   </div>
                   <div className="min-w-0 flex-1">
                     <h3 className="font-display font-bold text-[15px] sm:text-lg text-[#141414]">
-                      Instant Scalability
+                      Upgrade In Seconds
                     </h3>
                     <p className="mt-1 sm:mt-1.5 text-xs sm:text-[13px] leading-relaxed text-[#36363D]">
-                      Scale CPU cores, RAM, NVMe storage, and DDoS mitigation on
-                      demand with instant provisioning tailored to your gaming,
-                      bot, or business workloads.
+                      Adding a huge modpack or seeing a sudden traffic jump?
+                      Bump up your RAM, CPU, or storage right from your
+                      dashboard without losing a single file.
                     </p>
                   </div>
                 </div>

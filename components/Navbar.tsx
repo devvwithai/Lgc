@@ -19,68 +19,68 @@ const navDropdowns: Record<
     {
       label: 'VPS & VDS Hosting',
       href: '#services',
-      desc: 'NVMe virtual servers with full root access',
+      desc: 'Fast NVMe virtual servers with full root control',
     },
     {
       label: 'Dedicated & AI Servers',
       href: '#services',
-      desc: 'Bare-metal hardware & GPU compute clusters',
+      desc: 'Raw bare-metal boxes and GPU power all to yourself',
     },
     {
       label: 'Game Servers',
       href: '#services',
-      desc: 'Low-latency Minecraft, FiveM & modded worlds',
+      desc: 'Lag-free Minecraft, FiveM, Rust & modded worlds',
     },
     {
       label: 'Bot, Web & Domains',
       href: '#services',
-      desc: '24/7 Discord bots, Lavalink, web & DNS',
+      desc: '24/7 Discord bots, Lavalink, websites & domains',
     },
   ],
   'About Us': [
     {
-      label: 'Our Advantages',
+      label: 'Why People Love Us',
       href: '#advantages',
-      desc: 'Why gamers and enterprises choose Legacy Cloud',
+      desc: 'Real human support and instant upgrades',
     },
     {
-      label: 'Trusted Partners',
+      label: 'Our Community',
       href: '#clients',
-      desc: 'Hardware & global network ecosystem',
+      desc: 'Gamers, indie devs, and growing teams',
     },
     {
       label: 'Why Legacy Cloud',
       href: '#collaborate',
-      desc: 'Uptime SLA, DDoS shield & 24/7 support',
+      desc: '99.99% uptime, DDoS shield & friendly help',
     },
   ],
   Resources: [
     {
-      label: 'Our Infrastructure',
+      label: 'Under the Hood',
       href: '#portfolio',
-      desc: 'Global edge nodes and control panel',
+      desc: 'Fast global locations and an easy-to-use panel',
     },
     {
-      label: 'Client Reviews',
+      label: 'Community Reviews',
       href: '#testimonials',
-      desc: 'Stories from gamers, devs & businesses',
+      desc: 'Hear from real players, bot devs & makers',
     },
     {
-      label: 'Frequently Asked Questions',
+      label: 'FAQ',
       href: '#faq',
-      desc: 'Uptime, DDoS protection, setup & domains',
+      desc: 'Quick answers on uptime, DDoS, setup & domains',
     },
   ],
   Contact: [
     {
-      label: 'Deploy Custom Server',
+      label: 'Chat With Us',
       href: '#contact-action',
-      desc: 'Get tailored specs from a hosting engineer',
+      desc: 'Need custom specs? Tell us what you are building',
     },
     {
-      label: 'Support & Policies',
+      label: 'Help & Policies',
       href: '#footer',
-      desc: 'Help center, SLA & legal documentation',
+      desc: 'Help center, status, and simple terms',
     },
   ],
 };
@@ -100,19 +100,56 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
   const [openMenu, setOpenMenu] = useState<DropdownKey | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const navRef = useRef<HTMLElement>(null);
+  const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const cancelCloseTimer = () => {
+    if (closeTimerRef.current) {
+      clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+  };
+
+  const handleOpenMenu = (key: DropdownKey) => {
+    cancelCloseTimer();
+    setOpenMenu(key);
+  };
+
+  const handleCloseImmediately = () => {
+    cancelCloseTimer();
+    setOpenMenu(null);
+  };
+
+  const handleScheduleClose = () => {
+    cancelCloseTimer();
+    closeTimerRef.current = setTimeout(() => {
+      setOpenMenu(null);
+    }, 120);
+  };
 
   useEffect(() => {
     function handleOutsideClick(event: MouseEvent) {
       if (navRef.current && !navRef.current.contains(event.target as Node)) {
+        cancelCloseTimer();
+        setOpenMenu(null);
+      }
+    }
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape') {
+        cancelCloseTimer();
         setOpenMenu(null);
       }
     }
     document.addEventListener('mousedown', handleOutsideClick);
-    return () => document.removeEventListener('mousedown', handleOutsideClick);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      cancelCloseTimer();
+      document.removeEventListener('mousedown', handleOutsideClick);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
   }, []);
 
   const handleLinkAction = (href: string, label: string) => {
-    setOpenMenu(null);
+    handleCloseImmediately();
     setMobileOpen(false);
     if (href === '#contact-action') {
       onOpenModal(label);
@@ -128,7 +165,7 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
         {/* Zone 1: Brand Wordmark */}
         <a
           href="#"
-          className="whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9553FF] rounded-lg"
+          className="whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9553FF]/60 rounded-lg"
           aria-label="Legacy Cloud Home"
         >
           <InnotecLogo />
@@ -145,14 +182,13 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
                 <a
                   key={entry.label}
                   href={entry.href}
+                  onMouseEnter={handleCloseImmediately}
                   className="group relative inline-flex items-center py-2 text-white/75 hover:text-white transition-colors duration-200 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:text-white"
                 >
-                  <span className="transition-[color,filter] duration-200 group-hover:drop-shadow-[0_0_10px_rgba(149,83,255,0.6)]">
-                    {entry.label}
-                  </span>
+                  <span>{entry.label}</span>
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute left-0 right-0 bottom-0.5 h-[2px] rounded-full bg-gradient-to-r from-[#8942FF] via-[#BA85FF] to-[#9553FF] shadow-[0_0_10px_rgba(149,83,255,0.85)] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out"
+                    className="pointer-events-none absolute left-0 right-0 bottom-0.5 h-[1.5px] rounded-full bg-[#9553FF]/70 shadow-[0_0_5px_rgba(149,83,255,0.2)] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-250 ease-out"
                   />
                 </a>
               );
@@ -160,34 +196,37 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
 
             const isOpen = openMenu === entry.label;
             return (
-              <div key={entry.label} className="relative">
+              <div
+                key={entry.label}
+                className="relative"
+                onMouseEnter={() => handleOpenMenu(entry.label)}
+                onMouseLeave={handleScheduleClose}
+              >
                 <button
                   type="button"
-                  onClick={() => setOpenMenu(isOpen ? null : entry.label)}
+                  onClick={() =>
+                    isOpen
+                      ? handleCloseImmediately()
+                      : handleOpenMenu(entry.label)
+                  }
+                  onFocus={() => handleOpenMenu(entry.label)}
                   className={`group relative inline-flex items-center gap-1.5 py-2 transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:text-white ${
                     isOpen ? 'text-white' : 'text-white/75 hover:text-white'
                   }`}
                   aria-expanded={isOpen}
+                  aria-haspopup="menu"
                 >
-                  <span
-                    className={`transition-[color,filter] duration-200 ${
-                      isOpen
-                        ? 'drop-shadow-[0_0_10px_rgba(149,83,255,0.6)]'
-                        : 'group-hover:drop-shadow-[0_0_10px_rgba(149,83,255,0.6)]'
-                    }`}
-                  >
-                    {entry.label}
-                  </span>
+                  <span>{entry.label}</span>
                   <ChevronDown
                     className={`w-3.5 h-3.5 transition-transform duration-200 ${
                       isOpen
-                        ? 'rotate-180 text-[#9553FF]'
-                        : 'text-white/55 group-hover:text-[#B47BFF]'
+                        ? 'rotate-180 text-[#9553FF]/85'
+                        : 'text-white/50 group-hover:text-white/80'
                     }`}
                   />
                   <span
                     aria-hidden="true"
-                    className={`pointer-events-none absolute left-0 right-0 bottom-0.5 h-[2px] rounded-full bg-gradient-to-r from-[#8942FF] via-[#BA85FF] to-[#9553FF] shadow-[0_0_10px_rgba(149,83,255,0.85)] origin-left transition-transform duration-300 ease-out ${
+                    className={`pointer-events-none absolute left-0 right-0 bottom-0.5 h-[1.5px] rounded-full bg-[#9553FF]/70 shadow-[0_0_5px_rgba(149,83,255,0.2)] origin-left transition-transform duration-250 ease-out ${
                       isOpen
                         ? 'scale-x-100'
                         : 'scale-x-0 group-hover:scale-x-100'
@@ -198,38 +237,42 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
                 <AnimatePresence>
                   {isOpen && (
                     <motion.div
-                      initial={{ opacity: 0, y: 6 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: 4 }}
-                      transition={{ duration: 0.14, ease: 'easeOut' }}
-                      className={`absolute top-full mt-2 w-72 rounded-2xl bg-[#1A1A1E] border border-white/10 p-2 shadow-2xl ${
+                      initial={{ opacity: 0, y: 5, scale: 0.985 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      exit={{ opacity: 0, y: 3, scale: 0.99 }}
+                      transition={{ duration: 0.14, ease: [0.16, 1, 0.3, 1] }}
+                      onMouseEnter={() => handleOpenMenu(entry.label)}
+                      onMouseLeave={handleScheduleClose}
+                      className={`absolute top-full pt-2.5 z-50 ${
                         entry.align === 'right' ? 'right-0' : 'left-0'
                       }`}
                     >
-                      {navDropdowns[entry.label].map((sub) => (
-                        <a
-                          key={sub.label}
-                          href={
-                            sub.href === '#contact-action'
-                              ? '#contact'
-                              : sub.href
-                          }
-                          onClick={(e) => {
-                            if (sub.href === '#contact-action') {
-                              e.preventDefault();
+                      <div className="w-72 rounded-2xl bg-[#1A1A1E] border border-white/[0.09] p-2 shadow-[0_14px_34px_rgba(0,0,0,0.42)]">
+                        {navDropdowns[entry.label].map((sub) => (
+                          <a
+                            key={sub.label}
+                            href={
+                              sub.href === '#contact-action'
+                                ? '#contact'
+                                : sub.href
                             }
-                            handleLinkAction(sub.href, sub.label);
-                          }}
-                          className="block rounded-xl px-3.5 py-2.5 hover:bg-white/[0.06] transition-colors duration-150"
-                        >
-                          <div className="text-[13px] font-semibold text-white">
-                            {sub.label}
-                          </div>
-                          <div className="text-[11px] text-white/55 mt-0.5">
-                            {sub.desc}
-                          </div>
-                        </a>
-                      ))}
+                            onClick={(e) => {
+                              if (sub.href === '#contact-action') {
+                                e.preventDefault();
+                              }
+                              handleLinkAction(sub.href, sub.label);
+                            }}
+                            className="block rounded-xl px-3.5 py-2.5 hover:bg-white/[0.055] transition-colors duration-150"
+                          >
+                            <div className="text-[13px] font-semibold text-white/95">
+                              {sub.label}
+                            </div>
+                            <div className="text-[11px] text-white/50 mt-0.5">
+                              {sub.desc}
+                            </div>
+                          </a>
+                        ))}
+                      </div>
                     </motion.div>
                   )}
                 </AnimatePresence>
@@ -243,9 +286,9 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
           <button
             type="button"
             onClick={() => onOpenModal('Client Area Access')}
-            className="group inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-full bg-[#F3DEC8] hover:bg-[#FAF0E4] text-[#141414] font-semibold text-xs sm:text-[13px] px-3.5 sm:px-5 py-2 sm:py-2.5 transition-[transform,background-color,box-shadow] duration-200 ease-out hover:-translate-y-[1px] hover:shadow-[0_0_22px_rgba(149,83,255,0.48)] active:translate-y-0 active:scale-[0.98] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9553FF]"
+            className="group inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-full bg-[#F3DEC8] hover:bg-[#FAF0E4] text-[#141414] font-semibold text-xs sm:text-[13px] px-3.5 sm:px-5 py-2 sm:py-2.5 transition-[transform,background-color,box-shadow] duration-200 ease-out hover:-translate-y-[1px] hover:shadow-[0_4px_14px_rgba(149,83,255,0.14)] active:translate-y-0 active:scale-[0.98] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9553FF]/60"
           >
-            <User className="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform duration-200 group-hover:scale-110 shrink-0" />
+            <User className="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform duration-200 group-hover:scale-105 shrink-0" />
             <span>Client Area</span>
           </button>
 

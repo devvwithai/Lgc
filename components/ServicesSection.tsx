@@ -31,8 +31,8 @@ const services: ServiceItem[] = [
     title: 'VPS HOSTING',
     shortTitle: 'VPS HOSTING',
     description:
-      'High-frequency virtual private servers powered by NVMe SSDs and full root access—ideal for VDS workloads, web hosting, custom domains, and scalable applications.',
-    features: ['NVMe Gen4 Storage', 'Instant Deployment', 'Always-On DDoS Protection'],
+      'Snappy virtual servers with NVMe SSDs and full root access—awesome for VDS setups, web hosting, custom domains, side projects, and growing apps.',
+    features: ['Fast NVMe Gen4 Drives', 'Ready In 60 Seconds', 'Free DDoS Protection'],
     icon: Server,
   },
   {
@@ -40,8 +40,8 @@ const services: ServiceItem[] = [
     title: 'DEDICATED SERVERS',
     shortTitle: 'DEDICATED SERVERS',
     description:
-      'Single-tenant bare-metal hardware built for heavy workloads, GPU AI servers, high-traffic web hosting, and enterprise clusters with zero noisy neighbors.',
-    features: ['Bare-Metal Performance', 'Full IPMI & Root Access', '99.99% Uptime SLA'],
+      'Your very own bare-metal machine with zero sharing. Built for heavy game networks, GPU AI servers, busy web hosting, and big developer builds.',
+    features: ['100% Dedicated Hardware', 'Full Root & IPMI Access', '99.99% Uptime Promise'],
     icon: HardDrive,
   },
   {
@@ -49,8 +49,8 @@ const services: ServiceItem[] = [
     title: 'GAME SERVERS',
     shortTitle: 'GAME SERVERS',
     description:
-      'Ultra-low-latency game hosting optimized for Minecraft networks, FiveM, Rust, and modded communities with automated backups and L7 DDoS protection.',
-    features: ['Minecraft & Modpack Ready', 'Global Low-Ping Routing', 'One-Click Plugin Installer'],
+      'Butter-smooth, low-ping hosting tuned for Minecraft SMPs, FiveM, Rust, and modded worlds—complete with automatic backups and DDoS shielding.',
+    features: ['1-Click Minecraft & Mods', 'Low-Ping Global Regions', 'Easy Plugin Installer'],
     icon: Gamepad2,
   },
   {
@@ -58,8 +58,8 @@ const services: ServiceItem[] = [
     title: 'BOT HOSTING',
     shortTitle: 'BOT HOSTING',
     description:
-      'Always-online hosting for Discord bots, Telegram automation, and dedicated Lavalink audio nodes with zero-downtime restarts and custom domain support.',
-    features: ['24/7 Lavalink & Bot Nodes', 'Node.js, Python & Java', 'Auto-Restart & Live Console'],
+      'Keep your Discord bots, community tools, and Lavalink music nodes online 24/7 with auto-restarts, live console logs, and custom domain support.',
+    features: ['24/7 Lavalink & Bots', 'Node.js, Python & Java', 'Live Console & Auto-Reboot'],
     icon: Bot,
   },
 ];
@@ -103,30 +103,30 @@ export default function ServicesSection({ onOpenModal }: ServicesSectionProps) {
             <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 lg:gap-10 items-start mb-7 sm:mb-9 lg:mb-10">
               <div className="lg:col-span-5 lg:pt-5 min-w-0">
                 <h2 className="font-display font-bold uppercase tracking-tight leading-[1.08] text-2xl sm:text-3xl lg:text-4xl text-white break-words">
-                  HIGH-SPEED
+                  FAST, SIMPLE
                   <br />
                   HOSTING
                   <br />
-                  SOLUTIONS IN
+                  BUILT FOR YOU
                 </h2>
               </div>
 
               <div className="lg:col-span-7 flex flex-col items-start min-w-0">
                 <p className="text-[13px] sm:text-sm leading-relaxed text-white/92 max-w-[540px]">
-                  At <span className="font-bold text-white">LEGACY CLOUD</span>{' '}
-                  we engineer ultra-reliable hosting powered by NVMe storage,
-                  high-clock CPUs, and enterprise DDoS protection. Beyond our
-                  core plans, we also power VDS instances, Minecraft networks,
-                  Lavalink audio nodes, GPU AI servers, high-speed web hosting,
-                  and instant domains.{' '}
+                  At <span className="font-bold text-white">LEGACY CLOUD</span>,
+                  we keep hosting fast, simple, and headache-free with NVMe
+                  storage and built-in DDoS protection on every plan. Beyond our
+                  main lineup, we also run VDS servers, Minecraft networks,
+                  Lavalink audio nodes, GPU AI servers, speedy web hosting, and
+                  instant domains.{' '}
                   <span className="font-semibold text-white">
-                    Here&apos;s what we host for you
+                    Pick your setup and go live in minutes:
                   </span>
                 </p>
 
                 <button
                   type="button"
-                  onClick={() => onOpenModal('Hosting Plan Consultation')}
+                  onClick={() => onOpenModal('Help me pick a hosting plan')}
                   className="mt-4 sm:mt-5 inline-flex items-center gap-2 rounded-full bg-[#F3DEC8] hover:bg-[#FAF0E4] text-[#141414] font-semibold text-xs px-5 py-2.5 shadow-md transition-all duration-300 ease-in-out hover:scale-[1.02] active:scale-[0.98] whitespace-nowrap cursor-pointer"
                 >
                   <span>Get Started</span>
@@ -147,7 +147,7 @@ export default function ServicesSection({ onOpenModal }: ServicesSectionProps) {
                       key={service.id}
                       layout
                       transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
-                      className="w-full max-w-full sm:col-span-2 lg:w-[34%] lg:shrink-0 rounded-[24px] sm:rounded-[26px] bg-[#16161B]/95 backdrop-blur-xl border border-white/[0.09] p-5 sm:p-7 text-white shadow-[0_24px_56px_rgba(0,0,0,0.48)] transition-all duration-300 ease-in-out"
+                      className="w-full max-w-full sm:col-span-2 lg:w-[34%] lg:shrink-0 rounded-[24px] sm:rounded-[26px] bg-[#16161B]/95 backdrop-blur-xl border border-white/[0.09] p-5 sm:p-7 text-white shadow-[0_18px_40px_rgba(0,0,0,0.34)] transition-all duration-300 ease-in-out"
                     >
                       <div className="flex items-start gap-3.5">
                         <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-white/[0.07] border border-white/10 flex items-center justify-center shrink-0">
@@ -207,10 +207,10 @@ export default function ServicesSection({ onOpenModal }: ServicesSectionProps) {
                       }
                     }}
                     transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
-                    className="w-full max-w-full lg:flex-1 rounded-[22px] sm:rounded-[26px] bg-[#16161B]/92 backdrop-blur-xl hover:bg-[#1E1E25] border border-white/[0.09] p-5 sm:p-6 min-h-0 sm:min-h-[200px] lg:min-h-[282px] flex flex-col items-center justify-between gap-4 sm:gap-0 text-center text-white shadow-[0_16px_36px_rgba(0,0,0,0.34)] transition-all duration-300 ease-in-out cursor-pointer group"
+                    className="w-full max-w-full lg:flex-1 rounded-[22px] sm:rounded-[26px] bg-[#16161B]/92 backdrop-blur-xl hover:bg-[#1E1E25] border border-white/[0.09] p-5 sm:p-6 min-h-0 sm:min-h-[200px] lg:min-h-[282px] flex flex-col items-center justify-between gap-4 sm:gap-0 text-center text-white shadow-[0_12px_28px_rgba(0,0,0,0.24)] transition-all duration-300 ease-in-out cursor-pointer group"
                   >
                     <div className="flex flex-col items-center gap-3 sm:gap-0 w-full min-w-0">
-                      <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white/[0.06] border border-white/10 flex items-center justify-center shrink-0 group-hover:border-[#9553FF]/60 group-hover:bg-[#9553FF]/15 transition-all duration-300 ease-in-out">
+                      <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white/[0.06] border border-white/10 flex items-center justify-center shrink-0 group-hover:border-[#9553FF]/35 group-hover:bg-[#9553FF]/[0.08] transition-all duration-300 ease-in-out">
                         <Icon className="w-5 h-5 sm:w-6 sm:h-6 text-white/95" />
                       </div>
 

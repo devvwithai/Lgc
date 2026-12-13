@@ -9,18 +9,19 @@ import { CollaborateOrganicBackdrop } from './OrganicShapes';
 
 const benefits = [
   {
-    title: '99.99% Uptime SLA',
-    description: 'Redundant Tier-III data centers and multi-homed networks built for continuous availability',
+    title: '99.99% Uptime Promise',
+    description:
+      'Rock-solid data centers that keep your game worlds, bots, and sites online day and night',
   },
   {
-    title: 'Enterprise DDoS Protection',
+    title: 'Free DDoS Protection',
     description:
-      'Always-on multi-terabit L3/L4/L7 mitigation shielding your game servers, bots, and apps 24/7',
+      'Always-on filtering blocks attacks automatically so your players and users never feel a lag spike',
   },
   {
-    title: 'Instant Deployment & Support',
+    title: 'Online In Seconds',
     description:
-      'Launch VPS, VDS, Minecraft, Lavalink, web hosting, and domains in seconds backed by real engineers',
+      'Spin up VPS, VDS, Minecraft, Lavalink, web hosting, or domains fast—with friendly 24/7 human help',
   },
 ];
 
@@ -36,7 +37,7 @@ export default function WhyCollaborateSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-60px' }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="relative w-full max-w-full drop-shadow-[0_28px_64px_rgba(0,0,0,0.45)]"
+          className="relative w-full max-w-full drop-shadow-[0_20px_44px_rgba(0,0,0,0.28)]"
         >
           {/* Mobile/Tablet Custom Inline SVG Stepped Silhouette (zero CSS box fallback!) */}
           <div className="lg:hidden absolute inset-0 z-0">
@@ -58,11 +59,11 @@ export default function WhyCollaborateSection() {
               </h2>
 
               <p className="mt-3.5 sm:mt-4 text-[13px] sm:text-sm leading-relaxed text-white/92 max-w-[520px]">
-                Hosting with Legacy Cloud guarantees raw NVMe performance,
-                ironclad reliability, and effortless scaling for every project.
-                From high-frequency VPS and VDS nodes to dedicated AI servers,
-                Minecraft worlds, Lavalink bots, web hosting, and domains, our
-                infrastructure is built to keep you online.
+                Nobody wants to spend their weekend fighting lag spikes or
+                waiting days for support. Whether you&apos;re launching a
+                Minecraft server, running a VPS or VDS, hosting Discord bots on
+                Lavalink, testing AI servers, or setting up web hosting and a
+                domain—we make sure everything just works.
               </p>
 
               {/* Floating Frosted White Glassmorphic Benefit Card */}

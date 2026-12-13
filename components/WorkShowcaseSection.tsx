@@ -38,69 +38,66 @@ export const caseStudies: CaseStudy[] = [
     title: 'CraftRealms Network',
     industry: 'Minecraft & Multiplayer Game Hosting',
     summary:
-      'Migrating to Legacy Cloud transformed the multiplayer experience for CraftRealms. Dedicated high-clock Ryzen nodes, automatic L7 DDoS filtering, and multi-region proxies eliminated lag spikes during 1,200+ concurrent player events while keeping server uptime rock solid.',
+      'Moving to Legacy Cloud completely changed game nights for CraftRealms. Fast Ryzen nodes, smart DDoS protection, and nearby proxies wiped out lag spikes even with 1,200+ players online at once during weekend events.',
     challenge:
-      'Frequent volumetric DDoS floods and overcrowded shared game hosts caused severe TPS drops during weekend events.',
+      'DDoS attacks and overloaded shared hosts kept tanking TPS right in the middle of big community events.',
     solution:
-      'Deployed bare-metal Game Server nodes with NVMe RAID-10 storage, automated off-site backups, and anycast DDoS scrubbing.',
+      'Set them up on dedicated Game Server nodes with NVMe storage, automatic backups, and always-on DDoS filtering.',
     image: eshopxBags,
-    imageAlt: 'CraftRealms Network high-availability hosting showcase',
+    imageAlt: 'CraftRealms Network game hosting showcase',
     metrics: [
-      { label: 'Verified network uptime across launches', value: '99.99%' },
-      { label: 'Lower average player ping globally', value: '-58%' },
+      { label: 'Uptime across every weekend launch', value: '99.99%' },
+      { label: 'Lower average ping for players', value: '-58%' },
       {
-        label:
-          'Automated L3/L4/L7 DDoS mitigation capacity shielding every game node.',
+        label: 'Always-on DDoS protection shielding every single game server.',
         value: '2.4 Tbps',
       },
     ],
-    stack: ['Game Servers', 'Minecraft Proxy Mesh', 'L7 DDoS Shield', 'NVMe RAID-10'],
+    stack: ['Game Servers', 'Minecraft Proxies', 'DDoS Shield', 'NVMe Storage'],
   },
   {
     id: 'pulsebot',
     title: 'PulseBot Audio',
     industry: 'Discord Bot & Lavalink Hosting',
     summary:
-      'Legacy Cloud partnered with PulseBot to power over 40,000 Discord communities and dedicated Lavalink music relays across multi-region VPS and VDS clusters. Zero-downtime restarts and 10 Gbps uplinks delivered uninterrupted audio streaming at scale.',
+      'PulseBot runs across 40,000+ Discord servers using our Bot Hosting, VPS, and VDS nodes paired with dedicated Lavalink relays. Zero laggy audio, super quick restarts, and clean 10 Gbps links keep the music going 24/7.',
     challenge:
-      'Rate-limited shared bot hosts caused frequent audio stutters, shard disconnects, and slow deployment cycles.',
+      'Cheap shared bot hosts kept cutting out voice streams, dropping shards, and slowing down updates.',
     solution:
-      'Provisioned isolated KVM VPS and Bot Hosting nodes paired with dedicated Lavalink servers and custom anycast domains.',
+      'Moved their bots onto isolated VPS and Bot Hosting nodes with dedicated Lavalink relays and fast custom domains.',
     image: portfolioLaptop,
-    imageAlt: 'PulseBot Audio live server monitoring dashboard on laptop',
+    imageAlt: 'PulseBot Audio live server panel on laptop',
     metrics: [
-      { label: 'Continuous 24/7 bot & Lavalink uptime', value: '99.98%' },
-      { label: 'Faster shard boot & API response', value: '+70%' },
+      { label: 'Nonstop 24/7 bot & Lavalink uptime', value: '99.98%' },
+      { label: 'Faster bot restarts & responses', value: '+70%' },
       {
-        label:
-          'Average instant provisioning time when spinning up new regional nodes.',
+        label: 'Average time to spin up a brand-new server node.',
         value: '45s',
       },
     ],
-    stack: ['Bot Hosting', 'Lavalink Nodes', 'KVM VPS / VDS', 'Anycast Domains'],
+    stack: ['Bot Hosting', 'Lavalink Nodes', 'KVM VPS / VDS', 'Custom Domains'],
   },
   {
     id: 'novaai',
     title: 'NovaAI Labs',
-    industry: 'Dedicated & GPU AI Server Infrastructure',
+    industry: 'Dedicated & GPU AI Servers',
     summary:
-      'NovaAI deployed single-tenant Dedicated Servers, GPU-accelerated AI servers, and managed Web Hosting on Legacy Cloud to speed up model inference and serve enterprise dashboards globally with isolated private networking and custom domain SSL.',
+      'NovaAI switched to our Dedicated Servers, GPU AI servers, and Web Hosting to run their models faster without giant surprise cloud bills. Unmetered bandwidth and free SSL on their domains made launching a breeze.',
     challenge:
-      'Unpredictable hyperscale cloud egress bills and noisy virtualized GPUs throttled production AI inference workloads.',
+      'Big-name cloud providers hit them with huge bandwidth bills and noisy shared GPUs that slowed everything down.',
     solution:
-      'Delivered dedicated bare-metal AI servers with unmetered 10 Gbps ports, Gen4 NVMe storage, and automated domain DNS.',
+      'Handed them dedicated bare-metal AI servers with unmetered 10 Gbps ports, Gen4 NVMe drives, and simple domain DNS.',
     image: teamOffice,
-    imageAlt: 'NovaAI Labs infrastructure monitoring workspace',
+    imageAlt: 'NovaAI Labs developer workspace',
     metrics: [
-      { label: 'Faster dedicated AI model throughput', value: '3.2x' },
-      { label: 'Lower monthly compute overhead', value: '-42%' },
+      { label: 'Faster AI model response times', value: '3.2x' },
+      { label: 'Saved on monthly server bills', value: '-42%' },
       {
-        label:
-          'Dedicated unmetered network uplink speed per bare-metal server.',
+        label: 'Unmetered network speed included on every bare-metal box.',
         value: '10 Gbps',
       },
     ],
-    stack: ['Dedicated Servers', 'GPU AI Servers', 'Web Hosting', 'Enterprise DDoS'],
+    stack: ['Dedicated Servers', 'GPU AI Servers', 'Web Hosting', 'Free DDoS Shield'],
   },
 ];
 
@@ -145,7 +142,7 @@ export default function WorkShowcaseSection({
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-60px' }}
               transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-              className="relative w-full max-w-full p-5 sm:p-8 lg:p-11 pb-24 sm:pb-24 lg:pb-14 drop-shadow-[0_24px_48px_rgba(20,16,32,0.22)]"
+              className="relative w-full max-w-full p-5 sm:p-8 lg:p-11 pb-24 sm:pb-24 lg:pb-14 drop-shadow-[0_18px_36px_rgba(20,16,32,0.16)]"
             >
               {/* Mobile/Tablet Custom Inline SVG Silhouette with bottom-right upward notch */}
               <div className="lg:hidden absolute inset-0 z-0">
@@ -159,28 +156,27 @@ export default function WorkShowcaseSection({
 
               <div className="relative z-10">
                 <span className="inline-block rounded-full bg-[#F3DEC8] text-[#141414] text-xs font-semibold px-6 py-1.5 mb-4 sm:mb-5 shadow-sm">
-                  Our Infrastructure
+                  Under The Hood
                 </span>
 
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-10 items-start">
                   <div className="lg:col-span-5 min-w-0">
                     <h2 className="font-display font-bold uppercase tracking-tight leading-[1.1] text-2xl sm:text-3xl lg:text-[32px] text-white text-balance break-words">
-                      POWERING SERVERS
+                      HARDWARE BUILT
                       <br />
-                      THAT WE&apos;RE PROUDLY
+                      TO HANDLE
                       <br />
-                      RUNNING FOR YOU.
+                      ANYTHING.
                     </h2>
                   </div>
                   <div className="lg:col-span-7">
                     <p className="text-xs sm:text-sm leading-relaxed text-white/92">
-                      Explore the backbone behind Legacy Cloud—engineered across
-                      global edge locations with enterprise NVMe arrays,
-                      multi-terabit DDoS scrubbing, and intuitive control
-                      panels. Whether you&apos;re deploying a VDS cluster, a
-                      Minecraft network, Lavalink audio relays, AI servers, web
-                      hosting, or custom domains, every node is tuned for
-                      unmatched stability and raw speed.
+                      Take a quick look inside Legacy Cloud—snappy NVMe drives,
+                      global low-ping locations, heavy-duty DDoS protection, and
+                      a clean control panel that&apos;s actually easy to use.
+                      Whether you&apos;re spinning up a VDS, a modded Minecraft
+                      server, Lavalink audio nodes, AI servers, web hosting, or
+                      your own domain, we keep things running smooth.
                     </p>
                   </div>
                 </div>
@@ -210,7 +206,7 @@ export default function WorkShowcaseSection({
                     <button
                       type="button"
                       onClick={() => onSelectCaseStudy(caseStudies[1])}
-                      className="group w-full min-w-0 relative min-h-[118px] rounded-[18px] sm:rounded-[20px] overflow-hidden bg-[#14151C] border border-white/15 p-3.5 sm:p-4 text-left shadow-lg cursor-pointer hover:border-[#9553FF]/70 transition-all duration-300 ease-in-out"
+                      className="group w-full min-w-0 relative min-h-[118px] rounded-[18px] sm:rounded-[20px] overflow-hidden bg-[#14151C] border border-white/15 p-3.5 sm:p-4 text-left shadow-lg cursor-pointer hover:border-[#9553FF]/40 transition-all duration-300 ease-in-out"
                       aria-label="Inspect PulseBot Audio VPS and Lavalink deployment"
                     >
                       <div className="flex items-center justify-between mb-2">
@@ -296,14 +292,14 @@ export default function WorkShowcaseSection({
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5 sm:gap-6">
               <div className="min-w-0">
                 <span className="inline-block rounded-full bg-[#9553FF] text-white text-xs font-medium px-5 py-1.5 mb-3.5 sm:mb-4 shadow-sm">
-                  Featured Deployments
+                  Real Stories
                 </span>
                 <h2 className="font-display font-bold uppercase tracking-tight leading-[1.1] text-2xl sm:text-3xl lg:text-[34px] text-[#141414] text-balance break-words">
-                  WITNESS THE SPEED
+                  SEE OUR SERVERS
                   <br />
-                  OF OUR HARDWARE AND
+                  CRUSHING IT IN
                   <br />
-                  NETWORK IN ACTION
+                  THE REAL WORLD
                 </h2>
               </div>
 
@@ -383,7 +379,7 @@ export default function WorkShowcaseSection({
                       onClick={() => onSelectCaseStudy(current)}
                       className="mt-5 sm:mt-6 inline-flex items-center gap-2 rounded-full bg-[#9553FF] hover:bg-[#823AF5] text-white font-semibold text-xs px-5 py-2.5 shadow-md transition-all duration-300 ease-in-out hover:scale-[1.02] active:scale-[0.98] whitespace-nowrap cursor-pointer"
                     >
-                      <span>View deployment specs</span>
+                      <span>Check out the setup</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />
                     </button>
                   </div>

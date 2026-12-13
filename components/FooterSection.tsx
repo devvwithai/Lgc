@@ -23,7 +23,7 @@ export default function FooterSection({ onOpenModal }: FooterSectionProps) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-40px' }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="relative w-full max-w-full drop-shadow-[0_28px_64px_rgba(0,0,0,0.45)]"
+          className="relative w-full max-w-full drop-shadow-[0_20px_44px_rgba(0,0,0,0.28)]"
         >
           {/* Mobile/Tablet Custom Inline SVG Stepped Silhouette (zero CSS box fallback!) */}
           <div className="lg:hidden absolute inset-0 z-0">
@@ -212,7 +212,7 @@ export default function FooterSection({ onOpenModal }: FooterSectionProps) {
 
         <div className="mt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left text-xs text-white/40 px-2">
           <span>&copy; 2026 Legacy Cloud. All rights reserved.</span>
-          <span>Premium VPS, Dedicated, Game &amp; Bot Hosting</span>
+          <span>Fast VPS, Dedicated, Game &amp; Bot Hosting — Built for You</span>
         </div>
       </div>
     </footer>

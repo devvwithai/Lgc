@@ -161,3 +161,116 @@ export function SalesforceWordmark() {
     </span>
   );
 }
+
+export function PaperMcWordmark() {
+  return (
+    <span className="inline-flex items-center gap-2 select-none text-white/38 hover:text-white/55 transition-colors duration-200">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        className="w-[18px] h-[18px] shrink-0"
+        aria-hidden="true"
+      >
+        <path
+          d="M21.5 3.2L2.6 10.6c-.7.3-.7 1.3 0 1.5l6.2 2.2 2.2 6.2c.3.7 1.3.7 1.5 0L21.5 3.2z"
+          fill="currentColor"
+          fillOpacity="0.9"
+        />
+        <path
+          d="M9 14.2L20.8 3.9"
+          stroke="#121214"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+        />
+      </svg>
+      <span className="font-display font-bold text-[15px] tracking-tight leading-none">
+        PaperMC
+      </span>
+    </span>
+  );
+}
+
+export function VirtualizorWordmark() {
+  return (
+    <span className="inline-flex items-center gap-2 select-none text-white/38 hover:text-white/55 transition-colors duration-200">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        className="w-[18px] h-[18px] shrink-0"
+        aria-hidden="true"
+      >
+        <path
+          d="M3.2 5.2h4.1l4.7 10.2 4.7-10.2h4.1L13.7 20h-3.4L3.2 5.2z"
+          fill="currentColor"
+        />
+        <path
+          d="M9.6 5.2h4.8L12 10.4 9.6 5.2z"
+          fill="currentColor"
+          fillOpacity="0.45"
+        />
+      </svg>
+      <span className="font-display font-semibold text-[15px] tracking-tight leading-none">
+        Virtualizor
+      </span>
+    </span>
+  );
+}
+
+export function CpanelWordmark() {
+  return (
+    <span className="inline-flex items-center gap-1.5 select-none text-white/38 hover:text-white/55 transition-colors duration-200">
+      <svg
+        viewBox="0 0 28 20"
+        fill="none"
+        className="w-[24px] h-[17px] shrink-0"
+        aria-hidden="true"
+      >
+        <path
+          d="M11.6 6.2H7.4c-1.8 0-3.2 1.2-3.6 3l-.5 2.1c-.4 1.8.6 3.2 2.4 3.2h4.1l-.7 3H5.2C1.7 17.5-.2 14.9.5 11.4l.6-2.5C1.8 5.4 4.7 3.2 8.2 3.2h4.1l-.7 3z"
+          fill="currentColor"
+        />
+        <path
+          d="M14.3 3.2h7.6c3.2 0 5.1 2.2 4.4 5.4l-.2.9c-.7 3.1-3.3 5.2-6.6 5.2h-4.1l-.8 3.6h-3.4l3.1-15.1zm2.8 3l-1.2 5.5h3.5c1.5 0 2.7-.9 3-2.4l.1-.6c.3-1.4-.5-2.5-2-2.5h-3.4z"
+          fill="currentColor"
+        />
+      </svg>
+      <span className="font-sans font-bold text-[15px] tracking-tight leading-none">
+        cPanel
+      </span>
+    </span>
+  );
+}
+
+export function OpenCodeWordmark() {
+  return (
+    <span className="inline-flex items-center gap-2 select-none text-white/38 hover:text-white/55 transition-colors duration-200">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        className="w-[17px] h-[17px] shrink-0"
+        aria-hidden="true"
+      >
+        <rect
+          x="3"
+          y="3"
+          width="18"
+          height="18"
+          rx="2.5"
+          stroke="currentColor"
+          strokeWidth="2.4"
+        />
+        <rect
+          x="8.25"
+          y="8.25"
+          width="7.5"
+          height="7.5"
+          rx="1"
+          fill="currentColor"
+        />
+      </svg>
+      <span className="font-mono font-semibold text-[14px] tracking-tight leading-none">
+        OpenCode
+      </span>
+    </span>
+  );
+}
