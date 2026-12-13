@@ -42,11 +42,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${plusJakarta.variable} ${dmSans.variable} scroll-smooth`}
+      className={`${plusJakarta.variable} ${dmSans.variable} scroll-smooth overflow-x-hidden max-w-full`}
     >
       <body
         suppressHydrationWarning
-        className="bg-[#121214] text-white font-sans antialiased selection:bg-[#9B5CFF]/30 selection:text-white overflow-x-hidden"
+        className="bg-[#121214] text-white font-sans antialiased selection:bg-[#9B5CFF]/30 selection:text-white overflow-x-hidden w-full max-w-full"
       >
         {children}
       </body>

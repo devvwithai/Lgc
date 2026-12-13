@@ -123,9 +123,9 @@ export default function WorkShowcaseSection({
   };
 
   return (
-    <div className="relative pt-4 sm:pt-6">
+    <div className="relative w-full max-w-full overflow-hidden pt-4 sm:pt-6">
       {/* Off-White Band with inline SVG curved top shoulder divider emerging halfway behind Our Work */}
-      <div className="relative">
+      <div className="relative w-full max-w-full">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-[210px] sm:top-[220px] bottom-0 flex flex-col"
@@ -135,14 +135,17 @@ export default function WorkShowcaseSection({
         </div>
 
         {/* PART 1: OUR WORK (Sculpted Purple-to-Peach Inline SVG Card on BOTH mobile and desktop) */}
-        <section id="portfolio" className="relative z-10 pb-12 sm:pb-16 md:pb-20">
-          <div className="max-w-[1200px] mx-auto px-4 sm:px-6 md:px-8">
+        <section
+          id="portfolio"
+          className="relative z-10 w-full max-w-full overflow-hidden pb-12 sm:pb-16 md:pb-20"
+        >
+          <div className="w-full max-w-[1200px] mx-auto px-4 sm:px-6 md:px-8">
             <motion.div
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-60px' }}
               transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-              className="relative p-5 sm:p-8 lg:p-11 pb-12 sm:pb-14 drop-shadow-[0_24px_48px_rgba(20,16,32,0.22)]"
+              className="relative w-full max-w-full p-5 sm:p-8 lg:p-11 pb-24 sm:pb-24 lg:pb-14 drop-shadow-[0_24px_48px_rgba(20,16,32,0.22)]"
             >
               {/* Mobile/Tablet Custom Inline SVG Silhouette with bottom-right upward notch */}
               <div className="lg:hidden absolute inset-0 z-0">
@@ -160,8 +163,8 @@ export default function WorkShowcaseSection({
                 </span>
 
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-10 items-start">
-                  <div className="lg:col-span-5">
-                    <h2 className="font-display font-bold uppercase tracking-tight leading-[1.1] text-2xl sm:text-3xl lg:text-[32px] text-white text-balance">
+                  <div className="lg:col-span-5 min-w-0">
+                    <h2 className="font-display font-bold uppercase tracking-tight leading-[1.1] text-2xl sm:text-3xl lg:text-[32px] text-white text-balance break-words">
                       EXPLORE OUR WORK
                       <br />
                       THAT WE&apos;RE PROUDLY
@@ -183,13 +186,13 @@ export default function WorkShowcaseSection({
                   </div>
                 </div>
 
-                {/* Responsive Bento Collage: curated 2-col mobile bento -> 3-col desktop bento */}
-                <div className="mt-7 sm:mt-9 grid grid-cols-2 md:grid-cols-12 gap-3 sm:gap-4 items-stretch">
+                {/* Responsive Bento Collage: full-width stacked on narrow phones -> 2-col on sm -> 3-col desktop bento */}
+                <div className="mt-7 sm:mt-9 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-12 gap-3 sm:gap-4 items-stretch w-full max-w-full">
                   {/* Left Tile on Desktop / Bottom Wide on Mobile: Engineering Studio Desk */}
                   <button
                     type="button"
                     onClick={() => onSelectCaseStudy(caseStudies[2])}
-                    className="group col-span-2 md:col-span-3 order-3 md:order-1 relative min-h-[155px] sm:min-h-[195px] md:min-h-[215px] rounded-[18px] sm:rounded-[20px] overflow-hidden bg-[#18181D] text-left cursor-pointer shadow-lg ring-1 ring-white/15"
+                    className="group w-full min-w-0 sm:col-span-2 md:col-span-3 order-3 md:order-1 relative min-h-[155px] sm:min-h-[195px] md:min-h-[215px] rounded-[18px] sm:rounded-[20px] overflow-hidden bg-[#18181D] text-left cursor-pointer shadow-lg ring-1 ring-white/15 transition-all duration-300 ease-in-out"
                     aria-label="Inspect MedCore AI engineering workspace project"
                   >
                     <Image
@@ -198,17 +201,17 @@ export default function WorkShowcaseSection({
                       fill
                       referrerPolicy="no-referrer"
                       sizes="(max-width: 768px) 100vw, 280px"
-                      className="object-cover object-left transition-transform duration-500 group-hover:scale-105"
+                      className="object-cover object-left transition-transform duration-500 ease-in-out group-hover:scale-105"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent opacity-70 group-hover:opacity-90 transition-opacity" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent opacity-70 group-hover:opacity-90 transition-opacity duration-300 ease-in-out" />
                   </button>
 
-                  {/* Middle Stacked Column on Desktop / Side-by-Side Pair on Mobile */}
-                  <div className="col-span-2 md:col-span-4 order-2 grid grid-cols-2 md:grid-cols-1 gap-3 sm:gap-4">
+                  {/* Middle Stacked Column on Desktop / Clean Stack on Narrow Phones -> Pair on sm */}
+                  <div className="w-full min-w-0 sm:col-span-2 md:col-span-4 order-2 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 gap-3 sm:gap-4">
                     <button
                       type="button"
                       onClick={() => onSelectCaseStudy(caseStudies[1])}
-                      className="group relative min-h-[120px] md:min-h-[118px] rounded-[18px] sm:rounded-[20px] overflow-hidden bg-[#14151C] border border-white/15 p-3.5 sm:p-4 text-left shadow-lg cursor-pointer hover:border-[#9553FF]/70 transition-colors"
+                      className="group w-full min-w-0 relative min-h-[118px] rounded-[18px] sm:rounded-[20px] overflow-hidden bg-[#14151C] border border-white/15 p-3.5 sm:p-4 text-left shadow-lg cursor-pointer hover:border-[#9553FF]/70 transition-all duration-300 ease-in-out"
                       aria-label="Inspect FinPulse Cloud architecture code"
                     >
                       <div className="flex items-center justify-between mb-2">
@@ -217,9 +220,9 @@ export default function WorkShowcaseSection({
                           <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#FFBD2E]" />
                           <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#27C93F]" />
                         </div>
-                        <Terminal className="w-3.5 h-3.5 text-white/40" />
+                        <Terminal className="w-3.5 h-3.5 text-white/40 shrink-0" />
                       </div>
-                      <div className="font-mono text-[9px] sm:text-[10px] leading-relaxed text-white/75 space-y-0.5 select-none overflow-hidden">
+                      <div className="font-mono text-[10px] leading-relaxed text-white/75 space-y-0.5 select-none overflow-hidden">
                         <div className="truncate">
                           <span className="text-[#C792EA]">export async</span>{' '}
                           <span className="text-[#82AAFF]">deployCluster</span>()
@@ -238,11 +241,11 @@ export default function WorkShowcaseSection({
                     <button
                       type="button"
                       onClick={() => onSelectCaseStudy(caseStudies[0])}
-                      className="group relative min-h-[120px] md:min-h-[104px] rounded-[18px] sm:rounded-[20px] overflow-hidden bg-[#EEF2FA] border border-white/70 p-3.5 sm:p-4 text-left shadow-lg cursor-pointer hover:bg-white transition-colors flex flex-col justify-between"
+                      className="group w-full min-w-0 relative min-h-[112px] md:min-h-[104px] rounded-[18px] sm:rounded-[20px] overflow-hidden bg-[#EEF2FA] border border-white/70 p-3.5 sm:p-4 text-left shadow-lg cursor-pointer hover:bg-white transition-all duration-300 ease-in-out flex flex-col justify-between"
                       aria-label="Inspect E-ShopX conversion analytics"
                     >
-                      <div className="flex items-center justify-between mb-2">
-                        <span className="text-[10px] sm:text-[11px] font-bold text-[#1B1D29]">
+                      <div className="flex items-center justify-between gap-2 mb-2">
+                        <span className="text-[11px] font-bold text-[#1B1D29] truncate">
                           Conversion Velocity
                         </span>
                         <BarChart3 className="w-3.5 h-3.5 text-[#863BFF] shrink-0" />
@@ -252,7 +255,7 @@ export default function WorkShowcaseSection({
                           <span
                             key={i}
                             style={{ height: `${h}%` }}
-                            className={`flex-1 rounded-t-sm transition-all duration-300 ${
+                            className={`flex-1 rounded-t-sm transition-all duration-300 ease-in-out ${
                               i >= 5 ? 'bg-[#863BFF]' : 'bg-[#B99BFF]/60'
                             }`}
                           />
@@ -265,7 +268,7 @@ export default function WorkShowcaseSection({
                   <button
                     type="button"
                     onClick={() => onSelectCaseStudy(caseStudies[1])}
-                    className="group col-span-2 md:col-span-5 order-1 md:order-3 relative min-h-[190px] sm:min-h-[225px] lg:mb-5 rounded-[18px] sm:rounded-[20px] overflow-hidden bg-[#18181D] text-left cursor-pointer shadow-xl ring-1 ring-white/20"
+                    className="group w-full min-w-0 sm:col-span-2 md:col-span-5 order-1 md:order-3 relative min-h-[190px] sm:min-h-[225px] lg:mb-5 rounded-[18px] sm:rounded-[20px] overflow-hidden bg-[#18181D] text-left cursor-pointer shadow-xl ring-1 ring-white/20 transition-all duration-300 ease-in-out"
                     aria-label="Inspect enterprise analytics dashboard case study"
                   >
                     <Image
@@ -274,7 +277,7 @@ export default function WorkShowcaseSection({
                       fill
                       referrerPolicy="no-referrer"
                       sizes="(max-width: 768px) 100vw, 480px"
-                      className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                      className="object-cover object-center transition-transform duration-500 ease-in-out group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
                   </button>
@@ -287,16 +290,16 @@ export default function WorkShowcaseSection({
         {/* PART 2: LATEST WORK (Light Canvas Case Study Carousel) */}
         <section
           id="latest-work"
-          className="relative z-10 pt-2 pb-10 sm:pb-12 text-[#141414]"
+          className="relative z-10 w-full max-w-full overflow-hidden pt-2 pb-10 sm:pb-12 text-[#141414]"
         >
-          <div className="max-w-[1200px] mx-auto px-4 sm:px-6 md:px-8">
+          <div className="w-full max-w-[1200px] mx-auto px-4 sm:px-6 md:px-8">
             {/* Header Row */}
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5 sm:gap-6">
-              <div>
+              <div className="min-w-0">
                 <span className="inline-block rounded-full bg-[#9553FF] text-white text-xs font-medium px-5 py-1.5 mb-3.5 sm:mb-4 shadow-sm">
                   Latest Work
                 </span>
-                <h2 className="font-display font-bold uppercase tracking-tight leading-[1.1] text-2xl sm:text-3xl lg:text-[34px] text-[#141414] text-balance">
+                <h2 className="font-display font-bold uppercase tracking-tight leading-[1.1] text-2xl sm:text-3xl lg:text-[34px] text-[#141414] text-balance break-words">
                   WITNESS THE OUTCOME
                   <br />
                   OF OUR DEDICATION AND
@@ -311,7 +314,7 @@ export default function WorkShowcaseSection({
                   type="button"
                   onClick={handlePrev}
                   aria-label="Previous case study"
-                  className="w-11 h-11 rounded-full border border-black/15 hover:border-[#141414] text-[#5A5A66] hover:text-[#141414] flex items-center justify-center transition-colors cursor-pointer"
+                  className="w-11 h-11 rounded-full border border-black/15 hover:border-[#141414] text-[#5A5A66] hover:text-[#141414] flex items-center justify-center transition-all duration-300 ease-in-out hover:scale-105 active:scale-95 cursor-pointer"
                 >
                   <ArrowLeft className="w-4 h-4" />
                 </button>
@@ -319,7 +322,7 @@ export default function WorkShowcaseSection({
                   type="button"
                   onClick={handleNext}
                   aria-label="Next case study"
-                  className="w-11 h-11 rounded-full border border-[#9553FF] text-[#9553FF] hover:bg-[#9553FF] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+                  className="w-11 h-11 rounded-full border border-[#9553FF] text-[#9553FF] hover:bg-[#9553FF] hover:text-white flex items-center justify-center transition-all duration-300 ease-in-out hover:scale-105 active:scale-95 cursor-pointer"
                 >
                   <ArrowRight className="w-4 h-4" />
                 </button>
@@ -338,7 +341,7 @@ export default function WorkShowcaseSection({
                   className="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-8 lg:gap-9 items-center"
                 >
                   {/* Left Visual + Pagination Dots */}
-                  <div className="lg:col-span-5">
+                  <div className="lg:col-span-5 w-full min-w-0">
                     <div className="relative aspect-[4/2.9] w-full rounded-[22px] sm:rounded-[24px] overflow-hidden bg-white shadow-md border border-black/[0.06]">
                       <Image
                         src={current.image}
@@ -358,7 +361,7 @@ export default function WorkShowcaseSection({
                           type="button"
                           onClick={() => setActiveIndex(idx)}
                           aria-label={`View ${study.title} case study`}
-                          className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                          className={`h-2 rounded-full transition-all duration-300 ease-in-out cursor-pointer ${
                             idx === activeIndex
                               ? 'w-7 bg-[#9553FF]'
                               : 'w-2 bg-black/20 hover:bg-black/35'
@@ -369,7 +372,7 @@ export default function WorkShowcaseSection({
                   </div>
 
                   {/* Middle Case Story Description */}
-                  <div className="lg:col-span-4 flex flex-col items-start">
+                  <div className="lg:col-span-4 flex flex-col items-start min-w-0">
                     <h3 className="font-display font-bold text-2xl sm:text-[26px] text-[#9553FF]">
                       {current.title}
                     </h3>
@@ -379,7 +382,7 @@ export default function WorkShowcaseSection({
                     <button
                       type="button"
                       onClick={() => onSelectCaseStudy(current)}
-                      className="mt-5 sm:mt-6 inline-flex items-center gap-2 rounded-full bg-[#9553FF] hover:bg-[#823AF5] text-white font-semibold text-xs px-5 py-2.5 shadow-md transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] whitespace-nowrap cursor-pointer"
+                      className="mt-5 sm:mt-6 inline-flex items-center gap-2 rounded-full bg-[#9553FF] hover:bg-[#823AF5] text-white font-semibold text-xs px-5 py-2.5 shadow-md transition-all duration-300 ease-in-out hover:scale-[1.02] active:scale-[0.98] whitespace-nowrap cursor-pointer"
                     >
                       <span>View case story</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />
@@ -387,16 +390,16 @@ export default function WorkShowcaseSection({
                   </div>
 
                   {/* Right Vertical Verified Outcome Metrics — clean mobile horizontal cards -> exact desktop right-aligned stack */}
-                  <div className="lg:col-span-3 grid grid-cols-1 gap-3 lg:gap-6 lg:justify-items-end">
+                  <div className="lg:col-span-3 grid grid-cols-1 gap-3 lg:gap-6 lg:justify-items-end w-full min-w-0">
                     {current.metrics.map((metric) => (
                       <div
                         key={metric.value}
-                        className="w-full lg:w-auto flex items-center justify-between gap-4 rounded-2xl bg-white/80 border border-black/[0.06] px-4 py-3.5 shadow-xs lg:block lg:bg-transparent lg:border-0 lg:p-0 lg:shadow-none lg:text-right lg:max-w-[215px]"
+                        className="w-full max-w-full lg:w-auto flex items-center justify-between gap-3 sm:gap-4 rounded-2xl bg-white/80 border border-black/[0.06] px-4 py-3.5 shadow-xs lg:block lg:bg-transparent lg:border-0 lg:p-0 lg:shadow-none lg:text-right lg:max-w-[215px] transition-all duration-300 ease-in-out"
                       >
-                        <div className="text-xs lg:text-[11px] leading-snug text-[#5C5C68] lg:text-[#737380] max-w-[220px]">
+                        <div className="min-w-0 flex-1 text-xs lg:text-[11px] leading-snug text-[#5C5C68] lg:text-[#737380] break-words">
                           {metric.label}
                         </div>
-                        <div className="lg:mt-1 font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl tracking-tight text-[#141414] tabular-nums shrink-0">
+                        <div className="lg:mt-1 font-display font-extrabold text-xl sm:text-3xl lg:text-4xl tracking-tight text-[#141414] tabular-nums shrink-0">
                           {metric.value}
                         </div>
                       </div>

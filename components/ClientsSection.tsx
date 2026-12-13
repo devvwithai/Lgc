@@ -16,9 +16,9 @@ export default function ClientsSection() {
   return (
     <section
       id="clients"
-      className="relative pt-14 pb-12 sm:pt-20 sm:pb-16 md:pt-28 md:pb-24"
+      className="relative w-full max-w-full overflow-hidden pt-14 pb-12 sm:pt-20 sm:pb-16 md:pt-28 md:pb-24"
     >
-      <div className="max-w-[1100px] mx-auto px-4 sm:px-6 md:px-8 text-center">
+      <div className="w-full max-w-[1100px] mx-auto px-4 sm:px-6 md:px-8 text-center">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -29,7 +29,7 @@ export default function ClientsSection() {
             Our Clients
           </span>
 
-          <h2 className="mt-4 sm:mt-5 font-display font-bold uppercase tracking-tight leading-[1.12] text-[26px] sm:text-3xl md:text-4xl text-white text-balance">
+          <h2 className="mt-4 sm:mt-5 font-display font-bold uppercase tracking-tight leading-[1.12] text-2xl sm:text-3xl md:text-4xl text-white text-balance">
             GET ON ANOTHER
             <br />
             LEVEL WITH US
@@ -48,15 +48,15 @@ export default function ClientsSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-40px' }}
           transition={{ duration: 0.55, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-10 sm:mt-14 grid grid-cols-2 sm:grid-cols-3 gap-y-8 gap-x-6 sm:gap-12 items-center justify-items-center max-w-[760px] mx-auto"
+          className="mt-10 sm:mt-14 grid grid-cols-2 sm:grid-cols-3 gap-y-8 gap-x-4 sm:gap-12 items-center justify-items-center w-full max-w-[760px] mx-auto"
         >
-          <div className="opacity-90 hover:opacity-100 transition-opacity scale-90 sm:scale-100">
+          <div className="max-w-full flex items-center justify-center opacity-90 hover:opacity-100 transition-all duration-300 ease-in-out scale-85 sm:scale-100">
             <IbmWordmark />
           </div>
-          <div className="opacity-90 hover:opacity-100 transition-opacity scale-90 sm:scale-100">
+          <div className="max-w-full flex items-center justify-center opacity-90 hover:opacity-100 transition-all duration-300 ease-in-out scale-85 sm:scale-100">
             <MicrosoftWordmark />
           </div>
-          <div className="col-span-2 sm:col-span-1 opacity-90 hover:opacity-100 transition-opacity scale-90 sm:scale-100">
+          <div className="col-span-2 sm:col-span-1 max-w-full flex items-center justify-center opacity-90 hover:opacity-100 transition-all duration-300 ease-in-out scale-85 sm:scale-100">
             <MetaWordmark />
           </div>
         </motion.div>
@@ -67,18 +67,18 @@ export default function ClientsSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-40px' }}
           transition={{ duration: 0.55, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-8 sm:mt-12 grid grid-cols-2 md:grid-cols-4 gap-y-8 gap-x-6 md:gap-12 items-center justify-items-center max-w-[920px] mx-auto"
+          className="mt-8 sm:mt-12 grid grid-cols-2 md:grid-cols-4 gap-y-8 gap-x-4 md:gap-12 items-center justify-items-center w-full max-w-[920px] mx-auto"
         >
-          <div className="opacity-90 hover:opacity-100 transition-opacity scale-90 sm:scale-100">
+          <div className="max-w-full flex items-center justify-center opacity-90 hover:opacity-100 transition-all duration-300 ease-in-out scale-85 sm:scale-100">
             <AdobeWordmark />
           </div>
-          <div className="opacity-90 hover:opacity-100 transition-opacity scale-90 sm:scale-100">
+          <div className="max-w-full flex items-center justify-center opacity-90 hover:opacity-100 transition-all duration-300 ease-in-out scale-85 sm:scale-100">
             <AccentureWordmark />
           </div>
-          <div className="opacity-90 hover:opacity-100 transition-opacity scale-90 sm:scale-100">
+          <div className="max-w-full flex items-center justify-center opacity-90 hover:opacity-100 transition-all duration-300 ease-in-out scale-85 sm:scale-100">
             <SalesforceWordmark />
           </div>
-          <div className="opacity-90 hover:opacity-100 transition-opacity scale-90 sm:scale-100">
+          <div className="max-w-full flex items-center justify-center opacity-90 hover:opacity-100 transition-all duration-300 ease-in-out scale-85 sm:scale-100">
             <CiscoWordmark />
           </div>
         </motion.div>

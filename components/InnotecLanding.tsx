@@ -24,10 +24,10 @@ export default function InnotecLanding() {
   };
 
   return (
-    <div className="min-h-screen bg-[#121214] text-white">
+    <div className="min-h-screen w-full max-w-full overflow-x-hidden bg-[#121214] text-white">
       <Navbar onOpenModal={handleOpenModal} />
 
-      <main>
+      <main className="w-full max-w-full overflow-x-hidden">
         <HeroSection onOpenModal={handleOpenModal} />
         <AdvantagesSection />
         <ServicesSection onOpenModal={handleOpenModal} />

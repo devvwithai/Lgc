@@ -102,18 +102,18 @@ function FaqAccordionCard({
   onToggle: () => void;
 }) {
   return (
-    <div className="rounded-[16px] sm:rounded-[18px] bg-[#1C1C20] border border-white/[0.07] hover:border-white/[0.14] transition-colors overflow-hidden">
+    <div className="w-full max-w-full rounded-[16px] sm:rounded-[18px] bg-[#1C1C20] border border-white/[0.07] hover:border-white/[0.14] transition-all duration-300 ease-in-out overflow-hidden">
       <button
         type="button"
         onClick={onToggle}
         aria-expanded={isOpen}
-        className="w-full min-h-[56px] px-4 sm:px-6 py-4 sm:py-5 flex items-center justify-between gap-3 sm:gap-4 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#9553FF]"
+        className="w-full min-h-[56px] px-4 sm:px-6 py-4 sm:py-5 flex items-center justify-between gap-3 sm:gap-4 text-left cursor-pointer transition-all duration-300 ease-in-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#9553FF]"
       >
-        <span className="font-display font-medium text-[13px] sm:text-[13.5px] leading-snug text-white/95">
+        <span className="min-w-0 flex-1 font-display font-medium text-[13px] sm:text-[13.5px] leading-snug text-white/95 break-words">
           {item.question}
         </span>
         <ChevronDown
-          className={`w-4 h-4 shrink-0 text-white/55 transition-transform duration-200 ${
+          className={`w-4 h-4 shrink-0 text-white/55 transition-transform duration-300 ease-in-out ${
             isOpen ? 'rotate-180 text-[#9553FF]' : ''
           }`}
         />
@@ -146,8 +146,11 @@ export default function FaqSection() {
   };
 
   return (
-    <section id="faq" className="relative py-12 sm:py-16 md:py-24">
-      <div className="max-w-[1140px] mx-auto px-4 sm:px-6 md:px-8">
+    <section
+      id="faq"
+      className="relative w-full max-w-full overflow-hidden py-12 sm:py-16 md:py-24"
+    >
+      <div className="w-full max-w-[1140px] mx-auto px-4 sm:px-6 md:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -159,7 +162,7 @@ export default function FaqSection() {
             Have a Question?
           </span>
 
-          <h2 className="mt-4 sm:mt-5 font-display font-bold uppercase tracking-tight leading-[1.12] text-[26px] sm:text-3xl md:text-4xl text-white">
+          <h2 className="mt-4 sm:mt-5 font-display font-bold uppercase tracking-tight leading-[1.12] text-2xl sm:text-3xl md:text-4xl text-white">
             FREQUENTLY ASKED
             <br />
             QUESTION

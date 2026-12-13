@@ -15,15 +15,15 @@ export default function FooterSection({ onOpenModal }: FooterSectionProps) {
   return (
     <footer
       id="footer"
-      className="relative pt-6 pb-10 sm:pt-10 sm:pb-14 md:pt-14 md:pb-16"
+      className="relative w-full max-w-full overflow-hidden pt-6 pb-10 sm:pt-10 sm:pb-14 md:pt-14 md:pb-16"
     >
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 md:px-8">
+      <div className="w-full max-w-[1200px] mx-auto px-4 sm:px-6 md:px-8">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-40px' }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="relative drop-shadow-[0_28px_64px_rgba(0,0,0,0.45)]"
+          className="relative w-full max-w-full drop-shadow-[0_28px_64px_rgba(0,0,0,0.45)]"
         >
           {/* Mobile/Tablet Custom Inline SVG Stepped Silhouette (zero CSS box fallback!) */}
           <div className="lg:hidden absolute inset-0 z-0">
@@ -36,11 +36,11 @@ export default function FooterSection({ onOpenModal }: FooterSectionProps) {
           </div>
 
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 items-stretch min-h-[330px]">
-            {/* Left Links + Centered Social Row */}
-            <div className="lg:col-span-7 p-6 sm:p-9 lg:p-12 pt-8 sm:pt-10 flex flex-col justify-between">
-              <div className="grid grid-cols-2 gap-6 sm:gap-10 max-w-[420px]">
+            {/* Left Links + Centered Social Row — cleared below top-right SVG step on phones/tablets */}
+            <div className="lg:col-span-7 px-6 pb-6 pt-24 sm:px-9 sm:pb-9 sm:pt-24 lg:p-12 flex flex-col justify-between min-w-0">
+              <div className="grid grid-cols-2 gap-5 sm:gap-10 w-full max-w-[420px]">
                 {/* Menu Column */}
-                <div>
+                <div className="min-w-0">
                   <h3 className="font-display font-bold text-base sm:text-lg text-white mb-3.5 sm:mb-4">
                     Menu
                   </h3>
@@ -83,7 +83,7 @@ export default function FooterSection({ onOpenModal }: FooterSectionProps) {
                 </div>
 
                 {/* Support Column */}
-                <div>
+                <div className="min-w-0">
                   <h3 className="font-display font-bold text-base sm:text-lg text-white mb-3.5 sm:mb-4">
                     Support
                   </h3>
@@ -91,7 +91,7 @@ export default function FooterSection({ onOpenModal }: FooterSectionProps) {
                     <li>
                       <a
                         href="#faq"
-                        className="hover:text-white hover:underline underline-offset-4 transition-colors"
+                        className="hover:text-white hover:underline underline-offset-4 transition-all duration-300 ease-in-out"
                       >
                         Help Center
                       </a>
@@ -100,7 +100,7 @@ export default function FooterSection({ onOpenModal }: FooterSectionProps) {
                       <button
                         type="button"
                         onClick={() => onOpenModal('Cookie Policy Inquiry')}
-                        className="hover:text-white hover:underline underline-offset-4 transition-colors cursor-pointer"
+                        className="hover:text-white hover:underline underline-offset-4 transition-all duration-300 ease-in-out cursor-pointer text-left"
                       >
                         Cookie Policy
                       </button>
@@ -109,7 +109,7 @@ export default function FooterSection({ onOpenModal }: FooterSectionProps) {
                       <button
                         type="button"
                         onClick={() => onOpenModal('Terms of Services')}
-                        className="hover:text-white hover:underline underline-offset-4 transition-colors cursor-pointer"
+                        className="hover:text-white hover:underline underline-offset-4 transition-all duration-300 ease-in-out cursor-pointer text-left"
                       >
                         Terms of services
                       </button>
@@ -118,7 +118,7 @@ export default function FooterSection({ onOpenModal }: FooterSectionProps) {
                       <button
                         type="button"
                         onClick={() => onOpenModal('Data & Privacy Policy')}
-                        className="hover:text-white hover:underline underline-offset-4 transition-colors cursor-pointer"
+                        className="hover:text-white hover:underline underline-offset-4 transition-all duration-300 ease-in-out cursor-pointer text-left"
                       >
                         Privacy Policy
                       </button>
@@ -136,7 +136,7 @@ export default function FooterSection({ onOpenModal }: FooterSectionProps) {
                     onOpenModal('Connect on Instagram');
                   }}
                   aria-label="Innotec on Instagram"
-                  className="w-11 h-11 rounded-full bg-white/15 backdrop-blur-md hover:bg-white/25 text-white flex items-center justify-center transition-all hover:scale-105"
+                  className="w-11 h-11 rounded-full bg-white/15 backdrop-blur-md hover:bg-white/25 text-white flex items-center justify-center transition-all duration-300 ease-in-out hover:scale-105"
                 >
                   <Instagram className="w-5 h-5" />
                 </a>
@@ -147,7 +147,7 @@ export default function FooterSection({ onOpenModal }: FooterSectionProps) {
                     onOpenModal('Connect on Facebook');
                   }}
                   aria-label="Innotec on Facebook"
-                  className="w-11 h-11 rounded-full bg-white/15 backdrop-blur-md hover:bg-white/25 text-white flex items-center justify-center transition-all hover:scale-105"
+                  className="w-11 h-11 rounded-full bg-white/15 backdrop-blur-md hover:bg-white/25 text-white flex items-center justify-center transition-all duration-300 ease-in-out hover:scale-105"
                 >
                   <Facebook className="w-5 h-5" />
                 </a>
@@ -158,7 +158,7 @@ export default function FooterSection({ onOpenModal }: FooterSectionProps) {
                     onOpenModal('Connect on LinkedIn');
                   }}
                   aria-label="Innotec on LinkedIn"
-                  className="w-11 h-11 rounded-full bg-white/15 backdrop-blur-md hover:bg-white/25 text-white flex items-center justify-center transition-all hover:scale-105"
+                  className="w-11 h-11 rounded-full bg-white/15 backdrop-blur-md hover:bg-white/25 text-white flex items-center justify-center transition-all duration-300 ease-in-out hover:scale-105"
                 >
                   <Linkedin className="w-5 h-5" />
                 </a>

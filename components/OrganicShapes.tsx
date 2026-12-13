@@ -1,9 +1,9 @@
 import React from 'react';
 
 /**
- * Exact inline SVG organic silhouettes, multi-layer purple blobs,
- * and curved section dividers matching the Innotec design across
- * both mobile and desktop viewports (zero basic CSS box fallbacks).
+ * Custom inline SVG organic silhouettes, multi-layer purple wave blobs,
+ * and curved section dividers tuned cleanly for mobile, tablet, and desktop
+ * so nothing ever overlaps or clips on narrow viewports.
  * Note: Used strictly for architectural shapes & dividers; all UI icons remain Lucide React.
  */
 
@@ -16,7 +16,7 @@ export function HeroOrganicClipDef({ id = 'hero-organic-clip' }: { id?: string }
       aria-hidden="true"
     >
       <defs>
-        {/* Exact deep organic top-left concave L-cutout + subtle bottom-left contour matching screenshot */}
+        {/* Exact deep organic top-left concave L-cutout matching screenshot */}
         <clipPath id={id} clipPathUnits="objectBoundingBox">
           <path d="M 0.285,0.00 L 0.915,0.00 C 0.966,0.00 1.00,0.034 1.00,0.085 L 1.00,0.915 C 1.00,0.966 0.966,1.00 0.915,1.00 L 0.085,1.00 C 0.034,1.00 0.00,0.966 0.00,0.915 L 0.00,0.305 C 0.00,0.255 0.036,0.222 0.092,0.222 L 0.145,0.222 C 0.205,0.222 0.222,0.195 0.222,0.135 L 0.222,0.082 C 0.222,0.028 0.244,0.00 0.285,0.00 Z" />
         </clipPath>
@@ -26,8 +26,7 @@ export function HeroOrganicClipDef({ id = 'hero-organic-clip' }: { id?: string }
 }
 
 /**
- * Multi-layered organic purple wave blobs overlaid subtly inside the Hero silhouette
- * to match the flowing luminous violet & lavender ribbons behind the subject.
+ * Multi-layered organic purple wave blobs overlaid subtly inside the Hero silhouette.
  */
 export function HeroOrganicBlobsOverlay() {
   return (
@@ -47,17 +46,14 @@ export function HeroOrganicBlobsOverlay() {
           <stop offset="100%" stopColor="#8C42FF" stopOpacity="0.06" />
         </linearGradient>
       </defs>
-      {/* Top-right sweeping organic purple blob */}
       <path
         d="M 270,-30 C 370,-20 480,45 490,155 C 500,245 425,275 365,245 C 305,215 290,130 220,105 C 150,80 185,-38 270,-30 Z"
         fill="url(#hero-blob-a)"
       />
-      {/* Mid-left flowing organic lavender ribbon */}
       <path
         d="M -30,175 C 55,140 130,210 195,280 C 260,350 375,335 485,395 L 485,510 L -30,510 Z"
         fill="url(#hero-blob-b)"
       />
-      {/* Soft top luminous organic arc */}
       <path
         d="M 110,360 C 175,315 280,340 360,295 C 420,260 460,275 490,315 L 490,410 C 395,365 280,420 170,415 C 105,412 65,390 110,360 Z"
         fill="#FFFFFF"
@@ -80,9 +76,9 @@ export function AdvantagesOrganicClipDefs() {
         <clipPath id="advantages-clip-desktop" clipPathUnits="objectBoundingBox">
           <path d="M 0.032,0.00 L 0.34,0.00 C 0.378,0.00 0.392,0.022 0.408,0.066 C 0.422,0.106 0.438,0.13 0.476,0.13 L 0.968,0.13 C 0.986,0.13 1.00,0.152 1.00,0.184 L 1.00,0.942 C 1.00,0.976 0.984,1.00 0.962,1.00 L 0.038,1.00 C 0.016,1.00 0.00,0.976 0.00,0.942 L 0.00,0.058 C 0.00,0.024 0.015,0.00 0.032,0.00 Z" />
         </clipPath>
-        {/* Mobile sculpted top-right S-curve step proportioned for phones */}
+        {/* Mobile sculpted organic contour (clean full-width curves with zero header collision) */}
         <clipPath id="advantages-clip-mobile" clipPathUnits="objectBoundingBox">
-          <path d="M 0.06,0.00 L 0.32,0.00 C 0.38,0.00 0.40,0.016 0.425,0.044 C 0.45,0.072 0.475,0.088 0.54,0.088 L 0.94,0.088 C 0.976,0.088 1.00,0.108 1.00,0.138 L 1.00,0.955 C 1.00,0.982 0.972,1.00 0.935,1.00 L 0.065,1.00 C 0.028,1.00 0.00,0.982 0.00,0.955 L 0.00,0.045 C 0.00,0.018 0.026,0.00 0.06,0.00 Z" />
+          <path d="M 0.065,0.00 L 0.935,0.00 C 0.972,0.00 1.00,0.018 1.00,0.045 L 1.00,0.955 C 1.00,0.982 0.972,1.00 0.935,1.00 L 0.065,1.00 C 0.028,1.00 0.00,0.982 0.00,0.955 L 0.00,0.045 C 0.00,0.018 0.028,0.00 0.065,0.00 Z" />
         </clipPath>
       </defs>
     </svg>
@@ -91,7 +87,6 @@ export function AdvantagesOrganicClipDefs() {
 
 /**
  * Custom inline SVG organic purple-to-peach backdrop for "Our Services"
- * Includes both desktop & mobile-tuned organic stepped shoulders and layered wave blobs.
  */
 export function ServicesOrganicBackdrop({
   variant = 'desktop',
@@ -125,8 +120,8 @@ export function ServicesOrganicBackdrop({
         </linearGradient>
         <clipPath id={`${uid}-clip`}>
           {isMobile ? (
-            /* Mobile sculpted top-left concave shoulder right below "Our Services" pill */
-            <path d="M 28,46 L 166,46 C 194,46 206,32 218,16 C 230,4 244,0 272,0 L 392,0 C 408,0 420,14 420,30 L 420,728 C 420,746 406,760 388,760 L 32,760 C 14,760 0,746 0,728 L 0,76 C 0,58 12,46 28,46 Z" />
+            /* Mobile sculpted organic wave panel with smooth curved shoulders */
+            <path d="M 32,0 L 388,0 C 406,0 420,14 420,32 L 420,728 C 420,746 406,760 388,760 L 32,760 C 14,760 0,746 0,728 L 0,32 C 0,14 14,0 32,0 Z" />
           ) : (
             /* Desktop sculpted top-left concave shoulder matching screenshot exactly */
             <path d="M 38,56 L 306,56 C 344,56 360,40 376,20 C 392,4 410,0 444,0 L 1160,0 C 1184,0 1200,18 1200,42 L 1200,536 C 1200,560 1182,580 1158,580 L 42,580 C 18,580 0,560 0,536 L 0,96 C 0,72 16,56 38,56 Z" />
@@ -143,7 +138,7 @@ export function ServicesOrganicBackdrop({
         {isMobile ? (
           <>
             <path
-              d="M -30,220 C 90,145 190,295 310,205 C 370,160 410,175 450,145 L 450,385 C 340,455 210,300 95,380 C 30,425 -10,410 -30,445 Z"
+              d="M -30,190 C 90,115 190,265 310,175 C 370,130 410,145 450,115 L 450,365 C 340,435 210,280 95,360 C 30,405 -10,390 -30,425 Z"
               fill={`url(#${uid}-wave1)`}
             />
             <path
@@ -175,7 +170,6 @@ export function ServicesOrganicBackdrop({
 
 /**
  * Custom inline SVG organic purple-to-peach backdrop for "Our Work"
- * Features the exact bottom-right concave upward cutout on BOTH mobile and desktop.
  */
 export function PortfolioOrganicBackdrop({
   variant = 'desktop',
@@ -205,8 +199,8 @@ export function PortfolioOrganicBackdrop({
         </linearGradient>
         <clipPath id={`${uid}-clip`}>
           {isMobile ? (
-            /* Mobile bottom-right sculpted upward notch */
-            <path d="M 28,0 L 392,0 C 408,0 420,14 420,30 L 420,564 C 420,582 406,594 388,594 L 278,594 C 250,594 238,608 226,624 C 214,636 200,640 174,640 L 28,640 C 12,640 0,626 0,610 L 0,30 C 0,14 12,0 28,0 Z" />
+            /* Mobile sculpted bottom-right wave notch safely clear of bento cards */
+            <path d="M 28,0 L 392,0 C 408,0 420,14 420,30 L 420,584 C 420,602 406,612 388,612 L 288,612 C 260,612 248,622 236,632 C 224,638 210,640 184,640 L 28,640 C 12,640 0,626 0,610 L 0,30 C 0,14 12,0 28,0 Z" />
           ) : (
             /* Desktop bottom-right sculpted upward notch */
             <path d="M 40,0 L 1160,0 C 1184,0 1200,18 1200,42 L 1200,420 C 1200,444 1182,462 1158,462 L 930,462 C 894,462 878,476 862,498 C 846,514 830,520 796,520 L 40,520 C 18,520 0,502 0,478 L 0,42 C 0,18 18,0 40,0 Z" />
@@ -248,7 +242,6 @@ export function PortfolioOrganicBackdrop({
 
 /**
  * Custom inline SVG top curved shoulder divider for the off-white Latest Work band
- * (replaces CSS border-radius with a smooth sculpted organic arch).
  */
 export function LightBandTopWave() {
   return (
@@ -267,8 +260,7 @@ export function LightBandTopWave() {
 }
 
 /**
- * Custom inline SVG bottom sweeping S-curve divider for the off-white Latest Work band:
- * Left ~54% steps UP cleanly, right ~46% curves DOWN smoothly to frame the +25% metric.
+ * Custom inline SVG bottom sweeping S-curve divider for the off-white Latest Work band
  */
 export function LightBandBottomWave() {
   return (
@@ -288,7 +280,6 @@ export function LightBandBottomWave() {
 
 /**
  * Custom inline SVG organic purple-to-peach backdrop for "Why Collaborate With Innotec?"
- * Features exact stepped top-right S-curve shoulder on BOTH mobile and desktop.
  */
 export function CollaborateOrganicBackdrop({
   variant = 'desktop',
@@ -318,8 +309,8 @@ export function CollaborateOrganicBackdrop({
         </linearGradient>
         <clipPath id={`${uid}-clip`}>
           {isMobile ? (
-            /* Mobile sculpted top-right S-curve step */
-            <path d="M 28,0 L 242,0 C 268,0 280,14 292,32 C 304,48 318,56 346,56 L 392,56 C 408,56 420,68 420,86 L 420,790 C 420,806 406,820 388,820 L 30,820 C 14,820 0,806 0,790 L 0,30 C 0,14 12,0 28,0 Z" />
+            /* Mobile clean organic wave silhouette so centered text never collides with a narrow notch */
+            <path d="M 32,0 L 388,0 C 406,0 420,14 420,32 L 420,788 C 420,806 406,820 388,820 L 32,820 C 14,820 0,806 0,788 L 0,32 C 0,14 14,0 32,0 Z" />
           ) : (
             /* Desktop sculpted top-right S-curve step */
             <path d="M 40,0 L 684,0 C 722,0 740,16 756,42 C 772,64 790,76 826,76 L 1158,76 C 1182,76 1200,94 1200,118 L 1200,478 C 1200,502 1182,520 1158,520 L 40,520 C 18,520 0,502 0,478 L 0,42 C 0,18 18,0 40,0 Z" />
@@ -334,10 +325,20 @@ export function CollaborateOrganicBackdrop({
           fill={`url(#${uid}-grad)`}
         />
         {isMobile ? (
-          <path
-            d="M -25,280 C 95,205 210,360 340,255 C 385,220 415,235 445,215 L 445,495 C 305,545 185,395 55,465 C 15,485 -10,480 -25,500 Z"
-            fill={`url(#${uid}-wave)`}
-          />
+          <>
+            <path
+              d="M -25,220 C 95,145 210,300 340,195 C 385,160 415,175 445,155 L 445,445 C 305,495 185,345 55,415 C 15,435 -10,430 -25,450 Z"
+              fill={`url(#${uid}-wave)`}
+            />
+            <ellipse
+              cx="360"
+              cy="60"
+              rx="140"
+              ry="90"
+              fill="#FFFFFF"
+              fillOpacity="0.12"
+            />
+          </>
         ) : (
           <path
             d="M -60,290 C 160,170 360,350 620,230 C 840,130 1030,240 1260,140 L 1260,425 C 980,495 770,320 510,435 C 260,535 110,390 -60,475 Z"
@@ -351,7 +352,6 @@ export function CollaborateOrganicBackdrop({
 
 /**
  * Custom inline SVG organic purple-to-lavender backdrop for the Footer
- * Features the exact stepped top-right S-curve shoulder on BOTH mobile and desktop.
  */
 export function FooterOrganicBackdrop({
   variant = 'desktop',
@@ -381,8 +381,8 @@ export function FooterOrganicBackdrop({
         </linearGradient>
         <clipPath id={`${uid}-clip`}>
           {isMobile ? (
-            /* Mobile sculpted top-right S-curve step */
-            <path d="M 28,0 L 236,0 C 262,0 274,14 286,32 C 298,48 312,56 340,56 L 392,56 C 408,56 420,70 420,86 L 420,530 C 420,546 406,560 388,560 L 30,560 C 14,560 0,546 0,530 L 0,30 C 0,14 12,0 28,0 Z" />
+            /* Mobile clean organic wave silhouette with full breathing room */
+            <path d="M 32,0 L 388,0 C 406,0 420,14 420,32 L 420,528 C 420,546 406,560 388,560 L 32,560 C 14,560 0,546 0,528 L 0,32 C 0,14 14,0 32,0 Z" />
           ) : (
             /* Desktop sculpted top-right S-curve step */
             <path d="M 38,0 L 714,0 C 750,0 768,16 784,42 C 798,66 816,78 852,78 L 1160,78 C 1184,78 1200,96 1200,120 L 1200,312 C 1200,334 1182,350 1160,350 L 38,350 C 16,350 0,334 0,312 L 0,38 C 0,16 16,0 38,0 Z" />
@@ -398,7 +398,7 @@ export function FooterOrganicBackdrop({
         />
         {isMobile ? (
           <path
-            d="M -25,215 C 95,145 215,275 345,190 C 390,160 415,175 445,155 L 445,570 L -25,570 Z"
+            d="M -25,185 C 95,115 215,245 345,160 C 390,130 415,145 445,125 L 445,570 L -25,570 Z"
             fill={`url(#${uid}-wave)`}
           />
         ) : (

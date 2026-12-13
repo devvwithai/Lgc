@@ -29,19 +29,19 @@ export default function HeroSection({ onOpenModal }: HeroSectionProps) {
   };
 
   return (
-    <section className="relative pt-6 pb-10 sm:pt-8 sm:pb-14 md:pt-12 md:pb-18">
+    <section className="relative w-full max-w-full overflow-hidden pt-6 pb-10 sm:pt-8 sm:pb-14 md:pt-12 md:pb-18">
       <HeroOrganicClipDef id="hero-organic-clip" />
 
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 md:px-8">
+      <div className="w-full max-w-[1200px] mx-auto px-4 sm:px-6 md:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-9 sm:gap-11 lg:gap-10 items-center">
           {/* Left Column: Headline, Pill Input, Body, Trust Strip */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-7 flex flex-col"
+            className="lg:col-span-7 flex flex-col min-w-0 w-full max-w-full"
           >
-            <h1 className="font-display font-bold uppercase tracking-[-0.025em] leading-[1.09] text-[30px] sm:text-[42px] md:text-[50px] lg:text-[54px] xl:text-[58px] text-white">
+            <h1 className="font-display font-bold uppercase tracking-[-0.025em] leading-[1.09] text-[24px] min-[375px]:text-[28px] sm:text-[42px] md:text-[50px] lg:text-[54px] xl:text-[58px] text-white break-words">
               YOUR <span className="text-[#9553FF]">PARTNER</span> FOR
               <br />
               COMPREHENSIVE <span className="text-[#9553FF]">IT</span>
@@ -52,7 +52,7 @@ export default function HeroSection({ onOpenModal }: HeroSectionProps) {
             {/* Pill Problem Input + Warm Cream Let's Talk CTA */}
             <form
               onSubmit={handleSubmit}
-              className="mt-6 sm:mt-8 w-full max-w-[495px] flex items-center bg-[#232327]/95 backdrop-blur-md border border-white/[0.09] rounded-full p-1.5 pl-4 sm:pl-6 shadow-xl focus-within:border-[#9553FF]/70 transition-colors"
+              className="mt-6 sm:mt-8 w-full max-w-[495px] flex max-[359px]:flex-col max-[359px]:items-stretch max-[359px]:rounded-2xl max-[359px]:p-2.5 max-[359px]:gap-2 items-center bg-[#232327]/95 backdrop-blur-md border border-white/[0.09] rounded-full p-1.5 pl-4 sm:pl-6 shadow-xl focus-within:border-[#9553FF]/70 transition-all duration-300 ease-in-out"
             >
               <label htmlFor="hero-problem-input" className="sr-only">
                 Enter your problem
@@ -63,14 +63,14 @@ export default function HeroSection({ onOpenModal }: HeroSectionProps) {
                 value={problem}
                 onChange={(e) => setProblem(e.target.value)}
                 placeholder="Enter your problem"
-                className="flex-1 min-w-0 bg-transparent text-[13px] sm:text-sm text-white placeholder:text-white/45 focus:outline-none pr-2 sm:pr-3 min-h-[40px]"
+                className="flex-1 min-w-0 w-full bg-transparent text-[13px] sm:text-sm text-white placeholder:text-white/45 focus:outline-none pr-2 sm:pr-3 min-h-[40px]"
               />
               <button
                 type="submit"
-                className="inline-flex items-center gap-2 sm:gap-2.5 rounded-full bg-[#F3DEC8] hover:bg-[#FAF0E4] text-[#141414] font-semibold text-xs sm:text-[13px] pl-4 sm:pl-5 pr-1.5 py-1.5 transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] whitespace-nowrap shrink-0 cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 sm:gap-2.5 rounded-full bg-[#F3DEC8] hover:bg-[#FAF0E4] text-[#141414] font-semibold text-xs sm:text-[13px] pl-3.5 sm:pl-5 pr-1.5 py-1.5 transition-all duration-300 ease-in-out hover:scale-[1.02] active:scale-[0.98] whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <span>Let&apos;s Talk</span>
-                <span className="w-7 h-7 rounded-full bg-[#141414] text-white flex items-center justify-center">
+                <span className="w-7 h-7 rounded-full bg-[#141414] text-white flex items-center justify-center shrink-0">
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </span>
               </button>
@@ -85,11 +85,17 @@ export default function HeroSection({ onOpenModal }: HeroSectionProps) {
               excellence.
             </p>
 
-            {/* Muted Enterprise Partner Strip — evenly spaced on phones */}
-            <div className="mt-7 sm:mt-10 pt-2 flex items-center justify-between sm:justify-start gap-4 sm:gap-11 max-w-[360px] sm:max-w-none">
-              <IbmWordmark muted />
-              <MicrosoftWordmark muted />
-              <CiscoWordmark muted />
+            {/* Muted Enterprise Partner Strip — cleanly wraps on small phones */}
+            <div className="mt-7 sm:mt-10 pt-2 flex flex-wrap items-center justify-between sm:justify-start gap-x-4 gap-y-4 sm:gap-11 w-full max-w-[360px] sm:max-w-none">
+              <div className="shrink-0 scale-90 sm:scale-100 origin-left">
+                <IbmWordmark muted />
+              </div>
+              <div className="shrink-0 scale-90 sm:scale-100 origin-left">
+                <MicrosoftWordmark muted />
+              </div>
+              <div className="shrink-0 scale-90 sm:scale-100 origin-left">
+                <CiscoWordmark muted />
+              </div>
             </div>
           </motion.div>
 
@@ -142,9 +148,9 @@ export default function HeroSection({ onOpenModal }: HeroSectionProps) {
               <a
                 href="#advantages"
                 aria-label="Explore our team and advantages"
-                className="group absolute top-1 left-1 sm:top-2 sm:left-2 z-20 w-13 h-13 sm:w-15 sm:h-15 md:w-16 md:h-16 rounded-full bg-[#F3DEC8] hover:bg-[#FAF0E4] text-[#141414] flex items-center justify-center shadow-[0_12px_32px_rgba(0,0,0,0.48)] ring-4 ring-[#121214] transition-transform duration-200 hover:scale-105 active:scale-95"
+                className="group absolute top-1 left-1 sm:top-2 sm:left-2 z-20 w-11 h-11 min-[390px]:w-12 min-[390px]:h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 rounded-full bg-[#F3DEC8] hover:bg-[#FAF0E4] text-[#141414] flex items-center justify-center shadow-[0_12px_32px_rgba(0,0,0,0.48)] ring-4 ring-[#121214] transition-all duration-300 ease-in-out hover:scale-105 active:scale-95"
               >
-                <ArrowDownRight className="w-5 h-5 sm:w-6 sm:h-6 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
+                <ArrowDownRight className="w-4 h-4 min-[390px]:w-5 min-[390px]:h-5 sm:w-6 sm:h-6 transition-transform duration-300 ease-in-out group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
               </a>
             </div>
           </motion.div>

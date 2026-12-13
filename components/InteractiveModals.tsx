@@ -184,13 +184,13 @@ export function ConsultationModal({
             exit={{ opacity: 0, scale: 0.96, y: 12 }}
             transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-[480px] rounded-[28px] bg-[#1A1A1F] border border-white/10 p-6 sm:p-8 text-white shadow-2xl relative"
+            className="w-full max-w-[480px] max-h-[90vh] overflow-y-auto rounded-[28px] bg-[#1A1A1F] border border-white/10 p-6 sm:p-8 text-white shadow-2xl relative"
           >
             <button
               type="button"
               onClick={onClose}
               aria-label="Close modal"
-              className="absolute top-5 right-5 w-9 h-9 rounded-full bg-white/[0.06] hover:bg-white/[0.12] text-white/70 hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+              className="absolute top-5 right-5 w-9 h-9 rounded-full bg-white/[0.06] hover:bg-white/[0.12] text-white/70 hover:text-white flex items-center justify-center transition-all duration-300 ease-in-out cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -272,8 +272,8 @@ export function CaseStudyModal({
               </div>
             </div>
 
-            <div className="p-6 sm:p-8 space-y-6">
-              <div className="grid grid-cols-3 gap-3">
+            <div className="p-5 sm:p-8 space-y-6">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 {study.metrics.map((m) => (
                   <div
                     key={m.value}

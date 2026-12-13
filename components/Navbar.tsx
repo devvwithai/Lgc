@@ -109,9 +109,9 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
   return (
     <header
       ref={navRef}
-      className="sticky top-0 z-50 w-full bg-[#121214]/90 backdrop-blur-xl border-b border-white/[0.06]"
+      className="sticky top-0 z-50 w-full max-w-full bg-[#121214]/90 backdrop-blur-xl border-b border-white/[0.06]"
     >
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 md:px-8 h-16 md:h-20 flex items-center justify-between gap-4 md:gap-8">
+      <div className="w-full max-w-[1200px] mx-auto px-4 sm:px-6 md:px-8 h-16 md:h-20 flex items-center justify-between gap-2 sm:gap-4 md:gap-8">
         {/* Zone 1: Brand Wordmark */}
         <a
           href="#"
@@ -236,11 +236,11 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
         </nav>
 
         {/* Zone 3: Single Primary Action + Mobile Drawer Toggle */}
-        <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           <button
             type="button"
             onClick={() => onOpenModal('Free Consultation')}
-            className="inline-flex items-center justify-center rounded-full bg-[#F3DEC8] hover:bg-[#FAF0E4] text-[#141414] font-semibold text-xs sm:text-[13px] px-4 sm:px-6 py-2 sm:py-2.5 transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9553FF]"
+            className="inline-flex items-center justify-center rounded-full bg-[#F3DEC8] hover:bg-[#FAF0E4] text-[#141414] font-semibold text-xs sm:text-[13px] px-3.5 sm:px-6 py-2 sm:py-2.5 transition-all duration-300 ease-in-out hover:scale-[1.02] active:scale-[0.98] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9553FF]"
           >
             Try it Free
           </button>
@@ -248,14 +248,14 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
           <button
             type="button"
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="lg:hidden inline-flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/[0.07] border border-white/10 text-white hover:bg-white/[0.14] transition-colors cursor-pointer"
+            className="lg:hidden inline-flex items-center justify-center w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-white/[0.07] border border-white/10 text-white hover:bg-white/[0.14] transition-all duration-300 ease-in-out cursor-pointer shrink-0"
             aria-label="Toggle navigation menu"
             aria-expanded={mobileOpen}
           >
             {mobileOpen ? (
-              <X className="w-5 h-5" />
+              <X className="w-4 h-4 sm:w-5 sm:h-5" />
             ) : (
-              <Menu className="w-5 h-5" />
+              <Menu className="w-4 h-4 sm:w-5 sm:h-5" />
             )}
           </button>
         </div>
@@ -285,7 +285,7 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
                   key={link.label}
                   href={link.href}
                   onClick={() => setMobileOpen(false)}
-                  className="flex items-center justify-between py-3 px-3 rounded-xl text-[15px] font-medium text-white/85 hover:text-white hover:bg-white/[0.05] transition-colors"
+                  className="flex items-center justify-between py-3 px-3 rounded-xl text-[15px] font-medium text-white/85 hover:text-white hover:bg-white/[0.05] transition-all duration-300 ease-in-out"
                 >
                   <span>{link.label}</span>
                   <ArrowUpRight className="w-4 h-4 text-white/35" />
