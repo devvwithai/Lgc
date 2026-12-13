@@ -22,27 +22,27 @@ const testimonialPages: Testimonial[][] = [
   [
     {
       quote:
-        'Working with Innotec was a game-changer for my e-commerce business. Their team understood our challenges and delivered a revamped website that not only looks fantastic but also performs exceptionally well.',
-      name: 'Sandra M.',
-      role: 'E-Commerce Entrepreneur',
+        'Moving our 800-player Minecraft network to Legacy Cloud Game Servers was night and day. Zero TPS drops, instant modpack deploys, and their DDoS protection absorbed a huge attack without a single player disconnecting.',
+      name: 'Marcus D.',
+      role: 'Minecraft Network Owner',
       accent: 'purple',
       avatar: womanPortrait,
       avatarPos: 'object-top',
     },
     {
       quote:
-        "Innotec exceeded our expectations in every aspect. The team's commitment to quality and efficiency is commendable, making them our go-to partner for future projects.",
-      name: 'John K.',
-      role: 'Tech Startup Founder',
+        'I host three verified Discord bots and dedicated Lavalink nodes on Legacy Cloud Bot Hosting. Setup took under a minute, uptime has stayed rock solid at 99.99%, and support replies fast whenever I tweak configs.',
+      name: 'Ryan K.',
+      role: 'Discord Bot Developer',
       accent: 'cream',
       avatar: heroPortrait,
       avatarPos: 'object-top',
     },
     {
       quote:
-        'Their tailored software solutions have brought about a remarkable improvement in efficiency and productivity. The Innotec team is not just a service provider; they are true partners invested in our success.',
-      name: 'Emily T.',
-      role: 'Corporate IT Manager',
+        'We moved our web hosting, custom domains, and production VPS clusters onto Legacy Cloud. Page loads dropped by half, our VDS databases handle peak traffic effortlessly, and pricing is completely transparent.',
+      name: 'Elena V.',
+      role: 'CTO, ScaleCart Commerce',
       accent: 'purple',
       avatar: teamOffice,
       avatarPos: 'object-center',
@@ -51,27 +51,27 @@ const testimonialPages: Testimonial[][] = [
   [
     {
       quote:
-        'Migrating our multi-region ledger to the cloud with zero downtime felt impossible until Innotec stepped in. Their engineers communicated clearly every single sprint.',
-      name: 'Marcus V.',
-      role: 'VP of Engineering, FinPulse',
+        "Legacy Cloud's high-clock Dedicated Servers keep our modded Rust and FiveM worlds running silky smooth all wipe long. Automated backups and live console telemetry make server management effortless.",
+      name: 'Devon T.',
+      role: 'FiveM & Rust Server Admin',
       accent: 'cream',
       avatar: footerMan,
       avatarPos: 'object-top',
     },
     {
       quote:
-        'From security audits to automated CI/CD deployment pipelines, Innotec elevated our entire engineering organization within two quarters.',
-      name: 'Priya S.',
-      role: 'Chief Information Officer',
+        'Deploying GPU-backed AI servers with Legacy Cloud cut our compute bill by over 40% compared to hyperscale clouds—with faster NVMe disk I/O and direct access to real systems engineers.',
+      name: 'Priya N.',
+      role: 'ML Infrastructure Lead',
       accent: 'purple',
       avatar: womanPortrait,
       avatarPos: 'object-top',
     },
     {
       quote:
-        'Their AI workflow automation trimmed our manual order exception handling by more than half while giving operations teams crystal-clear visibility.',
-      name: 'Daniel R.',
-      role: 'Operations Director',
+        'We run dozens of client websites, staging VPS nodes, and custom domain portfolios on Legacy Cloud. Instant 60-second provisioning and free automated SSL let our agency launch projects faster than ever.',
+      name: 'Alex H.',
+      role: 'Full-Stack Agency Founder',
       accent: 'cream',
       avatar: heroPortrait,
       avatarPos: 'object-top',

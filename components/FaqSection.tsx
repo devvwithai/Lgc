@@ -12,83 +12,79 @@ interface FaqItem {
 
 const leftFaqs: FaqItem[] = [
   {
-    id: 'industries',
-    question: 'What industries does Innotec serve?',
+    id: 'uptime',
+    question: 'What server uptime guarantee does Legacy Cloud provide?',
     answer:
-      'Innotec caters to a diverse range of industries, including but not limited to finance, healthcare, e-commerce, and manufacturing.',
+      'Legacy Cloud backs all VPS Hosting, VDS, Dedicated Servers, Game Servers, and Bot Hosting nodes with a 99.99% network uptime SLA—powered by redundant Tier-III data centers, dual power feeds, and multi-homed BGP routing.',
   },
   {
-    id: 'technologies',
-    question: 'What technologies does Innotec specialize in?',
+    id: 'ddos',
+    question: 'Is DDoS protection included with every server?',
     answer:
-      'We specialize in Next.js, TypeScript, React, Node.js, Python, cloud-native AWS/GCP/Azure infrastructure, Kubernetes, cybersecurity automation, and applied machine learning pipelines.',
+      'Yes. Every server includes always-on enterprise L3, L4, and L7 DDoS protection at no additional cost, automatically scrubbing volumetric floods and game-specific attacks without adding noticeable latency.',
   },
   {
-    id: 'quality',
-    question: 'How does Innotec ensure the quality of its software solutions?',
+    id: 'setup-time',
+    question: 'How fast is server setup time after I order?',
     answer:
-      'Every project follows automated CI/CD quality gates, peer-reviewed architecture design, comprehensive unit and end-to-end test suites, and continuous performance profiling.',
+      'VPS Hosting, Game Servers, Bot Hosting, Web Hosting, and Domain registrations are deployed automatically within 60 seconds of checkout. Custom bare-metal Dedicated and AI Servers are typically provisioned within 1 to 4 hours.',
   },
   {
-    id: 'support',
-    question:
-      'Can Innotec provide ongoing support and maintenance after project completion?',
+    id: 'domains',
+    question: 'Can I register domains and manage DNS with Legacy Cloud?',
     answer:
-      'Yes. We offer flexible post-launch SLA tiers covering 24/7 uptime monitoring, security patching, cloud cost optimization, and iterative feature roadmaps.',
+      'Absolutely. We offer instant domain registration, seamless transfers, free automated SSL certificates, WHOIS privacy where supported, and high-speed anycast DNS directly inside your Legacy Cloud control panel.',
   },
   {
-    id: 'communication',
-    question:
-      'How does Innotec handle communication during the development process?',
+    id: 'minecraft-lavalink',
+    question: 'Do you support Minecraft, FiveM, and Lavalink hosting?',
     answer:
-      'You get a dedicated technical lead, shared Slack/Teams channels, bi-weekly interactive sprint demos, and transparent milestone tracking from day one.',
+      'Yes! Our Game Server plans feature one-click installers for Minecraft (Paper, Forge, Fabric, Purpur), FiveM, and Rust, while our Bot Hosting includes optimized 24/7 Lavalink audio nodes alongside Node.js, Python, and Java runtimes.',
   },
   {
-    id: 'legacy',
-    question: 'Can Innotec assist with legacy system modernization?',
+    id: 'vps-vs-vds',
+    question: 'What is the difference between VPS, VDS, and Dedicated Servers?',
     answer:
-      'Absolutely. We execute zero-downtime strangler-fig migrations, API wrapping, and database modernization to transition legacy systems into scalable cloud architectures.',
+      'VPS Hosting provides high-speed virtualized resources on NVMe host nodes, VDS gives you dedicated CPU threads for consistent throughput, and Dedicated Servers deliver 100% single-tenant bare-metal hardware for maximum power.',
   },
 ];
 
 const rightFaqs: FaqItem[] = [
   {
-    id: 'quote',
-    question: 'How can I request a quote for services?',
+    id: 'upgrades',
+    question: 'Can I upgrade my RAM, CPU, or NVMe storage anytime?',
     answer:
-      'Use the "Try it Free" or "Let\'s Talk" button anywhere on this page to describe your goals. Our solution architects respond within one business day with a clear scope and estimate.',
+      'Yes. You can instantly scale your VPS, Game Server, Bot Hosting, or Web Hosting resources up or down right from your Legacy Cloud dashboard with zero data loss and minimal interruption.',
   },
   {
-    id: 'web-mobile',
-    question: 'Is Innotec experienced in both web and mobile development?',
+    id: 'ai-servers',
+    question: 'Do you offer GPU-accelerated AI servers?',
     answer:
-      'Yes. Our teams deliver responsive web applications, cross-platform mobile apps, and unified API backends tailored for seamless multi-device experiences.',
+      'Yes. Legacy Cloud provides dedicated AI servers equipped with high-VRAM GPUs, Gen4 NVMe arrays, and pre-configured CUDA environments built for model training, inference APIs, and production LLM workloads.',
   },
   {
-    id: 'duration',
-    question:
-      'What is the typical duration of a software development project with Innotec?',
+    id: 'locations',
+    question: 'Where are Legacy Cloud data centers located?',
     answer:
-      'MVP launches typically span 6 to 10 weeks, while full enterprise platform transformations are delivered in phased 3-to-6-month release tracks.',
+      'We operate low-latency edge data centers across North America, Europe, and Asia-Pacific so your players, bots, APIs, and website visitors always connect over the shortest possible network path.',
   },
   {
-    id: 'engagement',
-    question: 'Does Innotec offer flexible engagement models?',
+    id: 'backups',
+    question: 'Are automated backups included for my servers and websites?',
     answer:
-      'We support fixed-scope delivery, dedicated embedded engineering squads, and technical advisory retainers tailored to your budget and roadmap velocity.',
+      'All Game Servers, Bot Hosting, Web Hosting, and VPS plans support scheduled off-site automated backups and one-click restore points so your worlds, databases, and configs stay safe.',
   },
   {
-    id: 'requirements',
-    question:
-      "What steps does Innotec take to understand the client's specific business requirements?",
+    id: 'migrations',
+    question: 'Can Legacy Cloud help migrate my existing servers or sites?',
     answer:
-      'Every engagement starts with structured stakeholder discovery workshops, technical architecture audits, and interactive user-journey mapping before a single line of code is written.',
+      'Of course. Our 24/7 migration specialists transfer your existing Minecraft worlds, Discord bots, websites, domains, and VPS workloads over to Legacy Cloud with near-zero downtime.',
   },
   {
-    id: 'startups',
-    question: 'Is Innotec open to collaboration with startups?',
+    id: 'support',
+    question: 'How do I reach Legacy Cloud technical support?',
     answer:
-      'Yes! We partner closely with funded startups and high-growth founders to turn ambitious product visions into resilient, investor-ready software platforms.',
+      'Our in-house systems engineers are online 24/7/365 through live ticket support, our Discord community, and priority SLA channels for Dedicated Server and enterprise hosting customers.',
   },
 ];
 
@@ -139,7 +135,7 @@ function FaqAccordionCard({
 }
 
 export default function FaqSection() {
-  const [openId, setOpenId] = useState<string | null>('industries');
+  const [openId, setOpenId] = useState<string | null>('uptime');
 
   const toggleItem = (id: string) => {
     setOpenId((prev) => (prev === id ? null : id));

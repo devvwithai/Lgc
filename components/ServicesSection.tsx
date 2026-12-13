@@ -4,10 +4,10 @@ import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import {
   ArrowUpRight,
-  Code2,
-  Cloud,
-  ShieldCheck,
-  BrainCircuit,
+  Server,
+  HardDrive,
+  Gamepad2,
+  Bot,
   CheckCircle2,
 } from 'lucide-react';
 import { ServicesOrganicBackdrop } from './OrganicShapes';
@@ -27,45 +27,45 @@ interface ServiceItem {
 
 const services: ServiceItem[] = [
   {
-    id: 'custom-software',
-    title: 'CUSTOM SOFTWARE DEVELOPMENT',
-    shortTitle: 'CUSTOM SOFTWARE DEVELOPMENT',
+    id: 'vps-hosting',
+    title: 'VPS HOSTING',
+    shortTitle: 'VPS HOSTING',
     description:
-      'Tailored software solutions designed to meet your specific business requirements, ensuring seamless integration and optimal performance.',
-    features: ['Custom-built', 'Integration', 'Optimal Performance'],
-    icon: Code2,
+      'High-frequency virtual private servers powered by NVMe SSDs and full root access—ideal for VDS workloads, web hosting, custom domains, and scalable applications.',
+    features: ['NVMe Gen4 Storage', 'Instant Deployment', 'Always-On DDoS Protection'],
+    icon: Server,
   },
   {
-    id: 'cloud-computing',
-    title: 'CLOUD COMPUTING SOLUTIONS',
-    shortTitle: 'CLOUD COMPUTING SOLUTIONS',
+    id: 'dedicated-servers',
+    title: 'DEDICATED SERVERS',
+    shortTitle: 'DEDICATED SERVERS',
     description:
-      'Scalable multi-cloud architectures, zero-downtime migrations, and automated infrastructure designed for enterprise resilience.',
-    features: ['Cloud-native Architecture', 'Auto-scaling', '99.99% Uptime SLA'],
-    icon: Cloud,
+      'Single-tenant bare-metal hardware built for heavy workloads, GPU AI servers, high-traffic web hosting, and enterprise clusters with zero noisy neighbors.',
+    features: ['Bare-Metal Performance', 'Full IPMI & Root Access', '99.99% Uptime SLA'],
+    icon: HardDrive,
   },
   {
-    id: 'cyber-security',
-    title: 'CYBER SECURITY SERVICE',
-    shortTitle: 'CYBER SECURITY SERVICE',
+    id: 'game-servers',
+    title: 'GAME SERVERS',
+    shortTitle: 'GAME SERVERS',
     description:
-      'Zero-trust defense frameworks, proactive threat intelligence, and automated compliance auditing to safeguard mission-critical assets.',
-    features: ['Zero-Trust Security', '24/7 Threat Monitoring', 'SOC 2 Readiness'],
-    icon: ShieldCheck,
+      'Ultra-low-latency game hosting optimized for Minecraft networks, FiveM, Rust, and modded communities with automated backups and L7 DDoS protection.',
+    features: ['Minecraft & Modpack Ready', 'Global Low-Ping Routing', 'One-Click Plugin Installer'],
+    icon: Gamepad2,
   },
   {
-    id: 'ai-ml',
-    title: 'AI AND MACHINE LEARNING INTEGRATION',
-    shortTitle: 'AI AND MACHINE LEARNING INTEGRATION',
+    id: 'bot-hosting',
+    title: 'BOT HOSTING',
+    shortTitle: 'BOT HOSTING',
     description:
-      'Production-grade predictive analytics, intelligent workflow automation, and custom model pipelines seamlessly embedded into your stack.',
-    features: ['Predictive Analytics', 'Process Automation', 'Custom Pipelines'],
-    icon: BrainCircuit,
+      'Always-online hosting for Discord bots, Telegram automation, and dedicated Lavalink audio nodes with zero-downtime restarts and custom domain support.',
+    features: ['24/7 Lavalink & Bot Nodes', 'Node.js, Python & Java', 'Auto-Restart & Live Console'],
+    icon: Bot,
   },
 ];
 
 export default function ServicesSection({ onOpenModal }: ServicesSectionProps) {
-  const [activeId, setActiveId] = useState<string>('custom-software');
+  const [activeId, setActiveId] = useState<string>('vps-hosting');
 
   return (
     <section
@@ -103,9 +103,9 @@ export default function ServicesSection({ onOpenModal }: ServicesSectionProps) {
             <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 lg:gap-10 items-start mb-7 sm:mb-9 lg:mb-10">
               <div className="lg:col-span-5 lg:pt-5 min-w-0">
                 <h2 className="font-display font-bold uppercase tracking-tight leading-[1.08] text-2xl sm:text-3xl lg:text-4xl text-white break-words">
-                  WE OFFER
+                  HIGH-SPEED
                   <br />
-                  LEADING
+                  HOSTING
                   <br />
                   SOLUTIONS IN
                 </h2>
@@ -113,20 +113,20 @@ export default function ServicesSection({ onOpenModal }: ServicesSectionProps) {
 
               <div className="lg:col-span-7 flex flex-col items-start min-w-0">
                 <p className="text-[13px] sm:text-sm leading-relaxed text-white/92 max-w-[540px]">
-                  At <span className="font-bold text-white">INNOTEC</span> we
-                  specialize in delivering tailored software solutions,
-                  providing customization and personalization to meet the
-                  diverse needs of businesses. Our offerings ensure seamless
-                  integration, optimal performance, and a personalized approach
-                  that aligns with your specific requirements.{' '}
+                  At <span className="font-bold text-white">LEGACY CLOUD</span>{' '}
+                  we engineer ultra-reliable hosting powered by NVMe storage,
+                  high-clock CPUs, and enterprise DDoS protection. Beyond our
+                  core plans, we also power VDS instances, Minecraft networks,
+                  Lavalink audio nodes, GPU AI servers, high-speed web hosting,
+                  and instant domains.{' '}
                   <span className="font-semibold text-white">
-                    Here&apos;s what we offer for you
+                    Here&apos;s what we host for you
                   </span>
                 </p>
 
                 <button
                   type="button"
-                  onClick={() => onOpenModal('Service Discovery')}
+                  onClick={() => onOpenModal('Hosting Plan Consultation')}
                   className="mt-4 sm:mt-5 inline-flex items-center gap-2 rounded-full bg-[#F3DEC8] hover:bg-[#FAF0E4] text-[#141414] font-semibold text-xs px-5 py-2.5 shadow-md transition-all duration-300 ease-in-out hover:scale-[1.02] active:scale-[0.98] whitespace-nowrap cursor-pointer"
                 >
                   <span>Get Started</span>
@@ -164,7 +164,7 @@ export default function ServicesSection({ onOpenModal }: ServicesSectionProps) {
 
                       <div className="mt-5 sm:mt-6">
                         <div className="text-xs font-semibold text-white/90 mb-2.5 sm:mb-3">
-                          Including With
+                          Included With
                         </div>
                         <ul className="space-y-2 sm:space-y-2.5">
                           {service.features.map((feat) => (

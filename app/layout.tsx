@@ -17,20 +17,20 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  title: 'Innotec — Your Partner for Comprehensive IT Solutions',
+  title: 'Legacy Cloud — Premium VPS, Dedicated, Game & Bot Hosting',
   description:
-    'Your partner for comprehensive IT solutions — custom software development, cloud computing, cybersecurity, and AI integration.',
+    'Legacy Cloud delivers high-performance VPS hosting, dedicated servers, low-latency game servers, bot hosting, VDS, Minecraft, Lavalink, AI servers, web hosting, and domains.',
   openGraph: {
-    title: 'Innotec — Your Partner for Comprehensive IT Solutions',
+    title: 'Legacy Cloud — Premium VPS, Dedicated, Game & Bot Hosting',
     description:
-      'Your partner for comprehensive IT solutions — custom software development, cloud computing, cybersecurity, and AI integration.',
+      'Legacy Cloud delivers high-performance VPS hosting, dedicated servers, low-latency game servers, bot hosting, VDS, Minecraft, Lavalink, AI servers, web hosting, and domains.',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Innotec — Your Partner for Comprehensive IT Solutions',
+    title: 'Legacy Cloud — Premium VPS, Dedicated, Game & Bot Hosting',
     description:
-      'Your partner for comprehensive IT solutions — custom software development, cloud computing, cybersecurity, and AI integration.',
+      'Legacy Cloud delivers high-performance VPS hosting, dedicated servers, low-latency game servers, bot hosting, VDS, Minecraft, Lavalink, AI servers, web hosting, and domains.',
   },
 };
 
@@ -42,11 +42,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${plusJakarta.variable} ${dmSans.variable} scroll-smooth overflow-x-hidden max-w-full`}
+      suppressHydrationWarning
+      className={`${plusJakarta.variable} ${dmSans.variable} scroll-smooth overflow-x-clip max-w-full`}
     >
       <body
         suppressHydrationWarning
-        className="bg-[#121214] text-white font-sans antialiased selection:bg-[#9B5CFF]/30 selection:text-white overflow-x-hidden w-full max-w-full"
+        className="bg-[#121214] text-white font-sans antialiased selection:bg-[#9B5CFF]/30 selection:text-white overflow-x-clip w-full max-w-full"
       >
         {children}
       </body>

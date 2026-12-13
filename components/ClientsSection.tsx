@@ -30,15 +30,15 @@ export default function ClientsSection() {
           </span>
 
           <h2 className="mt-4 sm:mt-5 font-display font-bold uppercase tracking-tight leading-[1.12] text-2xl sm:text-3xl md:text-4xl text-white text-balance">
-            GET ON ANOTHER
+            SCALE ON ANOTHER
             <br />
             LEVEL WITH US
           </h2>
 
           <p className="mt-3.5 sm:mt-4 text-xs sm:text-sm leading-relaxed text-white/55 max-w-[520px] mx-auto">
-            We&apos;ve helped big-named brands elevate their functionality and
-            consistently achieve new heights in their industry, fostering
-            ongoing success and growth.
+            From high-traffic gaming networks and developer platforms to global
+            enterprises, thousands of mission-critical servers run seamlessly on
+            Legacy Cloud infrastructure every day.
           </p>
         </motion.div>
 

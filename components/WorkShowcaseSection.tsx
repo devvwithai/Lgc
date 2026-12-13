@@ -34,73 +34,73 @@ export interface CaseStudy {
 
 export const caseStudies: CaseStudy[] = [
   {
-    id: 'eshopx',
-    title: 'E-ShopX',
-    industry: 'Global E-Commerce Retail',
+    id: 'craftrealms',
+    title: 'CraftRealms Network',
+    industry: 'Minecraft & Multiplayer Game Hosting',
     summary:
-      'The collaboration with Innotec resulted in a transformed online retail experience for E-ShopX. The optimized website performance, enhanced user engagement, and streamlined order processing not only addressed the initial challenges but also contributed to a significant improvement in customer satisfaction and overall business growth.',
+      'Migrating to Legacy Cloud transformed the multiplayer experience for CraftRealms. Dedicated high-clock Ryzen nodes, automatic L7 DDoS filtering, and multi-region proxies eliminated lag spikes during 1,200+ concurrent player events while keeping server uptime rock solid.',
     challenge:
-      'Legacy storefront latency and manual fulfillment bottlenecks caused checkout drop-offs during high-volume seasonal campaigns.',
+      'Frequent volumetric DDoS floods and overcrowded shared game hosts caused severe TPS drops during weekend events.',
     solution:
-      'Re-architected the storefront on edge-cached Next.js with event-driven inventory sync and automated order orchestration.',
+      'Deployed bare-metal Game Server nodes with NVMe RAID-10 storage, automated off-site backups, and anycast DDoS scrubbing.',
     image: eshopxBags,
-    imageAlt: 'E-ShopX modern retail shopping bags showcase',
+    imageAlt: 'CraftRealms Network high-availability hosting showcase',
     metrics: [
-      { label: 'Increased website speed by', value: '+40%' },
-      { label: 'Boosted user engagement by', value: '+30%' },
+      { label: 'Verified network uptime across launches', value: '99.99%' },
+      { label: 'Lower average player ping globally', value: '-58%' },
       {
         label:
-          'Integrated an automated order processing system, reducing manual intervention and errors.',
-        value: '+25%',
+          'Automated L3/L4/L7 DDoS mitigation capacity shielding every game node.',
+        value: '2.4 Tbps',
       },
     ],
-    stack: ['Next.js', 'TypeScript', 'Edge Caching', 'Event-Driven OMS'],
+    stack: ['Game Servers', 'Minecraft Proxy Mesh', 'L7 DDoS Shield', 'NVMe RAID-10'],
   },
   {
-    id: 'finpulse',
-    title: 'FinPulse Cloud',
-    industry: 'Enterprise FinTech Infrastructure',
+    id: 'pulsebot',
+    title: 'PulseBot Audio',
+    industry: 'Discord Bot & Lavalink Hosting',
     summary:
-      'Innotec partnered with FinPulse to modernize their core real-time settlement dashboard and multi-region cloud infrastructure. By migrating from monolithic services to resilient microservices, FinPulse achieved sub-second portfolio reporting and automated compliance auditing.',
+      'Legacy Cloud partnered with PulseBot to power over 40,000 Discord communities and dedicated Lavalink music relays across multi-region VPS and VDS clusters. Zero-downtime restarts and 10 Gbps uplinks delivered uninterrupted audio streaming at scale.',
     challenge:
-      'Batch-driven financial analytics created 4-hour reporting delays and high infrastructure overhead across regional clusters.',
+      'Rate-limited shared bot hosts caused frequent audio stutters, shard disconnects, and slow deployment cycles.',
     solution:
-      'Built a streaming telemetry layer with automated cloud provisioning and real-time portfolio risk visualization.',
+      'Provisioned isolated KVM VPS and Bot Hosting nodes paired with dedicated Lavalink servers and custom anycast domains.',
     image: portfolioLaptop,
-    imageAlt: 'FinPulse Cloud real-time analytics dashboard on laptop',
+    imageAlt: 'PulseBot Audio live server monitoring dashboard on laptop',
     metrics: [
-      { label: 'Faster real-time query latency', value: '+62%' },
-      { label: 'Active enterprise adoption', value: '+48%' },
+      { label: 'Continuous 24/7 bot & Lavalink uptime', value: '99.98%' },
+      { label: 'Faster shard boot & API response', value: '+70%' },
       {
         label:
-          'Reduced monthly cloud compute overhead through intelligent autoscaling.',
-        value: '-35%',
+          'Average instant provisioning time when spinning up new regional nodes.',
+        value: '45s',
       },
     ],
-    stack: ['Cloud Native', 'Kubernetes', 'Streaming Analytics', 'Zero-Trust IAM'],
+    stack: ['Bot Hosting', 'Lavalink Nodes', 'KVM VPS / VDS', 'Anycast Domains'],
   },
   {
-    id: 'medcore',
-    title: 'MedCore AI',
-    industry: 'Healthcare Operations & Diagnostics',
+    id: 'novaai',
+    title: 'NovaAI Labs',
+    industry: 'Dedicated & GPU AI Server Infrastructure',
     summary:
-      'Our engineering squad collaborated with MedCore to unify clinical scheduling, encrypted patient records, and predictive triage workflows into one intuitive workspace—empowering care teams to focus on patients instead of fragmented legacy tools.',
+      'NovaAI deployed single-tenant Dedicated Servers, GPU-accelerated AI servers, and managed Web Hosting on Legacy Cloud to speed up model inference and serve enterprise dashboards globally with isolated private networking and custom domain SSL.',
     challenge:
-      'Disconnected hospital databases slowed clinician handoffs and required repetitive manual chart verification.',
+      'Unpredictable hyperscale cloud egress bills and noisy virtualized GPUs throttled production AI inference workloads.',
     solution:
-      'Delivered a HIPAA-ready unified portal with ML-assisted intake routing and real-time collaborative care boards.',
+      'Delivered dedicated bare-metal AI servers with unmetered 10 Gbps ports, Gen4 NVMe storage, and automated domain DNS.',
     image: teamOffice,
-    imageAlt: 'MedCore AI engineering and product design collaboration',
+    imageAlt: 'NovaAI Labs infrastructure monitoring workspace',
     metrics: [
-      { label: 'Faster patient intake routing', value: '+54%' },
-      { label: 'Clinician workflow satisfaction', value: '+38%' },
+      { label: 'Faster dedicated AI model throughput', value: '3.2x' },
+      { label: 'Lower monthly compute overhead', value: '-42%' },
       {
         label:
-          'Automated compliance validation across multi-clinic records.',
-        value: '+29%',
+          'Dedicated unmetered network uplink speed per bare-metal server.',
+        value: '10 Gbps',
       },
     ],
-    stack: ['AI Triage Engine', 'Encrypted Cloud', 'HL7 FHIR API', 'React'],
+    stack: ['Dedicated Servers', 'GPU AI Servers', 'Web Hosting', 'Enterprise DDoS'],
   },
 ];
 
@@ -159,45 +159,44 @@ export default function WorkShowcaseSection({
 
               <div className="relative z-10">
                 <span className="inline-block rounded-full bg-[#F3DEC8] text-[#141414] text-xs font-semibold px-6 py-1.5 mb-4 sm:mb-5 shadow-sm">
-                  Our Work
+                  Our Infrastructure
                 </span>
 
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-10 items-start">
                   <div className="lg:col-span-5 min-w-0">
                     <h2 className="font-display font-bold uppercase tracking-tight leading-[1.1] text-2xl sm:text-3xl lg:text-[32px] text-white text-balance break-words">
-                      EXPLORE OUR WORK
+                      POWERING SERVERS
                       <br />
                       THAT WE&apos;RE PROUDLY
                       <br />
-                      PRESENTING TO YOU.
+                      RUNNING FOR YOU.
                     </h2>
                   </div>
                   <div className="lg:col-span-7">
                     <p className="text-xs sm:text-sm leading-relaxed text-white/92">
-                      Dive into our portfolio, a carefully curated collection of
-                      projects that demonstrates our prowess in crafting
-                      tailored solutions for diverse industries. Each showcase
-                      is a testament to our relentless pursuit of excellence,
-                      where innovation meets practicality in every design and
-                      implementation. Explore the depth of our work, and witness
-                      how we&apos;ve consistently propelled big-named brands to
-                      new heights through strategic and cutting-edge solutions.
+                      Explore the backbone behind Legacy Cloud—engineered across
+                      global edge locations with enterprise NVMe arrays,
+                      multi-terabit DDoS scrubbing, and intuitive control
+                      panels. Whether you&apos;re deploying a VDS cluster, a
+                      Minecraft network, Lavalink audio relays, AI servers, web
+                      hosting, or custom domains, every node is tuned for
+                      unmatched stability and raw speed.
                     </p>
                   </div>
                 </div>
 
                 {/* Responsive Bento Collage: full-width stacked on narrow phones -> 2-col on sm -> 3-col desktop bento */}
                 <div className="mt-7 sm:mt-9 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-12 gap-3 sm:gap-4 items-stretch w-full max-w-full">
-                  {/* Left Tile on Desktop / Bottom Wide on Mobile: Engineering Studio Desk */}
+                  {/* Left Tile on Desktop / Bottom Wide on Mobile: Operations Studio Desk */}
                   <button
                     type="button"
                     onClick={() => onSelectCaseStudy(caseStudies[2])}
                     className="group w-full min-w-0 sm:col-span-2 md:col-span-3 order-3 md:order-1 relative min-h-[155px] sm:min-h-[195px] md:min-h-[215px] rounded-[18px] sm:rounded-[20px] overflow-hidden bg-[#18181D] text-left cursor-pointer shadow-lg ring-1 ring-white/15 transition-all duration-300 ease-in-out"
-                    aria-label="Inspect MedCore AI engineering workspace project"
+                    aria-label="Inspect NovaAI Labs dedicated server deployment"
                   >
                     <Image
                       src={teamOffice}
-                      alt="Modern engineering desk with interface layout monitor"
+                      alt="Legacy Cloud operations desk monitoring dedicated servers"
                       fill
                       referrerPolicy="no-referrer"
                       sizes="(max-width: 768px) 100vw, 280px"
@@ -212,7 +211,7 @@ export default function WorkShowcaseSection({
                       type="button"
                       onClick={() => onSelectCaseStudy(caseStudies[1])}
                       className="group w-full min-w-0 relative min-h-[118px] rounded-[18px] sm:rounded-[20px] overflow-hidden bg-[#14151C] border border-white/15 p-3.5 sm:p-4 text-left shadow-lg cursor-pointer hover:border-[#9553FF]/70 transition-all duration-300 ease-in-out"
-                      aria-label="Inspect FinPulse Cloud architecture code"
+                      aria-label="Inspect PulseBot Audio VPS and Lavalink deployment"
                     >
                       <div className="flex items-center justify-between mb-2">
                         <div className="flex items-center gap-1.5">
@@ -225,15 +224,15 @@ export default function WorkShowcaseSection({
                       <div className="font-mono text-[10px] leading-relaxed text-white/75 space-y-0.5 select-none overflow-hidden">
                         <div className="truncate">
                           <span className="text-[#C792EA]">export async</span>{' '}
-                          <span className="text-[#82AAFF]">deployCluster</span>()
+                          <span className="text-[#82AAFF]">deployNode</span>()
                         </div>
                         <div className="pl-2 truncate">
-                          <span className="text-[#89DDFF]">const</span> mesh ={' '}
-                          <span className="text-[#C3E88D]">&quot;edge&quot;</span>;
+                          <span className="text-[#89DDFF]">const</span> shield ={' '}
+                          <span className="text-[#C3E88D]">&quot;ddos-l7&quot;</span>;
                         </div>
                         <div className="pl-2 truncate">
                           <span className="text-[#C792EA]">return</span>{' '}
-                          <span className="text-[#FFCB6B]">sync</span>(mesh);
+                          <span className="text-[#FFCB6B]">boot</span>(shield);
                         </div>
                       </div>
                     </button>
@@ -242,11 +241,11 @@ export default function WorkShowcaseSection({
                       type="button"
                       onClick={() => onSelectCaseStudy(caseStudies[0])}
                       className="group w-full min-w-0 relative min-h-[112px] md:min-h-[104px] rounded-[18px] sm:rounded-[20px] overflow-hidden bg-[#EEF2FA] border border-white/70 p-3.5 sm:p-4 text-left shadow-lg cursor-pointer hover:bg-white transition-all duration-300 ease-in-out flex flex-col justify-between"
-                      aria-label="Inspect E-ShopX conversion analytics"
+                      aria-label="Inspect CraftRealms Network uptime metrics"
                     >
                       <div className="flex items-center justify-between gap-2 mb-2">
                         <span className="text-[11px] font-bold text-[#1B1D29] truncate">
-                          Conversion Velocity
+                          Network Throughput
                         </span>
                         <BarChart3 className="w-3.5 h-3.5 text-[#863BFF] shrink-0" />
                       </div>
@@ -269,11 +268,11 @@ export default function WorkShowcaseSection({
                     type="button"
                     onClick={() => onSelectCaseStudy(caseStudies[1])}
                     className="group w-full min-w-0 sm:col-span-2 md:col-span-5 order-1 md:order-3 relative min-h-[190px] sm:min-h-[225px] lg:mb-5 rounded-[18px] sm:rounded-[20px] overflow-hidden bg-[#18181D] text-left cursor-pointer shadow-xl ring-1 ring-white/20 transition-all duration-300 ease-in-out"
-                    aria-label="Inspect enterprise analytics dashboard case study"
+                    aria-label="Inspect Legacy Cloud control panel case study"
                   >
                     <Image
                       src={portfolioLaptop}
-                      alt="Silver laptop displaying enterprise analytics dashboard"
+                      alt="Silver laptop displaying Legacy Cloud server control panel"
                       fill
                       referrerPolicy="no-referrer"
                       sizes="(max-width: 768px) 100vw, 480px"
@@ -297,14 +296,14 @@ export default function WorkShowcaseSection({
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5 sm:gap-6">
               <div className="min-w-0">
                 <span className="inline-block rounded-full bg-[#9553FF] text-white text-xs font-medium px-5 py-1.5 mb-3.5 sm:mb-4 shadow-sm">
-                  Latest Work
+                  Featured Deployments
                 </span>
                 <h2 className="font-display font-bold uppercase tracking-tight leading-[1.1] text-2xl sm:text-3xl lg:text-[34px] text-[#141414] text-balance break-words">
-                  WITNESS THE OUTCOME
+                  WITNESS THE SPEED
                   <br />
-                  OF OUR DEDICATION AND
+                  OF OUR HARDWARE AND
                   <br />
-                  INNOVATION IN ACTION
+                  NETWORK IN ACTION
                 </h2>
               </div>
 
@@ -384,7 +383,7 @@ export default function WorkShowcaseSection({
                       onClick={() => onSelectCaseStudy(current)}
                       className="mt-5 sm:mt-6 inline-flex items-center gap-2 rounded-full bg-[#9553FF] hover:bg-[#823AF5] text-white font-semibold text-xs px-5 py-2.5 shadow-md transition-all duration-300 ease-in-out hover:scale-[1.02] active:scale-[0.98] whitespace-nowrap cursor-pointer"
                     >
-                      <span>View case story</span>
+                      <span>View deployment specs</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />
                     </button>
                   </div>

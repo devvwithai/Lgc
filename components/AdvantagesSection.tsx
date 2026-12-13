@@ -8,13 +8,13 @@ import teamBanner from '@/src/assets/images/team_office_meeting_1797115315052.jp
 import heroPortrait from '@/src/assets/images/hero_man_laptop_1797115314640.jpg';
 import womanPortrait from '@/src/assets/images/collaborate_woman_laptop_1797115315964.jpg';
 import footerMan from '@/src/assets/images/footer_man_pointing_1797115318162.jpg';
-import { AdvantagesOrganicClipDefs } from './OrganicShapes';
+import { AdvantagesOrganicClipFrame } from './OrganicShapes';
 
 const teamAvatars = [
-  { src: heroPortrait, alt: 'Alex Chen — Principal Architect', pos: 'object-top' },
-  { src: womanPortrait, alt: 'Sarah Lin — Product Lead', pos: 'object-top' },
-  { src: footerMan, alt: 'David Park — Cloud Director', pos: 'object-top' },
-  { src: teamBanner, alt: 'Maya Patel — Engineering Manager', pos: 'object-center' },
+  { src: heroPortrait, alt: 'Alex Chen — Systems Architect', pos: 'object-top' },
+  { src: womanPortrait, alt: 'Sarah Lin — Network Director', pos: 'object-top' },
+  { src: footerMan, alt: 'David Park — DDoS Security Lead', pos: 'object-top' },
+  { src: teamBanner, alt: 'Maya Patel — Hosting Operations', pos: 'object-center' },
 ];
 
 export default function AdvantagesSection() {
@@ -23,8 +23,6 @@ export default function AdvantagesSection() {
       id="advantages"
       className="relative w-full max-w-full overflow-hidden py-6 sm:py-8 md:py-12"
     >
-      <AdvantagesOrganicClipDefs />
-
       <div className="w-full max-w-[1200px] mx-auto px-4 sm:px-6 md:px-8">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
@@ -68,11 +66,11 @@ export default function AdvantagesSection() {
             </div>
           </div>
 
-          {/* Sculpted Inline SVG Clip-Path Media Card (active on BOTH mobile and desktop!) */}
-          <div className="relative w-full min-h-[540px] sm:min-h-[520px] lg:min-h-[560px] overflow-hidden bg-[#1A1A1E] flex flex-col justify-end [clip-path:url(#advantages-clip-mobile)] md:[clip-path:url(#advantages-clip-desktop)]">
+          {/* Sculpted Pixel-Exact Inline SVG Clip-Path Media Card */}
+          <AdvantagesOrganicClipFrame className="relative w-full min-h-[540px] sm:min-h-[520px] lg:min-h-[560px] overflow-hidden bg-[#1A1A1E] flex flex-col justify-end">
             <Image
               src={teamBanner}
-              alt="Innotec software engineers collaborating on interface architecture"
+              alt="Legacy Cloud engineers managing global cloud hosting infrastructure"
               fill
               referrerPolicy="no-referrer"
               sizes="(max-width: 1200px) 100vw, 1200px"
@@ -98,7 +96,7 @@ export default function AdvantagesSection() {
                 </div>
               </div>
 
-              {/* Glassmorphic White Card 1: Team of Experts */}
+              {/* Glassmorphic White Card 1: 24/7 Infrastructure Experts */}
               <div className="lg:col-span-4 w-full max-w-full rounded-[20px] sm:rounded-[22px] bg-white/90 backdrop-blur-xl border border-white/75 p-4 sm:p-6 text-[#141414] shadow-[0_20px_48px_rgba(0,0,0,0.28)] transition-all duration-300 ease-in-out hover:-translate-y-0.5">
                 <div className="flex items-start gap-3 sm:gap-3.5">
                   <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#141414]/[0.07] flex items-center justify-center shrink-0 mt-0.5">
@@ -106,18 +104,18 @@ export default function AdvantagesSection() {
                   </div>
                   <div className="min-w-0 flex-1">
                     <h3 className="font-display font-bold text-[15px] sm:text-lg text-[#141414]">
-                      Team of Experts
+                      24/7 Hosting Experts
                     </h3>
                     <p className="mt-1 sm:mt-1.5 text-xs sm:text-[13px] leading-relaxed text-[#36363D]">
-                      Our expert team of tech enthusiasts and industry veterans,
-                      dedicated to shaping cutting-edge solutions for your
-                      success.
+                      Our dedicated systems engineers and network specialists
+                      monitor every node around the clock to keep your servers
+                      fast, protected, and online.
                     </p>
                   </div>
                 </div>
               </div>
 
-              {/* Glassmorphic White Card 2: Personalization */}
+              {/* Glassmorphic White Card 2: Full Custom Control */}
               <div className="lg:col-span-4 w-full max-w-full rounded-[20px] sm:rounded-[22px] bg-white/90 backdrop-blur-xl border border-white/75 p-4 sm:p-6 text-[#141414] shadow-[0_20px_48px_rgba(0,0,0,0.28)] transition-all duration-300 ease-in-out hover:-translate-y-0.5">
                 <div className="flex items-start gap-3 sm:gap-3.5">
                   <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#141414]/[0.07] flex items-center justify-center shrink-0 mt-0.5">
@@ -125,18 +123,18 @@ export default function AdvantagesSection() {
                   </div>
                   <div className="min-w-0 flex-1">
                     <h3 className="font-display font-bold text-[15px] sm:text-lg text-[#141414]">
-                      Personalization
+                      Instant Scalability
                     </h3>
                     <p className="mt-1 sm:mt-1.5 text-xs sm:text-[13px] leading-relaxed text-[#36363D]">
-                      We excel in tailoring solutions to your unique needs,
-                      ensuring a personalized experience that aligns with your
-                      requirements.
+                      Scale CPU cores, RAM, NVMe storage, and DDoS mitigation on
+                      demand with instant provisioning tailored to your gaming,
+                      bot, or business workloads.
                     </p>
                   </div>
                 </div>
               </div>
             </div>
-          </div>
+          </AdvantagesOrganicClipFrame>
         </motion.div>
       </div>
     </section>

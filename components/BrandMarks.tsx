@@ -10,7 +10,7 @@ export function InnotecLogo({ className = '' }: { className?: string }) {
         <span className="w-4 h-4 rounded-full border-[3px] border-[#9553FF]" />
       </span>
       <span className="font-display font-bold text-xl tracking-tight text-white">
-        Innotec
+        Legacy Cloud
       </span>
     </span>
   );

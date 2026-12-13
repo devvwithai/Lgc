@@ -11,7 +11,7 @@ import {
   CiscoWordmark,
 } from './BrandMarks';
 import {
-  HeroOrganicClipDef,
+  HeroOrganicClipFrame,
   HeroOrganicBlobsOverlay,
 } from './OrganicShapes';
 
@@ -24,14 +24,12 @@ export default function HeroSection({ onOpenModal }: HeroSectionProps) {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    onOpenModal(problem.trim() || 'Custom IT Consultation');
+    onOpenModal(problem.trim() || 'Custom Hosting Deployment');
     setProblem('');
   };
 
   return (
     <section className="relative w-full max-w-full overflow-hidden pt-6 pb-10 sm:pt-8 sm:pb-14 md:pt-12 md:pb-18">
-      <HeroOrganicClipDef id="hero-organic-clip" />
-
       <div className="w-full max-w-[1200px] mx-auto px-4 sm:px-6 md:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-9 sm:gap-11 lg:gap-10 items-center">
           {/* Left Column: Headline, Pill Input, Body, Trust Strip */}
@@ -44,32 +42,32 @@ export default function HeroSection({ onOpenModal }: HeroSectionProps) {
             <h1 className="font-display font-bold uppercase tracking-[-0.025em] leading-[1.09] text-[24px] min-[375px]:text-[28px] sm:text-[42px] md:text-[50px] lg:text-[54px] xl:text-[58px] text-white break-words">
               YOUR <span className="text-[#9553FF]">PARTNER</span> FOR
               <br />
-              COMPREHENSIVE <span className="text-[#9553FF]">IT</span>
+              NEXT-GEN <span className="text-[#9553FF]">CLOUD</span>
               <br />
-              SOLUTIONS
+              HOSTING
             </h1>
 
-            {/* Pill Problem Input + Warm Cream Let's Talk CTA */}
+            {/* Pill Hosting Input + Warm Cream Let's Talk CTA */}
             <form
               onSubmit={handleSubmit}
               className="mt-6 sm:mt-8 w-full max-w-[495px] flex max-[359px]:flex-col max-[359px]:items-stretch max-[359px]:rounded-2xl max-[359px]:p-2.5 max-[359px]:gap-2 items-center bg-[#232327]/95 backdrop-blur-md border border-white/[0.09] rounded-full p-1.5 pl-4 sm:pl-6 shadow-xl focus-within:border-[#9553FF]/70 transition-all duration-300 ease-in-out"
             >
               <label htmlFor="hero-problem-input" className="sr-only">
-                Enter your problem
+                Enter your hosting needs or domain
               </label>
               <input
                 id="hero-problem-input"
                 type="text"
                 value={problem}
                 onChange={(e) => setProblem(e.target.value)}
-                placeholder="Enter your problem"
+                placeholder="Enter your server needs or domain"
                 className="flex-1 min-w-0 w-full bg-transparent text-[13px] sm:text-sm text-white placeholder:text-white/45 focus:outline-none pr-2 sm:pr-3 min-h-[40px]"
               />
               <button
                 type="submit"
                 className="inline-flex items-center justify-center gap-2 sm:gap-2.5 rounded-full bg-[#F3DEC8] hover:bg-[#FAF0E4] text-[#141414] font-semibold text-xs sm:text-[13px] pl-3.5 sm:pl-5 pr-1.5 py-1.5 transition-all duration-300 ease-in-out hover:scale-[1.02] active:scale-[0.98] whitespace-nowrap shrink-0 cursor-pointer"
               >
-                <span>Let&apos;s Talk</span>
+                <span>Deploy Now</span>
                 <span className="w-7 h-7 rounded-full bg-[#141414] text-white flex items-center justify-center shrink-0">
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </span>
@@ -78,11 +76,11 @@ export default function HeroSection({ onOpenModal }: HeroSectionProps) {
 
             {/* Value Proposition Copy */}
             <p className="mt-5 sm:mt-6 text-[13.5px] sm:text-sm leading-[1.7] text-white/60 max-w-[480px]">
-              We offer services such as custom software development, cloud
-              computing strategies, cybersecurity solutions, and digital
-              transformation consultancy. We empower businesses with technology
-              to enhance productivity, security, and overall operational
-              excellence.
+              Legacy Cloud powers high-performance VPS hosting, bare-metal
+              dedicated servers, low-latency game servers, and 24/7 bot hosting.
+              From VDS, Minecraft, and Lavalink nodes to AI servers, web
+              hosting, and domains—we deliver NVMe speed with always-on DDoS
+              protection.
             </p>
 
             {/* Muted Enterprise Partner Strip — cleanly wraps on small phones */}
@@ -117,17 +115,14 @@ export default function HeroSection({ onOpenModal }: HeroSectionProps) {
                 className="pointer-events-none absolute inset-6 rounded-full bg-[#9553FF]/25 blur-3xl"
               />
 
-              {/* Sculpted Inline SVG Clip-Path Silhouette (identical on mobile AND desktop!) */}
-              <div
-                className="relative w-full h-full overflow-hidden bg-gradient-to-br from-[#8336FF] via-[#9B56FF] to-[#B684FF] shadow-[0_24px_80px_rgba(149,83,255,0.28)]"
-                style={{ clipPath: 'url(#hero-organic-clip)' }}
-              >
+              {/* Sculpted Pixel-Exact Inline SVG Clip-Path Silhouette */}
+              <HeroOrganicClipFrame className="relative w-full h-full overflow-hidden bg-gradient-to-br from-[#8336FF] via-[#9B56FF] to-[#B684FF] shadow-[0_24px_80px_rgba(149,83,255,0.28)]">
                 {/* Flowing inline SVG organic purple wave blobs */}
                 <HeroOrganicBlobsOverlay />
 
                 <Image
                   src={heroPortrait}
-                  alt="Innotec lead software architect holding a laptop"
+                  alt="Legacy Cloud infrastructure engineer monitoring server clusters"
                   fill
                   priority
                   referrerPolicy="no-referrer"
@@ -142,7 +137,7 @@ export default function HeroSection({ onOpenModal }: HeroSectionProps) {
                 >
                   <HeroOrganicBlobsOverlay />
                 </div>
-              </div>
+              </HeroOrganicClipFrame>
 
               {/* Floating Warm Cream Circular Button nestled cleanly in the deep top-left concave scoop */}
               <a

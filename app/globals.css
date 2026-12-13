@@ -17,7 +17,7 @@
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 84px;
-    overflow-x: hidden;
+    overflow-x: clip;
     max-width: 100%;
   }
 
@@ -25,8 +25,7 @@
     background-color: #121214;
     color: #ffffff;
     scroll-behavior: smooth;
-    overflow-x: hidden;
+    overflow-x: clip;
     max-width: 100%;
-    -webkit-overflow-scrolling: touch;
   }
 }

@@ -9,18 +9,18 @@ import { CollaborateOrganicBackdrop } from './OrganicShapes';
 
 const benefits = [
   {
-    title: 'Innovative Solutions',
-    description: 'Innovative solutions, leveraging the latest technologies',
+    title: '99.99% Uptime SLA',
+    description: 'Redundant Tier-III data centers and multi-homed networks built for continuous availability',
   },
   {
-    title: 'Expert Team',
+    title: 'Enterprise DDoS Protection',
     description:
-      'Highly skilled and experienced team ensures that every project is executed with precision',
+      'Always-on multi-terabit L3/L4/L7 mitigation shielding your game servers, bots, and apps 24/7',
   },
   {
-    title: 'Tailored Approach',
+    title: 'Instant Deployment & Support',
     description:
-      'Personalized approach to every client, providing customized software solutions',
+      'Launch VPS, VDS, Minecraft, Lavalink, web hosting, and domains in seconds backed by real engineers',
   },
 ];
 
@@ -52,17 +52,17 @@ export default function WhyCollaborateSection() {
             {/* Left Content + Frosted Light Benefit Card — cleared below top-right SVG step on phones/tablets */}
             <div className="lg:col-span-7 px-5 pb-6 pt-20 sm:px-8 sm:pb-8 sm:pt-22 lg:p-12 flex flex-col justify-center min-w-0">
               <h2 className="font-display font-bold uppercase tracking-tight leading-[1.1] text-2xl sm:text-3xl lg:text-[34px] text-white break-words">
-                WHY COLLABORATE
+                WHY HOST WITH
                 <br />
-                WITH INNOTEC?
+                LEGACY CLOUD?
               </h2>
 
               <p className="mt-3.5 sm:mt-4 text-[13px] sm:text-sm leading-relaxed text-white/92 max-w-[520px]">
-                Collaborating with Innotec guarantees a transformative
-                experience for your business. Our team of seasoned experts
-                brings a wealth of experience to the table. With a proven track
-                record of delivering cutting-edge software solutions and a
-                commitment to excellence.
+                Hosting with Legacy Cloud guarantees raw NVMe performance,
+                ironclad reliability, and effortless scaling for every project.
+                From high-frequency VPS and VDS nodes to dedicated AI servers,
+                Minecraft worlds, Lavalink bots, web hosting, and domains, our
+                infrastructure is built to keep you online.
               </p>
 
               {/* Floating Frosted White Glassmorphic Benefit Card */}
@@ -86,7 +86,7 @@ export default function WhyCollaborateSection() {
             </div>
 
             {/* Right Studio Portrait Column — organically feathered into the curved SVG backdrop on mobile AND desktop */}
-            <div className="lg:col-span-5 relative aspect-[4/4.1] sm:aspect-[16/11] lg:aspect-auto lg:min-h-[500px] lg:mt-[76px] overflow-hidden rounded-b-[28px] lg:rounded-bl-none lg:rounded-tr-[42px] lg:rounded-br-[42px]">
+            <div className="lg:col-span-5 relative aspect-[4/4.1] sm:aspect-[16/11] lg:aspect-auto lg:min-h-[500px] lg:mt-[76px] overflow-hidden rounded-b-[30px] lg:rounded-bl-none lg:rounded-tr-[40px] lg:rounded-br-[40px]">
               {/* Mobile top-edge feather mask */}
               <div
                 className="lg:hidden relative w-full h-full"
@@ -99,7 +99,7 @@ export default function WhyCollaborateSection() {
               >
                 <Image
                   src={collaborateWoman}
-                  alt="Innotec solution consultant reviewing architecture on a laptop"
+                  alt="Legacy Cloud hosting specialist reviewing server telemetry on a laptop"
                   fill
                   referrerPolicy="no-referrer"
                   sizes="100vw"
@@ -119,7 +119,7 @@ export default function WhyCollaborateSection() {
               >
                 <Image
                   src={collaborateWoman}
-                  alt="Innotec solution consultant reviewing architecture on a laptop"
+                  alt="Legacy Cloud hosting specialist reviewing server telemetry on a laptop"
                   fill
                   referrerPolicy="no-referrer"
                   sizes="480px"

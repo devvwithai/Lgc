@@ -48,7 +48,7 @@ export default function FooterSection({ onOpenModal }: FooterSectionProps) {
                     <li>
                       <button
                         type="button"
-                        onClick={() => onOpenModal('Contact Us')}
+                        onClick={() => onOpenModal('Hosting Sales Inquiry')}
                         className="hover:text-white hover:underline underline-offset-4 transition-colors cursor-pointer"
                       >
                         Contact us
@@ -59,7 +59,7 @@ export default function FooterSection({ onOpenModal }: FooterSectionProps) {
                         href="#services"
                         className="hover:text-white hover:underline underline-offset-4 transition-colors"
                       >
-                        Services
+                        Hosting Plans
                       </a>
                     </li>
                     <li>
@@ -67,13 +67,13 @@ export default function FooterSection({ onOpenModal }: FooterSectionProps) {
                         href="#portfolio"
                         className="hover:text-white hover:underline underline-offset-4 transition-colors"
                       >
-                        Work
+                        Network
                       </a>
                     </li>
                     <li>
                       <button
                         type="button"
-                        onClick={() => onOpenModal('Privacy Policy Inquiry')}
+                        onClick={() => onOpenModal('Acceptable Use & Privacy Policy')}
                         className="hover:text-white hover:underline underline-offset-4 transition-colors cursor-pointer"
                       >
                         Privacy Policy
@@ -99,28 +99,28 @@ export default function FooterSection({ onOpenModal }: FooterSectionProps) {
                     <li>
                       <button
                         type="button"
-                        onClick={() => onOpenModal('Cookie Policy Inquiry')}
+                        onClick={() => onOpenModal('Network Uptime & Status Inquiry')}
                         className="hover:text-white hover:underline underline-offset-4 transition-all duration-300 ease-in-out cursor-pointer text-left"
                       >
-                        Cookie Policy
+                        Network Status
                       </button>
                     </li>
                     <li>
                       <button
                         type="button"
-                        onClick={() => onOpenModal('Terms of Services')}
+                        onClick={() => onOpenModal('Terms of Service')}
                         className="hover:text-white hover:underline underline-offset-4 transition-all duration-300 ease-in-out cursor-pointer text-left"
                       >
-                        Terms of services
+                        Terms of Service
                       </button>
                     </li>
                     <li>
                       <button
                         type="button"
-                        onClick={() => onOpenModal('Data & Privacy Policy')}
+                        onClick={() => onOpenModal('SLA & Privacy Policy')}
                         className="hover:text-white hover:underline underline-offset-4 transition-all duration-300 ease-in-out cursor-pointer text-left"
                       >
-                        Privacy Policy
+                        Uptime SLA
                       </button>
                     </li>
                   </ul>
@@ -133,9 +133,9 @@ export default function FooterSection({ onOpenModal }: FooterSectionProps) {
                   href="#footer"
                   onClick={(e) => {
                     e.preventDefault();
-                    onOpenModal('Connect on Instagram');
+                    onOpenModal('Connect with Legacy Cloud on Instagram');
                   }}
-                  aria-label="Innotec on Instagram"
+                  aria-label="Legacy Cloud on Instagram"
                   className="w-11 h-11 rounded-full bg-white/15 backdrop-blur-md hover:bg-white/25 text-white flex items-center justify-center transition-all duration-300 ease-in-out hover:scale-105"
                 >
                   <Instagram className="w-5 h-5" />
@@ -144,9 +144,9 @@ export default function FooterSection({ onOpenModal }: FooterSectionProps) {
                   href="#footer"
                   onClick={(e) => {
                     e.preventDefault();
-                    onOpenModal('Connect on Facebook');
+                    onOpenModal('Connect with Legacy Cloud on Facebook');
                   }}
-                  aria-label="Innotec on Facebook"
+                  aria-label="Legacy Cloud on Facebook"
                   className="w-11 h-11 rounded-full bg-white/15 backdrop-blur-md hover:bg-white/25 text-white flex items-center justify-center transition-all duration-300 ease-in-out hover:scale-105"
                 >
                   <Facebook className="w-5 h-5" />
@@ -155,9 +155,9 @@ export default function FooterSection({ onOpenModal }: FooterSectionProps) {
                   href="#footer"
                   onClick={(e) => {
                     e.preventDefault();
-                    onOpenModal('Connect on LinkedIn');
+                    onOpenModal('Connect with Legacy Cloud on LinkedIn');
                   }}
-                  aria-label="Innotec on LinkedIn"
+                  aria-label="Legacy Cloud on LinkedIn"
                   className="w-11 h-11 rounded-full bg-white/15 backdrop-blur-md hover:bg-white/25 text-white flex items-center justify-center transition-all duration-300 ease-in-out hover:scale-105"
                 >
                   <Linkedin className="w-5 h-5" />
@@ -166,7 +166,7 @@ export default function FooterSection({ onOpenModal }: FooterSectionProps) {
             </div>
 
             {/* Right Portrait Column — organically feathered into the curved SVG backdrop on mobile AND desktop */}
-            <div className="lg:col-span-5 relative aspect-[4/3.6] sm:aspect-[16/10] lg:aspect-auto lg:min-h-[340px] lg:mt-[76px] overflow-hidden rounded-b-[28px] lg:rounded-bl-none lg:rounded-tr-[40px] lg:rounded-br-[38px]">
+            <div className="lg:col-span-5 relative aspect-[4/3.6] sm:aspect-[16/10] lg:aspect-auto lg:min-h-[340px] lg:mt-[76px] overflow-hidden rounded-b-[30px] lg:rounded-bl-none lg:rounded-tr-[40px] lg:rounded-br-[40px]">
               {/* Mobile top-edge feather mask */}
               <div
                 className="lg:hidden relative w-full h-full"
@@ -179,7 +179,7 @@ export default function FooterSection({ onOpenModal }: FooterSectionProps) {
               >
                 <Image
                   src={footerMan}
-                  alt="Innotec partner smiling and pointing toward navigation links"
+                  alt="Legacy Cloud hosting specialist smiling and pointing toward links"
                   fill
                   referrerPolicy="no-referrer"
                   sizes="100vw"
@@ -199,7 +199,7 @@ export default function FooterSection({ onOpenModal }: FooterSectionProps) {
               >
                 <Image
                   src={footerMan}
-                  alt="Innotec partner smiling and pointing toward navigation links"
+                  alt="Legacy Cloud hosting specialist smiling and pointing toward links"
                   fill
                   referrerPolicy="no-referrer"
                   sizes="480px"
@@ -211,10 +211,8 @@ export default function FooterSection({ onOpenModal }: FooterSectionProps) {
         </motion.div>
 
         <div className="mt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left text-xs text-white/40 px-2">
-          <span>
-            &copy; {new Date().getFullYear()} Innotec. All rights reserved.
-          </span>
-          <span>Comprehensive IT Solutions &amp; Digital Engineering</span>
+          <span>&copy; 2026 Legacy Cloud. All rights reserved.</span>
+          <span>Premium VPS, Dedicated, Game &amp; Bot Hosting</span>
         </div>
       </div>
     </footer>

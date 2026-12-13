@@ -37,7 +37,7 @@ function ConsultationFormContent({
       return;
     }
     if (!message.trim()) {
-      setError('Please share a brief overview of your project or goal.');
+      setError('Please share your server specs, game/bot type, or hosting goal.');
       return;
     }
     setError('');
@@ -54,13 +54,13 @@ function ConsultationFormContent({
           id="consultation-modal-title"
           className="font-display font-bold text-2xl text-white"
         >
-          Request Received
+          Deployment Request Received
         </h3>
         <p className="mt-2.5 text-sm text-white/65 leading-relaxed">
-          Thank you, {name}. Our solution architects have received your brief
-          and will reach out to{' '}
-          <span className="text-white font-medium">{email}</span> within one
-          business day.
+          Thank you, {name}. Our Legacy Cloud hosting engineers have received
+          your request and will reach out to{' '}
+          <span className="text-white font-medium">{email}</span> shortly with
+          your tailored server configuration.
         </p>
         <button
           type="button"
@@ -76,17 +76,17 @@ function ConsultationFormContent({
   return (
     <div>
       <span className="inline-block rounded-full bg-[#9553FF]/20 text-[#C296FF] text-xs font-semibold px-3.5 py-1 mb-3">
-        Free Discovery Session
+        Instant Server Setup
       </span>
       <h3
         id="consultation-modal-title"
         className="font-display font-bold text-2xl text-white pr-8"
       >
-        Start Your Project with Innotec
+        Deploy Your Server on Legacy Cloud
       </h3>
       <p className="mt-1.5 text-xs sm:text-sm text-white/60">
-        Tell us what you&apos;re building or solving and we&apos;ll prepare a
-        tailored technical roadmap.
+        Tell us what you&apos;re hosting—VPS, VDS, Dedicated, Game, Bot, AI,
+        Web, or Domains—and we&apos;ll match you with the ideal node.
       </p>
 
       <form onSubmit={handleSubmit} className="mt-6 space-y-4">
@@ -112,14 +112,14 @@ function ConsultationFormContent({
             htmlFor="contact-email"
             className="block text-xs font-medium text-white/75 mb-1.5"
           >
-            Work Email
+            Email Address
           </label>
           <input
             id="contact-email"
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="alex@company.com"
+            placeholder="alex@domain.com"
             className="w-full rounded-xl bg-[#121215] border border-white/10 px-4 py-3 text-sm text-white placeholder:text-white/35 focus:outline-none focus:border-[#9553FF]"
           />
         </div>
@@ -129,14 +129,14 @@ function ConsultationFormContent({
             htmlFor="contact-message"
             className="block text-xs font-medium text-white/75 mb-1.5"
           >
-            How can we help?
+            Server Specs or Hosting Needs
           </label>
           <textarea
             id="contact-message"
             rows={3}
             value={message}
             onChange={(e) => setMessage(e.target.value)}
-            placeholder="Describe your IT challenge, timeline, or goals..."
+            placeholder="e.g., 16GB Minecraft server, KVM VPS, Discord bot + Lavalink node, or custom domain..."
             className="w-full rounded-xl bg-[#121215] border border-white/10 px-4 py-3 text-sm text-white placeholder:text-white/35 focus:outline-none focus:border-[#9553FF] resize-none"
           />
         </div>
@@ -151,7 +151,7 @@ function ConsultationFormContent({
           type="submit"
           className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#F3DEC8] hover:bg-[#FAF0E4] text-[#141414] font-semibold text-sm py-3 transition-all hover:scale-[1.01] active:scale-[0.99] cursor-pointer"
         >
-          <span>Schedule Discovery Call</span>
+          <span>Request Server Deployment</span>
           <ArrowUpRight className="w-4 h-4" />
         </button>
       </form>
@@ -298,14 +298,14 @@ export function CaseStudyModal({
                 </div>
                 <div>
                   <h4 className="font-display font-semibold text-white mb-1">
-                    Innotec Solution
+                    Legacy Cloud Setup
                   </h4>
                   <p>{study.solution}</p>
                 </div>
               </div>
 
               <div className="text-xs text-white/55">
-                <span className="text-white/80 font-medium">Architecture: </span>
+                <span className="text-white/80 font-medium">Infrastructure: </span>
                 {study.stack.join(' · ')}
               </div>
 
@@ -322,11 +322,11 @@ export function CaseStudyModal({
                   onClick={() => {
                     const title = study.title;
                     onClose();
-                    onStartSimilar(`Project inspired by ${title}`);
+                    onStartSimilar(`Deployment inspired by ${title}`);
                   }}
                   className="inline-flex items-center gap-2 rounded-full bg-[#9553FF] hover:bg-[#A66BFF] text-white font-semibold text-xs px-5 py-2.5 transition-colors cursor-pointer"
                 >
-                  <span>Build a Similar Solution</span>
+                  <span>Deploy a Similar Stack</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </button>
               </div>
