@@ -10,6 +10,7 @@ import {
   BrainCircuit,
   CheckCircle2,
 } from 'lucide-react';
+import { ServicesOrganicBackdrop } from './OrganicShapes';
 
 interface ServicesSectionProps {
   onOpenModal: (topic?: string) => void;
@@ -67,15 +68,8 @@ export default function ServicesSection({ onOpenModal }: ServicesSectionProps) {
   const [activeId, setActiveId] = useState<string>('custom-software');
 
   return (
-    <section id="services" className="relative py-12 md:py-20">
-      <div className="max-w-[1200px] mx-auto px-5 md:px-8">
-        {/* Top-Left Cream Tag sitting flush above the gradient container */}
-        <div className="mb-4 pl-2">
-          <span className="inline-block rounded-full bg-[#F3DEC8] text-[#141414] text-xs font-semibold px-6 py-2 shadow-sm">
-            Our Services
-          </span>
-        </div>
-
+    <section id="services" className="relative py-10 sm:py-14 md:py-20">
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 md:px-8">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -83,27 +77,29 @@ export default function ServicesSection({ onOpenModal }: ServicesSectionProps) {
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           className="relative"
         >
-          {/* Organic Multi-Stop Purple-to-Peach Gradient Backdrop */}
-          <div
-            className="rounded-[34px] p-6 sm:p-9 lg:p-11 pb-10 lg:pb-12 relative overflow-visible"
-            style={{
-              background:
-                'linear-gradient(125deg, #863BFF 0%, #9E5BFF 38%, #CBA5F2 72%, #F3DEC8 100%)',
-            }}
-          >
-            {/* Subtle ambient lavender curve accent inside backdrop */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 rounded-[34px] overflow-hidden"
-            >
-              <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-white/15 blur-3xl" />
-              <div className="absolute -bottom-24 left-1/3 w-80 h-80 rounded-full bg-[#6826E6]/25 blur-3xl" />
+          {/* Top-Left Cream Tag nestled right inside the stepped SVG concave shoulder on BOTH mobile and desktop */}
+          <div className="absolute top-0 left-1 sm:left-2 z-20">
+            <span className="inline-block rounded-full bg-[#F3DEC8] text-[#141414] text-[11px] sm:text-xs font-semibold px-5 sm:px-7 py-1.5 sm:py-2 shadow-md">
+              Our Services
+            </span>
+          </div>
+
+          {/* Inner container where inline SVG stepped silhouette renders across ALL viewports */}
+          <div className="relative pt-14 sm:pt-16 lg:pt-16 px-4 sm:px-8 lg:px-11 pb-5 sm:pb-8 lg:pb-0">
+            {/* Mobile/Tablet Custom Inline SVG Stepped Silhouette (zero CSS box fallback!) */}
+            <div className="lg:hidden absolute inset-0 z-0">
+              <ServicesOrganicBackdrop variant="mobile" />
+            </div>
+
+            {/* Desktop Custom Inline SVG Stepped Silhouette (ends 82px above bottom for authentic card overhang!) */}
+            <div className="hidden lg:block absolute inset-x-0 top-0 bottom-[82px] z-0">
+              <ServicesOrganicBackdrop variant="desktop" />
             </div>
 
             {/* Top Two-Column Intro Row */}
-            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start mb-10">
-              <div className="lg:col-span-5">
-                <h2 className="font-display font-bold uppercase tracking-tight leading-[1.08] text-3xl sm:text-4xl text-white">
+            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 lg:gap-10 items-start mb-7 sm:mb-9 lg:mb-10">
+              <div className="lg:col-span-5 lg:pt-5">
+                <h2 className="font-display font-bold uppercase tracking-tight leading-[1.08] text-[26px] sm:text-3xl lg:text-4xl text-white">
                   WE OFFER
                   <br />
                   LEADING
@@ -113,7 +109,7 @@ export default function ServicesSection({ onOpenModal }: ServicesSectionProps) {
               </div>
 
               <div className="lg:col-span-7 flex flex-col items-start">
-                <p className="text-sm leading-relaxed text-white/90 max-w-[540px]">
+                <p className="text-[13px] sm:text-sm leading-relaxed text-white/92 max-w-[540px]">
                   At <span className="font-bold text-white">INNOTEC</span> we
                   specialize in delivering tailored software solutions,
                   providing customization and personalization to meet the
@@ -128,7 +124,7 @@ export default function ServicesSection({ onOpenModal }: ServicesSectionProps) {
                 <button
                   type="button"
                   onClick={() => onOpenModal('Service Discovery')}
-                  className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#F3DEC8] hover:bg-[#FAF0E4] text-[#141414] font-semibold text-xs px-5 py-2.5 shadow-md transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] whitespace-nowrap cursor-pointer"
+                  className="mt-4 sm:mt-5 inline-flex items-center gap-2 rounded-full bg-[#F3DEC8] hover:bg-[#FAF0E4] text-[#141414] font-semibold text-xs px-5 py-2.5 shadow-md transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] whitespace-nowrap cursor-pointer"
                 >
                   <span>Get Started</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
@@ -136,8 +132,8 @@ export default function ServicesSection({ onOpenModal }: ServicesSectionProps) {
               </div>
             </div>
 
-            {/* 4 Interactive Dark Service Cards Grid */}
-            <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 lg:flex lg:flex-row gap-4 lg:gap-5 items-start">
+            {/* 4 Interactive Frosted Dark Service Cards — responsive mobile-first stack + desktop 4-column overhang */}
+            <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-row gap-3.5 sm:gap-4 lg:gap-5 items-start">
               {services.map((service) => {
                 const Icon = service.icon;
                 const isExpanded = activeId === service.id;
@@ -147,11 +143,11 @@ export default function ServicesSection({ onOpenModal }: ServicesSectionProps) {
                     <motion.div
                       key={service.id}
                       layout
-                      transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                      className="md:col-span-2 lg:w-[34%] lg:shrink-0 rounded-[26px] bg-[#16161A] border border-white/10 p-6 sm:p-7 text-white shadow-[0_24px_56px_rgba(0,0,0,0.45)] lg:-mb-20"
+                      transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
+                      className="sm:col-span-2 lg:w-[34%] lg:shrink-0 rounded-[24px] sm:rounded-[26px] bg-[#16161B]/95 backdrop-blur-xl border border-white/[0.09] p-5 sm:p-7 text-white shadow-[0_24px_56px_rgba(0,0,0,0.48)]"
                     >
                       <div className="flex items-start gap-3.5">
-                        <div className="w-11 h-11 rounded-2xl bg-white/[0.06] border border-white/10 flex items-center justify-center shrink-0">
+                        <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-white/[0.07] border border-white/10 flex items-center justify-center shrink-0">
                           <Icon className="w-5 h-5 text-white" />
                         </div>
                         <h3 className="font-display font-bold uppercase text-sm sm:text-[15px] leading-snug tracking-wide text-white pt-0.5">
@@ -159,19 +155,19 @@ export default function ServicesSection({ onOpenModal }: ServicesSectionProps) {
                         </h3>
                       </div>
 
-                      <p className="mt-4 text-xs sm:text-[13px] leading-relaxed text-white/65">
+                      <p className="mt-3.5 sm:mt-4 text-xs sm:text-[13px] leading-relaxed text-white/68">
                         {service.description}
                       </p>
 
-                      <div className="mt-6">
-                        <div className="text-xs font-semibold text-white/90 mb-3">
+                      <div className="mt-5 sm:mt-6">
+                        <div className="text-xs font-semibold text-white/90 mb-2.5 sm:mb-3">
                           Including With
                         </div>
-                        <ul className="space-y-2.5">
+                        <ul className="space-y-2 sm:space-y-2.5">
                           {service.features.map((feat) => (
                             <li
                               key={feat}
-                              className="flex items-center gap-2.5 text-xs text-white/80"
+                              className="flex items-center gap-2.5 text-xs text-white/82"
                             >
                               <CheckCircle2 className="w-4 h-4 text-[#F3DEC8] shrink-0" />
                               <span>{feat}</span>
@@ -180,7 +176,7 @@ export default function ServicesSection({ onOpenModal }: ServicesSectionProps) {
                         </ul>
                       </div>
 
-                      <div className="mt-7">
+                      <div className="mt-6 sm:mt-7">
                         <button
                           type="button"
                           onClick={() => onOpenModal(service.title)}
@@ -207,16 +203,18 @@ export default function ServicesSection({ onOpenModal }: ServicesSectionProps) {
                         setActiveId(service.id);
                       }
                     }}
-                    transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                    className="lg:flex-1 rounded-[26px] bg-[#16161A]/95 hover:bg-[#1C1C22] border border-white/10 p-6 min-h-[272px] flex flex-col items-center justify-between text-center text-white shadow-xl transition-colors cursor-pointer group"
+                    transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
+                    className="lg:flex-1 rounded-[22px] sm:rounded-[26px] bg-[#16161B]/92 backdrop-blur-xl hover:bg-[#1E1E25] border border-white/[0.09] p-4 sm:p-6 min-h-[104px] sm:min-h-[190px] lg:min-h-[282px] flex flex-row sm:flex-col items-center justify-between gap-3 sm:gap-0 text-left sm:text-center text-white shadow-[0_16px_36px_rgba(0,0,0,0.34)] transition-colors cursor-pointer group"
                   >
-                    <div className="w-14 h-14 rounded-full bg-white/[0.05] border border-white/10 flex items-center justify-center group-hover:border-[#9553FF]/60 group-hover:bg-[#9553FF]/15 transition-colors">
-                      <Icon className="w-6 h-6 text-white/90" />
-                    </div>
+                    <div className="flex sm:flex-col items-center gap-3.5 sm:gap-0">
+                      <div className="w-11 h-11 sm:w-14 sm:h-14 rounded-full bg-white/[0.06] border border-white/10 flex items-center justify-center shrink-0 group-hover:border-[#9553FF]/60 group-hover:bg-[#9553FF]/15 transition-colors">
+                        <Icon className="w-5 h-5 sm:w-6 sm:h-6 text-white/95" />
+                      </div>
 
-                    <h3 className="font-display font-bold uppercase text-xs sm:text-[13px] leading-snug tracking-wide text-white/90 my-5 max-w-[160px]">
-                      {service.shortTitle}
-                    </h3>
+                      <h3 className="font-display font-bold uppercase text-xs sm:text-[13px] leading-snug tracking-wide text-white/95 sm:my-4 lg:my-5 max-w-[175px]">
+                        {service.shortTitle}
+                      </h3>
+                    </div>
 
                     <button
                       type="button"
@@ -224,7 +222,7 @@ export default function ServicesSection({ onOpenModal }: ServicesSectionProps) {
                         e.stopPropagation();
                         onOpenModal(service.title);
                       }}
-                      className="inline-flex items-center gap-1.5 rounded-full bg-[#9553FF] hover:bg-[#A66BFF] text-white font-semibold text-xs px-4 py-2 transition-all duration-200 whitespace-nowrap cursor-pointer"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-[#9553FF] hover:bg-[#A66BFF] text-white font-semibold text-[11px] sm:text-xs px-3.5 sm:px-4 py-2 transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer"
                     >
                       <span>Get Started</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />

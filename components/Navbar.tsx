@@ -2,7 +2,7 @@
 
 import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { ChevronDown, Menu, X } from 'lucide-react';
+import { ChevronDown, Menu, X, ArrowUpRight } from 'lucide-react';
 import { InnotecLogo } from './BrandMarks';
 
 interface NavbarProps {
@@ -109,9 +109,9 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
   return (
     <header
       ref={navRef}
-      className="sticky top-0 z-50 w-full bg-[#121214]/88 backdrop-blur-lg border-b border-white/[0.05]"
+      className="sticky top-0 z-50 w-full bg-[#121214]/90 backdrop-blur-xl border-b border-white/[0.06]"
     >
-      <div className="max-w-[1200px] mx-auto px-5 md:px-8 h-20 flex items-center justify-between gap-8">
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 md:px-8 h-16 md:h-20 flex items-center justify-between gap-4 md:gap-8">
         {/* Zone 1: Brand Wordmark */}
         <a
           href="#"
@@ -121,7 +121,7 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
           <InnotecLogo />
         </a>
 
-        {/* Zone 2: Primary Navigation Links */}
+        {/* Zone 2: Primary Desktop Navigation Links */}
         <nav
           className="hidden lg:flex items-center gap-7 text-[13px] font-medium text-white/75"
           aria-label="Main navigation"
@@ -137,7 +137,9 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
                 <span>{item}</span>
                 <ChevronDown
                   className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                    openMenu === item ? 'rotate-180 text-[#9553FF]' : 'text-white/55'
+                    openMenu === item
+                      ? 'rotate-180 text-[#9553FF]'
+                      : 'text-white/55'
                   }`}
                 />
               </button>
@@ -189,7 +191,9 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
                 <span>{item}</span>
                 <ChevronDown
                   className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                    openMenu === item ? 'rotate-180 text-[#9553FF]' : 'text-white/55'
+                    openMenu === item
+                      ? 'rotate-180 text-[#9553FF]'
+                      : 'text-white/55'
                   }`}
                 />
               </button>
@@ -205,7 +209,9 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
                     {navDropdowns[item].map((sub) => (
                       <a
                         key={sub.label}
-                        href={sub.href === '#contact-action' ? '#contact' : sub.href}
+                        href={
+                          sub.href === '#contact-action' ? '#contact' : sub.href
+                        }
                         onClick={(e) => {
                           if (sub.href === '#contact-action') {
                             e.preventDefault();
@@ -229,12 +235,12 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
           ))}
         </nav>
 
-        {/* Zone 3: Single Primary Action */}
-        <div className="flex items-center gap-3 shrink-0">
+        {/* Zone 3: Single Primary Action + Mobile Drawer Toggle */}
+        <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
           <button
             type="button"
             onClick={() => onOpenModal('Free Consultation')}
-            className="hidden sm:inline-flex items-center justify-center rounded-full bg-[#F3DEC8] hover:bg-[#F9EBDC] text-[#141414] font-semibold text-[13px] px-6 py-2.5 transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9553FF]"
+            className="inline-flex items-center justify-center rounded-full bg-[#F3DEC8] hover:bg-[#FAF0E4] text-[#141414] font-semibold text-xs sm:text-[13px] px-4 sm:px-6 py-2 sm:py-2.5 transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9553FF]"
           >
             Try it Free
           </button>
@@ -242,16 +248,20 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
           <button
             type="button"
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-full bg-white/[0.06] border border-white/10 text-white hover:bg-white/[0.12] transition-colors cursor-pointer"
+            className="lg:hidden inline-flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/[0.07] border border-white/10 text-white hover:bg-white/[0.14] transition-colors cursor-pointer"
             aria-label="Toggle navigation menu"
             aria-expanded={mobileOpen}
           >
-            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            {mobileOpen ? (
+              <X className="w-5 h-5" />
+            ) : (
+              <Menu className="w-5 h-5" />
+            )}
           </button>
         </div>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* Mobile Full-Width Navigation Drawer */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
@@ -259,14 +269,15 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:hidden overflow-hidden bg-[#17171B] border-b border-white/10"
+            className="lg:hidden overflow-hidden bg-[#16161A]/98 backdrop-blur-xl border-b border-white/10"
           >
-            <div className="px-6 py-5 flex flex-col gap-3">
+            <div className="px-5 py-5 flex flex-col gap-1">
               {[
                 { label: 'About Us', href: '#advantages' },
                 { label: 'What We Do', href: '#services' },
                 { label: 'Our Results', href: '#latest-work' },
-                { label: 'Insights', href: '#portfolio' },
+                { label: 'Portfolio', href: '#portfolio' },
+                { label: 'Testimonials', href: '#testimonials' },
                 { label: 'FAQ', href: '#faq' },
                 { label: 'Contact', href: '#footer' },
               ].map((link) => (
@@ -274,21 +285,12 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
                   key={link.label}
                   href={link.href}
                   onClick={() => setMobileOpen(false)}
-                  className="py-2 text-base font-medium text-white/80 hover:text-white border-b border-white/[0.05] last:border-none"
+                  className="flex items-center justify-between py-3 px-3 rounded-xl text-[15px] font-medium text-white/85 hover:text-white hover:bg-white/[0.05] transition-colors"
                 >
-                  {link.label}
+                  <span>{link.label}</span>
+                  <ArrowUpRight className="w-4 h-4 text-white/35" />
                 </a>
               ))}
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileOpen(false);
-                  onOpenModal('Free Consultation');
-                }}
-                className="mt-2 w-full rounded-full bg-[#F3DEC8] text-[#141414] font-semibold text-sm py-3 cursor-pointer"
-              >
-                Try it Free
-              </button>
             </div>
           </motion.div>
         )}

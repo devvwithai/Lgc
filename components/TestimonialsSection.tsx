@@ -91,10 +91,13 @@ export default function TestimonialsSection() {
   };
 
   return (
-    <section id="testimonials" className="relative py-16 md:py-24">
-      <div className="max-w-[1200px] mx-auto px-5 md:px-8">
+    <section
+      id="testimonials"
+      className="relative pt-10 pb-12 sm:pt-12 sm:pb-16 md:pb-24 lg:-mt-8"
+    >
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 md:px-8">
         {/* Header Row */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5 sm:gap-6">
           <h2 className="font-display font-bold uppercase tracking-tight leading-[1.1] text-2xl sm:text-3xl lg:text-[34px] text-white">
             HERE IS WHAT OUR
             <br />
@@ -121,8 +124,8 @@ export default function TestimonialsSection() {
           </div>
         </div>
 
-        {/* 3 Dark Glassmorphic Testimonial Cards */}
-        <div className="mt-10">
+        {/* 3 Dark Glassmorphic Testimonial Cards — compact & scannable on phones */}
+        <div className="mt-7 sm:mt-10">
           <AnimatePresence mode="wait">
             <motion.div
               key={page}
@@ -130,16 +133,16 @@ export default function TestimonialsSection() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -14 }}
               transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-              className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6"
+              className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 lg:gap-6"
             >
               {testimonialPages[page].map((item) => (
                 <article
                   key={item.name}
-                  className="rounded-[24px] bg-[#1B1B1F] border border-white/[0.06] p-7 flex flex-col justify-between min-h-[290px] hover:border-white/15 transition-colors"
+                  className="rounded-[22px] sm:rounded-[24px] bg-[#1B1B1F]/95 backdrop-blur-md border border-white/[0.07] p-5 sm:p-7 flex flex-col justify-between md:min-h-[290px] hover:border-white/15 transition-colors"
                 >
                   <div>
                     <Quote
-                      className={`w-10 h-10 mb-5 rotate-180 ${
+                      className={`w-8 h-8 sm:w-10 sm:h-10 mb-3.5 sm:mb-5 rotate-180 ${
                         item.accent === 'purple'
                           ? 'text-[#9553FF]'
                           : 'text-[#F3DEC8]'
@@ -147,13 +150,13 @@ export default function TestimonialsSection() {
                       fill="currentColor"
                       aria-hidden="true"
                     />
-                    <p className="text-xs sm:text-[13px] leading-[1.7] text-white/75">
+                    <p className="text-[13px] leading-[1.7] text-white/78">
                       &ldquo;{item.quote}&rdquo;
                     </p>
                   </div>
 
-                  <div className="mt-7 pt-5 border-t border-white/[0.06] flex items-center gap-3.5">
-                    <div className="relative w-11 h-11 rounded-full overflow-hidden ring-2 ring-white/10 shrink-0">
+                  <div className="mt-5 sm:mt-7 pt-4 sm:pt-5 border-t border-white/[0.06] flex items-center gap-3.5">
+                    <div className="relative w-10 h-10 sm:w-11 sm:h-11 rounded-full overflow-hidden ring-2 ring-white/10 shrink-0">
                       <Image
                         src={item.avatar}
                         alt={item.name}

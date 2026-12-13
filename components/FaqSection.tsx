@@ -102,14 +102,14 @@ function FaqAccordionCard({
   onToggle: () => void;
 }) {
   return (
-    <div className="rounded-[18px] bg-[#1C1C20] border border-white/[0.06] hover:border-white/[0.12] transition-colors overflow-hidden">
+    <div className="rounded-[16px] sm:rounded-[18px] bg-[#1C1C20] border border-white/[0.07] hover:border-white/[0.14] transition-colors overflow-hidden">
       <button
         type="button"
         onClick={onToggle}
         aria-expanded={isOpen}
-        className="w-full px-6 py-5 flex items-center justify-between gap-4 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#9553FF]"
+        className="w-full min-h-[56px] px-4 sm:px-6 py-4 sm:py-5 flex items-center justify-between gap-3 sm:gap-4 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#9553FF]"
       >
-        <span className="font-display font-medium text-xs sm:text-[13.5px] leading-snug text-white/95">
+        <span className="font-display font-medium text-[13px] sm:text-[13.5px] leading-snug text-white/95">
           {item.question}
         </span>
         <ChevronDown
@@ -128,7 +128,7 @@ function FaqAccordionCard({
             transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
             className="overflow-hidden"
           >
-            <div className="px-6 pb-5 pt-0 text-xs sm:text-[13px] leading-relaxed text-white/60 border-t border-white/[0.04] pt-3.5">
+            <div className="px-4 sm:px-6 pb-4 sm:pb-5 text-xs sm:text-[13px] leading-relaxed text-white/62 border-t border-white/[0.05] pt-3.5">
               {item.answer}
             </div>
           </motion.div>
@@ -139,7 +139,6 @@ function FaqAccordionCard({
 }
 
 export default function FaqSection() {
-  // Default open to the first item matching the reference screenshot
   const [openId, setOpenId] = useState<string | null>('industries');
 
   const toggleItem = (id: string) => {
@@ -147,8 +146,8 @@ export default function FaqSection() {
   };
 
   return (
-    <section id="faq" className="relative py-16 md:py-24">
-      <div className="max-w-[1140px] mx-auto px-5 md:px-8">
+    <section id="faq" className="relative py-12 sm:py-16 md:py-24">
+      <div className="max-w-[1140px] mx-auto px-4 sm:px-6 md:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -160,15 +159,15 @@ export default function FaqSection() {
             Have a Question?
           </span>
 
-          <h2 className="mt-5 font-display font-bold uppercase tracking-tight leading-[1.12] text-3xl sm:text-4xl text-white">
+          <h2 className="mt-4 sm:mt-5 font-display font-bold uppercase tracking-tight leading-[1.12] text-[26px] sm:text-3xl md:text-4xl text-white">
             FREQUENTLY ASKED
             <br />
             QUESTION
           </h2>
         </motion.div>
 
-        <div className="mt-12 grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-5 items-start">
-          <div className="space-y-4">
+        <div className="mt-8 sm:mt-12 grid grid-cols-1 lg:grid-cols-2 gap-3 sm:gap-4 lg:gap-5 items-start">
+          <div className="space-y-3 sm:space-y-4">
             {leftFaqs.map((item) => (
               <FaqAccordionCard
                 key={item.id}
@@ -179,7 +178,7 @@ export default function FaqSection() {
             ))}
           </div>
 
-          <div className="space-y-4">
+          <div className="space-y-3 sm:space-y-4">
             {rightFaqs.map((item) => (
               <FaqAccordionCard
                 key={item.id}
