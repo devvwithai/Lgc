@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { motion } from 'motion/react';
 import { ArrowDownRight, Users, SlidersHorizontal } from 'lucide-react';
 import teamBanner from '@/src/assets/images/team_office_meeting_1797115315052.jpg';
-import gamerDeskBanner from '@/src/assets/images/gamer_dev_desk_1797205168694.jpg';
+import legacyPurpleHands from '@/src/assets/images/legacy_purple_hands_1797206350919.jpg';
 import heroPortrait from '@/src/assets/images/hero_man_laptop_1797115314640.jpg';
 import womanPortrait from '@/src/assets/images/collaborate_woman_laptop_1797115315964.jpg';
 import footerMan from '@/src/assets/images/footer_man_pointing_1797115318162.jpg';
@@ -68,27 +68,27 @@ export default function AdvantagesSection() {
           </div>
 
           {/* Sculpted Pixel-Exact Inline SVG Clip-Path Media Card */}
-          <AdvantagesOrganicClipFrame className="relative w-full min-h-[540px] sm:min-h-[520px] lg:min-h-[560px] overflow-hidden bg-[#1A1A1E] flex flex-col justify-end">
+          <AdvantagesOrganicClipFrame className="relative w-full min-h-[540px] sm:min-h-[520px] lg:min-h-[560px] overflow-hidden bg-[#8A3FFF] flex flex-col justify-end">
             <Image
-              src={gamerDeskBanner}
-              alt="Dark gamer and developer multi-monitor desk setup with subtle purple and warm ambient lighting"
+              src={legacyPurpleHands}
+              alt="Two hands reaching toward each other in silhouette against a vibrant Legacy Cloud purple backdrop"
               fill
               referrerPolicy="no-referrer"
               sizes="(max-width: 1200px) 100vw, 1200px"
-              className="object-cover object-[48%_36%] md:object-[50%_38%]"
+              className="object-cover object-[50%_38%] md:object-[50%_40%]"
             />
 
-            {/* Measured dark gradient scrim for crisp card and heading legibility */}
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0D0D10]/92 via-[#0D0D10]/45 to-[#0D0D10]/18" />
+            {/* Soft dark bottom scrim so cards and lockup pop while matching the website purple tone */}
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#121214]/76 via-[#121214]/18 to-transparent" />
 
-            {/* Bottom Overlay Content: Frosted Dark Advantages Lockup + Two Translucent White Glass Cards */}
+            {/* Bottom Overlay Content: Lightweight Frosted Glass Pill, Dark Card & Two White Cards (zero backdrop-blur for silky mobile FPS) */}
             <div className="relative z-10 pt-36 sm:pt-44 lg:pt-0 p-4 sm:p-7 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-5 items-end">
-              {/* Left Lockup with floating purple pill + dark frosted glass backing */}
+              {/* Left Lockup with frosted purple pill + frosted dark glass card */}
               <div className="lg:col-span-4 flex flex-col items-start min-w-0">
-                <span className="inline-block rounded-full bg-[#9553FF] text-white text-[11px] sm:text-xs font-medium px-4 sm:px-5 py-1.5 mb-2 shadow-lg">
+                <span className="inline-block rounded-full bg-[#9553FF]/82 border border-white/30 text-white text-[11px] sm:text-xs font-medium px-4 sm:px-5 py-1.5 mb-2 shadow-[0_6px_18px_rgba(16,10,32,0.28),inset_0_1px_0_rgba(255,255,255,0.34)]">
                   Why Choose Us
                 </span>
-                <div className="rounded-[18px] sm:rounded-[20px] bg-[#121214]/82 backdrop-blur-md border border-white/10 px-5 py-3.5 sm:px-6 sm:py-4 shadow-xl max-w-full">
+                <div className="rounded-[18px] sm:rounded-[20px] bg-[#121216]/76 bg-gradient-to-b from-white/[0.08] via-white/[0.02] to-transparent border border-white/20 px-5 py-3.5 sm:px-6 sm:py-4 shadow-[0_14px_32px_rgba(0,0,0,0.32),inset_0_1px_0_rgba(255,255,255,0.22)] max-w-full">
                   <h2 className="font-display font-bold uppercase tracking-tight leading-[1.08] text-xl sm:text-3xl lg:text-[32px] text-white">
                     BUILT FOR
                     <br />
@@ -97,17 +97,17 @@ export default function AdvantagesSection() {
                 </div>
               </div>
 
-              {/* Glassmorphic White Card 1: Real Humans, 24/7 */}
-              <div className="lg:col-span-4 w-full max-w-full rounded-[20px] sm:rounded-[22px] bg-white/90 backdrop-blur-xl border border-white/75 p-4 sm:p-6 text-[#141414] shadow-[0_20px_48px_rgba(0,0,0,0.28)] transition-all duration-300 ease-in-out hover:-translate-y-0.5">
+              {/* Lightweight Frosted White Glass Card 1: Real Humans, 24/7 */}
+              <div className="lg:col-span-4 w-full max-w-full rounded-[20px] sm:rounded-[22px] bg-white/[0.84] hover:bg-white/[0.88] border border-white/65 p-4 sm:p-6 text-[#141414] shadow-[0_14px_34px_rgba(16,10,32,0.22),inset_0_1px_0_rgba(255,255,255,0.9)] transition-[transform,background-color,border-color] duration-200 ease-out hover:-translate-y-0.5">
                 <div className="flex items-start gap-3 sm:gap-3.5">
-                  <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#141414]/[0.07] flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#141414]/[0.07] border border-[#141414]/[0.07] flex items-center justify-center shrink-0 mt-0.5">
                     <Users className="w-4 h-4 sm:w-5 sm:h-5 text-[#141414]" />
                   </div>
                   <div className="min-w-0 flex-1">
                     <h3 className="font-display font-bold text-[15px] sm:text-lg text-[#141414]">
                       Real Humans, 24/7
                     </h3>
-                    <p className="mt-1 sm:mt-1.5 text-xs sm:text-[13px] leading-relaxed text-[#36363D]">
+                    <p className="mt-1 sm:mt-1.5 text-xs sm:text-[13px] leading-relaxed text-[#2A2A32]">
                       No endless robot replies or copy-paste tickets. Talk
                       straight to friendly techs who play games, write code, and
                       get your server sorted fast.
@@ -116,17 +116,17 @@ export default function AdvantagesSection() {
                 </div>
               </div>
 
-              {/* Glassmorphic White Card 2: Upgrade In Seconds */}
-              <div className="lg:col-span-4 w-full max-w-full rounded-[20px] sm:rounded-[22px] bg-white/90 backdrop-blur-xl border border-white/75 p-4 sm:p-6 text-[#141414] shadow-[0_20px_48px_rgba(0,0,0,0.28)] transition-all duration-300 ease-in-out hover:-translate-y-0.5">
+              {/* Lightweight Frosted White Glass Card 2: Upgrade In Seconds */}
+              <div className="lg:col-span-4 w-full max-w-full rounded-[20px] sm:rounded-[22px] bg-white/[0.84] hover:bg-white/[0.88] border border-white/65 p-4 sm:p-6 text-[#141414] shadow-[0_14px_34px_rgba(16,10,32,0.22),inset_0_1px_0_rgba(255,255,255,0.9)] transition-[transform,background-color,border-color] duration-200 ease-out hover:-translate-y-0.5">
                 <div className="flex items-start gap-3 sm:gap-3.5">
-                  <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#141414]/[0.07] flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#141414]/[0.07] border border-[#141414]/[0.07] flex items-center justify-center shrink-0 mt-0.5">
                     <SlidersHorizontal className="w-4 h-4 sm:w-5 sm:h-5 text-[#141414]" />
                   </div>
                   <div className="min-w-0 flex-1">
                     <h3 className="font-display font-bold text-[15px] sm:text-lg text-[#141414]">
                       Upgrade In Seconds
                     </h3>
-                    <p className="mt-1 sm:mt-1.5 text-xs sm:text-[13px] leading-relaxed text-[#36363D]">
+                    <p className="mt-1 sm:mt-1.5 text-xs sm:text-[13px] leading-relaxed text-[#2A2A32]">
                       Adding a huge modpack or seeing a sudden traffic jump?
                       Bump up your RAM, CPU, or storage right from your
                       dashboard without losing a single file.
