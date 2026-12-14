@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React from 'react';
 import { motion } from 'motion/react';
 import {
   ArrowUpRight,
@@ -19,7 +19,6 @@ interface ServicesSectionProps {
 interface ServiceItem {
   id: string;
   title: string;
-  shortTitle: string;
   description: string;
   features: string[];
   icon: React.ComponentType<{ className?: string }>;
@@ -29,7 +28,6 @@ const services: ServiceItem[] = [
   {
     id: 'vps-hosting',
     title: 'VPS HOSTING',
-    shortTitle: 'VPS HOSTING',
     description:
       'Snappy virtual servers with NVMe SSDs and full root access—awesome for VDS setups, web hosting, custom domains, side projects, and growing apps.',
     features: ['Fast NVMe Gen4 Drives', 'Ready In 60 Seconds', 'Free DDoS Protection'],
@@ -38,34 +36,38 @@ const services: ServiceItem[] = [
   {
     id: 'dedicated-servers',
     title: 'DEDICATED SERVERS',
-    shortTitle: 'DEDICATED SERVERS',
     description:
-      'Your very own bare-metal machine with zero sharing. Built for heavy game networks, GPU AI servers, busy web hosting, and big developer builds.',
-    features: ['100% Dedicated Hardware', 'Full Root & IPMI Access', '99.99% Uptime Promise'],
+      'Get raw, uncompromised power with our bare-metal machines. Perfect for heavy workloads, large communities, and apps that need maximum performance and security.',
+    features: [
+      'Latest Gen AMD/Intel CPUs',
+      '100% Dedicated Resources',
+      'Full Root & IPMI Access',
+    ],
     icon: HardDrive,
   },
   {
     id: 'game-servers',
     title: 'GAME SERVERS',
-    shortTitle: 'GAME SERVERS',
     description:
-      'Butter-smooth, low-ping hosting tuned for Minecraft SMPs, FiveM, Rust, and modded worlds—complete with automatic backups and DDoS shielding.',
-    features: ['1-Click Minecraft & Mods', 'Low-Ping Global Regions', 'Easy Plugin Installer'],
+      'Low-latency, high-performance hosting for Minecraft, Rust, Valheim, and more. Keep your players happy with absolutely zero lag.',
+    features: ['Instant Game Setup', 'Custom Game Panel', 'Mod & Plugin Support'],
     icon: Gamepad2,
   },
   {
     id: 'bot-hosting',
     title: 'BOT HOSTING',
-    shortTitle: 'BOT HOSTING',
     description:
-      'Keep your Discord bots, community tools, and Lavalink music nodes online 24/7 with auto-restarts, live console logs, and custom domain support.',
-    features: ['24/7 Lavalink & Bots', 'Node.js, Python & Java', 'Live Console & Auto-Reboot'],
+      'Reliable 24/7 uptime for your Discord bots and Lavalink audio nodes. Keep your community running smoothly without any interruptions.',
+    features: [
+      'Node.js & Python Support',
+      'Auto-Restart System',
+      '99.9% Uptime Guarantee',
+    ],
     icon: Bot,
   },
 ];
 
 export default function ServicesSection({ onOpenModal }: ServicesSectionProps) {
-  const [activeId, setActiveId] = useState<string>('vps-hosting');
 
   return (
     <section
@@ -94,8 +96,8 @@ export default function ServicesSection({ onOpenModal }: ServicesSectionProps) {
               <ServicesOrganicBackdrop variant="mobile" />
             </div>
 
-            {/* Desktop Custom Inline SVG Stepped Silhouette (ends 82px above bottom for authentic card overhang!) */}
-            <div className="hidden lg:block absolute inset-x-0 top-0 bottom-[82px] z-0">
+            {/* Desktop Custom Inline SVG Stepped Silhouette (ends 88px above bottom so Card 1 overhangs while Cards 2-4 sit neatly inside!) */}
+            <div className="hidden lg:block absolute inset-x-0 top-0 bottom-[88px] z-0">
               <ServicesOrganicBackdrop variant="desktop" />
             </div>
 
@@ -135,102 +137,108 @@ export default function ServicesSection({ onOpenModal }: ServicesSectionProps) {
               </div>
             </div>
 
-            {/* 4 Interactive Frosted Dark Service Cards — responsive mobile-first stack + desktop 4-column overhang */}
-            <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-row gap-3.5 sm:gap-4 lg:gap-5 items-start w-full max-w-full">
-              {services.map((service) => {
+            {/* Staggered Asymmetric Dark Service Cards: Tall Hero Card 1 overhanging + 3 Compact Shorter Cards neatly inside purple box */}
+            <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-row gap-3.5 sm:gap-4 lg:gap-4 items-start w-full max-w-full">
+              {services.map((service, idx) => {
                 const Icon = service.icon;
-                const isExpanded = activeId === service.id;
+                const isHeroCard = idx === 0;
 
-                if (isExpanded) {
+                if (isHeroCard) {
                   return (
-                    <motion.div
+                    <div
                       key={service.id}
-                      layout
-                      transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
-                      className="w-full max-w-full sm:col-span-2 lg:w-[34%] lg:shrink-0 rounded-[24px] sm:rounded-[26px] bg-[#16161B]/95 backdrop-blur-xl border border-white/[0.09] p-5 sm:p-7 text-white shadow-[0_18px_40px_rgba(0,0,0,0.34)] transition-all duration-300 ease-in-out"
+                      className="w-full max-w-full sm:col-span-2 lg:w-[32.5%] lg:shrink-0 lg:min-h-[420px] flex flex-col justify-between rounded-[24px] sm:rounded-[26px] bg-[#16161B]/95 border border-white/[0.09] p-5 sm:p-7 text-white shadow-[0_18px_40px_rgba(0,0,0,0.34)]"
                     >
-                      <div className="flex items-start gap-3.5">
-                        <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-white/[0.07] border border-white/10 flex items-center justify-center shrink-0">
-                          <Icon className="w-5 h-5 text-white" />
+                      <div>
+                        <div className="flex items-start gap-3.5">
+                          <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-white/[0.07] border border-white/10 flex items-center justify-center shrink-0">
+                            <Icon className="w-5 h-5 text-white" />
+                          </div>
+                          <h3 className="font-display font-bold uppercase text-sm sm:text-[15px] leading-snug tracking-wide text-white pt-0.5 min-w-0 flex-1 break-words">
+                            {service.title}
+                          </h3>
                         </div>
-                        <h3 className="font-display font-bold uppercase text-sm sm:text-[15px] leading-snug tracking-wide text-white pt-0.5 min-w-0 flex-1 break-words">
-                          {service.title}
-                        </h3>
+
+                        <p className="mt-4 text-xs sm:text-[13px] leading-relaxed text-white/68">
+                          {service.description}
+                        </p>
+
+                        <div className="mt-6">
+                          <div className="text-xs font-semibold text-white/90 mb-3">
+                            Included With
+                          </div>
+                          <ul className="space-y-2.5">
+                            {service.features.map((feat) => (
+                              <li
+                                key={feat}
+                                className="flex items-center gap-2.5 text-xs text-white/82"
+                              >
+                                <CheckCircle2 className="w-4 h-4 text-[#F3DEC8] shrink-0" />
+                                <span className="min-w-0 break-words">
+                                  {feat}
+                                </span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
                       </div>
 
-                      <p className="mt-3.5 sm:mt-4 text-xs sm:text-[13px] leading-relaxed text-white/68">
-                        {service.description}
-                      </p>
-
-                      <div className="mt-5 sm:mt-6">
-                        <div className="text-xs font-semibold text-white/90 mb-2.5 sm:mb-3">
-                          Included With
-                        </div>
-                        <ul className="space-y-2 sm:space-y-2.5">
-                          {service.features.map((feat) => (
-                            <li
-                              key={feat}
-                              className="flex items-center gap-2.5 text-xs text-white/82"
-                            >
-                              <CheckCircle2 className="w-4 h-4 text-[#F3DEC8] shrink-0" />
-                              <span className="min-w-0 break-words">{feat}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-
-                      <div className="mt-6 sm:mt-7">
-                        <button
-                          type="button"
-                          onClick={() => onOpenModal(service.title)}
-                          className="inline-flex items-center gap-2 rounded-full bg-[#9553FF] hover:bg-[#A66BFF] text-white font-semibold text-xs px-5 py-2.5 transition-all duration-300 ease-in-out hover:scale-[1.02] active:scale-[0.98] whitespace-nowrap cursor-pointer"
-                        >
+                      <div className="mt-7 pt-1">
+                        <span className="inline-flex items-center gap-2 rounded-full bg-[#9553FF] text-white font-semibold text-xs px-5 py-2.5 whitespace-nowrap select-none">
                           <span>Get Started</span>
                           <ArrowUpRight className="w-3.5 h-3.5" />
-                        </button>
+                        </span>
                       </div>
-                    </motion.div>
+                    </div>
                   );
                 }
 
                 return (
-                  <motion.div
+                  <div
                     key={service.id}
-                    layout
-                    onClick={() => setActiveId(service.id)}
-                    role="button"
-                    tabIndex={0}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        setActiveId(service.id);
-                      }
-                    }}
-                    transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
-                    className="w-full max-w-full lg:flex-1 rounded-[22px] sm:rounded-[26px] bg-[#16161B]/92 backdrop-blur-xl hover:bg-[#1E1E25] border border-white/[0.09] p-5 sm:p-6 min-h-0 sm:min-h-[200px] lg:min-h-[282px] flex flex-col items-center justify-between gap-4 sm:gap-0 text-center text-white shadow-[0_12px_28px_rgba(0,0,0,0.24)] transition-all duration-300 ease-in-out cursor-pointer group"
+                    className="w-full max-w-full lg:flex-1 lg:min-h-[308px] flex flex-col justify-between rounded-[22px] sm:rounded-[24px] bg-[#16161B]/93 border border-white/[0.09] p-4 text-white shadow-[0_12px_28px_rgba(0,0,0,0.24)]"
                   >
-                    <div className="flex flex-col items-center gap-3 sm:gap-0 w-full min-w-0">
-                      <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white/[0.06] border border-white/10 flex items-center justify-center shrink-0 group-hover:border-[#9553FF]/35 group-hover:bg-[#9553FF]/[0.08] transition-all duration-300 ease-in-out">
-                        <Icon className="w-5 h-5 sm:w-6 sm:h-6 text-white/95" />
+                    <div>
+                      <div className="flex items-center gap-2.5">
+                        <div className="w-8 h-8 rounded-xl bg-white/[0.07] border border-white/10 flex items-center justify-center shrink-0">
+                          <Icon className="w-4 h-4 text-white/95" />
+                        </div>
+                        <h3 className="font-display font-bold uppercase text-[12px] sm:text-[12.5px] leading-tight tracking-wide text-white min-w-0 flex-1 break-words">
+                          {service.title}
+                        </h3>
                       </div>
 
-                      <h3 className="font-display font-bold uppercase text-xs sm:text-[13px] leading-snug tracking-wide text-white/95 sm:my-4 lg:my-5 max-w-[200px] break-words">
-                        {service.shortTitle}
-                      </h3>
+                      <p className="mt-2.5 text-[11px] leading-[1.42] text-white/65">
+                        {service.description}
+                      </p>
+
+                      <div className="mt-2.5 pt-2 border-t border-white/[0.06]">
+                        <div className="text-[10.5px] font-semibold text-white/85 mb-1">
+                          Included With
+                        </div>
+                        <ul className="space-y-1">
+                          {service.features.map((feat) => (
+                            <li
+                              key={feat}
+                              className="flex items-center gap-1.5 text-[10.5px] leading-snug text-white/80"
+                            >
+                              <CheckCircle2 className="w-3 h-3 text-[#F3DEC8] shrink-0" />
+                              <span className="min-w-0 break-words">
+                                {feat}
+                              </span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
                     </div>
 
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        onOpenModal(service.title);
-                      }}
-                      className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#9553FF] hover:bg-[#A66BFF] text-white font-semibold text-xs px-5 sm:px-4 py-2.5 sm:py-2 transition-all duration-300 ease-in-out hover:scale-[1.02] active:scale-[0.98] whitespace-nowrap shrink-0 cursor-pointer"
-                    >
-                      <span>Get Started</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" />
-                    </button>
-                  </motion.div>
+                    <div className="mt-3">
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#9553FF] text-white font-semibold text-[11px] px-4 py-1.5 whitespace-nowrap select-none">
+                        <span>Get Started</span>
+                        <ArrowUpRight className="w-3 h-3" />
+                      </span>
+                    </div>
+                  </div>
                 );
               })}
             </div>

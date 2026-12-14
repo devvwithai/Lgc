@@ -105,6 +105,17 @@ interface WorkShowcaseSectionProps {
   onSelectCaseStudy: (study: CaseStudy) => void;
 }
 
+const throughputBars = [
+  { height: '38%', accent: false },
+  { height: '58%', accent: false },
+  { height: '46%', accent: false },
+  { height: '78%', accent: true },
+  { height: '64%', accent: false },
+  { height: '92%', accent: true },
+  { height: '74%', accent: false },
+  { height: '86%', accent: true },
+];
+
 export default function WorkShowcaseSection({
   onSelectCaseStudy,
 }: WorkShowcaseSectionProps) {
@@ -183,99 +194,106 @@ export default function WorkShowcaseSection({
 
                 {/* Responsive Bento Collage: full-width stacked on narrow phones -> 2-col on sm -> 3-col desktop bento */}
                 <div className="mt-7 sm:mt-9 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-12 gap-3 sm:gap-4 items-stretch w-full max-w-full">
-                  {/* Left Tile on Desktop / Bottom Wide on Mobile: Operations Studio Desk */}
-                  <button
-                    type="button"
-                    onClick={() => onSelectCaseStudy(caseStudies[2])}
-                    className="group w-full min-w-0 sm:col-span-2 md:col-span-3 order-3 md:order-1 relative min-h-[155px] sm:min-h-[195px] md:min-h-[215px] rounded-[18px] sm:rounded-[20px] overflow-hidden bg-[#18181D] text-left cursor-pointer shadow-lg ring-1 ring-white/15 transition-all duration-300 ease-in-out"
-                    aria-label="Inspect NovaAI Labs dedicated server deployment"
-                  >
+                  {/* Left Tile on Desktop / Bottom Wide on Mobile: Server Rack Hardware */}
+                  <div className="w-full min-w-0 sm:col-span-2 md:col-span-3 order-3 md:order-1 relative min-h-[165px] sm:min-h-[200px] md:min-h-[232px] rounded-[18px] sm:rounded-[20px] overflow-hidden bg-[#14151B] text-left shadow-lg ring-1 ring-white/15">
                     <Image
-                      src={teamOffice}
-                      alt="Legacy Cloud operations desk monitoring dedicated servers"
+                      src="/assets/aistudio/left_27031fd8.jpg"
+                      alt="Legacy Cloud bare-metal data center server racks with status LEDs"
                       fill
                       referrerPolicy="no-referrer"
                       sizes="(max-width: 768px) 100vw, 280px"
-                      className="object-cover object-left transition-transform duration-500 ease-in-out group-hover:scale-105"
+                      className="object-cover object-center"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent opacity-70 group-hover:opacity-90 transition-opacity duration-300 ease-in-out" />
-                  </button>
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-70" />
+                  </div>
 
-                  {/* Middle Stacked Column on Desktop / Clean Stack on Narrow Phones -> Pair on sm */}
-                  <div className="w-full min-w-0 sm:col-span-2 md:col-span-4 order-2 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 gap-3 sm:gap-4">
-                    <button
-                      type="button"
-                      onClick={() => onSelectCaseStudy(caseStudies[1])}
-                      className="group w-full min-w-0 relative min-h-[118px] rounded-[18px] sm:rounded-[20px] overflow-hidden bg-[#14151C] border border-white/15 p-3.5 sm:p-4 text-left shadow-lg cursor-pointer hover:border-[#9553FF]/40 transition-all duration-300 ease-in-out"
-                      aria-label="Inspect PulseBot Audio VPS and Lavalink deployment"
-                    >
-                      <div className="flex items-center justify-between mb-2">
-                        <div className="flex items-center gap-1.5">
-                          <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#FF5F56]" />
-                          <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#FFBD2E]" />
-                          <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#27C93F]" />
+                  {/* Middle Stacked Column: Authentic Server Console Log + Clean Network Throughput Chart */}
+                  <div className="w-full min-w-0 sm:col-span-2 md:col-span-4 order-2 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 gap-3 sm:gap-3.5">
+                    {/* Top Middle: Authentic Linux / PaperMC Server Boot Console */}
+                    <div className="w-full min-w-0 relative rounded-[18px] sm:rounded-[20px] overflow-hidden bg-[#12131A] border border-white/15 p-3.5 text-left shadow-lg">
+                      <div className="flex items-center justify-between gap-2 mb-2 pb-1.5 border-b border-white/[0.07]">
+                        <div className="flex items-center gap-1.5 min-w-0">
+                          <span className="w-2 h-2 rounded-full bg-[#FF5F56] shrink-0" />
+                          <span className="w-2 h-2 rounded-full bg-[#FFBD2E] shrink-0" />
+                          <span className="w-2 h-2 rounded-full bg-[#27C93F] shrink-0" />
+                          <span className="ml-1.5 font-mono text-[9.5px] text-white/45 truncate">
+                            root@nyc-ryzen-04:~
+                          </span>
                         </div>
                         <Terminal className="w-3.5 h-3.5 text-white/40 shrink-0" />
                       </div>
-                      <div className="font-mono text-[10px] leading-relaxed text-white/75 space-y-0.5 select-none overflow-hidden">
+                      <div className="font-mono text-[9.5px] leading-[1.52] text-white/75 space-y-0.5 select-none overflow-hidden">
                         <div className="truncate">
-                          <span className="text-[#C792EA]">export async</span>{' '}
-                          <span className="text-[#82AAFF]">deployNode</span>()
+                          <span className="text-white/40">[14:02:11]</span>{' '}
+                          <span className="text-[#82AAFF]">INFO</span> Paper
+                          1.21.4 · Ryzen 9 7950X
                         </div>
-                        <div className="pl-2 truncate">
-                          <span className="text-[#89DDFF]">const</span> shield ={' '}
-                          <span className="text-[#C3E88D]">&quot;ddos-l7&quot;</span>;
+                        <div className="truncate">
+                          <span className="text-white/40">[14:02:11]</span>{' '}
+                          <span className="text-[#C792EA]">MEM</span> 16384MB
+                          DDR5 · NVMe Gen4 OK
                         </div>
-                        <div className="pl-2 truncate">
-                          <span className="text-[#C792EA]">return</span>{' '}
-                          <span className="text-[#FFCB6B]">boot</span>(shield);
+                        <div className="truncate">
+                          <span className="text-white/40">[14:02:12]</span>{' '}
+                          <span className="text-[#C3E88D]">SHIELD</span> L7
+                          DDoS active · 0.0% loss
+                        </div>
+                        <div className="truncate">
+                          <span className="text-white/40">[14:02:13]</span>{' '}
+                          <span className="text-[#5EEAD4]">DONE</span>{' '}
+                          Listening :25565 (1.42s)
                         </div>
                       </div>
-                    </button>
+                    </div>
 
-                    <button
-                      type="button"
-                      onClick={() => onSelectCaseStudy(caseStudies[0])}
-                      className="group w-full min-w-0 relative min-h-[112px] md:min-h-[104px] rounded-[18px] sm:rounded-[20px] overflow-hidden bg-[#EEF2FA] border border-white/70 p-3.5 sm:p-4 text-left shadow-lg cursor-pointer hover:bg-white transition-all duration-300 ease-in-out flex flex-col justify-between"
-                      aria-label="Inspect CraftRealms Network uptime metrics"
-                    >
-                      <div className="flex items-center justify-between gap-2 mb-2">
-                        <span className="text-[11px] font-bold text-[#1B1D29] truncate">
-                          Network Throughput
-                        </span>
-                        <BarChart3 className="w-3.5 h-3.5 text-[#863BFF] shrink-0" />
+                    {/* Bottom Middle: Clean Network Throughput Bar Chart */}
+                    <div className="w-full min-w-0 relative rounded-[18px] sm:rounded-[20px] overflow-hidden bg-[#F2F3F8] border border-white/75 p-3.5 text-left shadow-lg flex flex-col justify-between gap-3">
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="min-w-0">
+                          <div className="text-[11px] font-bold text-[#171822] truncate">
+                            Network Throughput
+                          </div>
+                          <div className="text-[9.5px] font-medium text-[#6C6E7E]">
+                            10 Gbps Unmetered
+                          </div>
+                        </div>
+                        <div className="w-7 h-7 rounded-lg bg-[#9553FF]/12 text-[#863BFF] flex items-center justify-center shrink-0">
+                          <BarChart3 className="w-3.5 h-3.5" />
+                        </div>
                       </div>
-                      <div className="flex items-end gap-1 sm:gap-1.5 h-11 pt-1">
-                        {[38, 52, 46, 68, 62, 84, 78, 96].map((h, i) => (
-                          <span
-                            key={i}
-                            style={{ height: `${h}%` }}
-                            className={`flex-1 rounded-t-sm transition-all duration-300 ease-in-out ${
-                              i >= 5 ? 'bg-[#863BFF]' : 'bg-[#B99BFF]/60'
-                            }`}
-                          />
+
+                      <div className="h-[52px] w-full flex items-end gap-1.5 pt-1">
+                        {throughputBars.map((bar, idx) => (
+                          <div
+                            key={idx}
+                            className="flex-1 h-full flex items-end"
+                          >
+                            <div
+                              className={`w-full rounded-t-[5px] ${
+                                bar.accent
+                                  ? 'bg-[#863BFF]'
+                                  : 'bg-[#9553FF]/45'
+                              }`}
+                              style={{ height: bar.height }}
+                            />
+                          </div>
                         ))}
                       </div>
-                    </button>
+                    </div>
                   </div>
 
-                  {/* Right Wide Tile on Desktop / Hero Top Tile on Mobile */}
-                  <button
-                    type="button"
-                    onClick={() => onSelectCaseStudy(caseStudies[1])}
-                    className="group w-full min-w-0 sm:col-span-2 md:col-span-5 order-1 md:order-3 relative min-h-[190px] sm:min-h-[225px] lg:mb-5 rounded-[18px] sm:rounded-[20px] overflow-hidden bg-[#18181D] text-left cursor-pointer shadow-xl ring-1 ring-white/20 transition-all duration-300 ease-in-out"
-                    aria-label="Inspect Legacy Cloud control panel case study"
-                  >
+                  {/* Right Wide Tile on Desktop / Hero Top Tile on Mobile: Dark Control Panel Laptop */}
+                  <div className="w-full min-w-0 sm:col-span-2 md:col-span-5 order-1 md:order-3 relative min-h-[195px] sm:min-h-[232px] lg:mb-5 rounded-[18px] sm:rounded-[20px] overflow-hidden bg-[#14151B] text-left shadow-xl ring-1 ring-white/20">
                     <Image
-                      src={portfolioLaptop}
-                      alt="Silver laptop displaying Legacy Cloud server control panel"
+                      src="/assets/aistudio/right_671ee6f7.jpg"
+                      alt="Dark laptop showing Legacy Cloud live analytics and server control panel"
                       fill
                       referrerPolicy="no-referrer"
                       sizes="(max-width: 768px) 100vw, 480px"
-                      className="object-cover object-center transition-transform duration-500 ease-in-out group-hover:scale-105"
+                      className="object-cover object-center"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
-                  </button>
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent" />
+                  </div>
                 </div>
               </div>
             </motion.div>
