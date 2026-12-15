@@ -155,13 +155,12 @@ export default function HeroSection() {
               </HeroOrganicClipFrame>
 
               {/* Clean Floating Arrow (zero circle background) that smoothly turns and glides diagonally outwards on hover */}
-              <a
-                href="#advantages"
-                aria-label="Check out why players and devs love Legacy Cloud"
-                className="group absolute top-1 left-1 sm:top-2 sm:left-2 z-20 w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 flex items-center justify-center text-[#F3DEC8] hover:text-[#B47BFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9553FF]/60 rounded-lg transition-colors duration-300 ease-out"
+              <div
+                aria-hidden="true"
+                className="group absolute top-1 left-1 sm:top-2 sm:left-2 z-20 w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 flex items-center justify-center text-[#F3DEC8] hover:text-[#B47BFF] rounded-lg transition-colors duration-300 ease-out select-none"
               >
                 <ArrowDownRight className="w-7 h-7 sm:w-8 sm:h-8 md:w-9 md:h-9 stroke-[2.25] transition-all duration-300 ease-out group-hover:-rotate-180 group-hover:-translate-x-1.5 group-hover:-translate-y-1.5 group-hover:scale-105 group-hover:drop-shadow-[0_0_5px_rgba(149,83,255,0.22)]" />
-              </a>
+              </div>
             </div>
           </motion.div>
         </div>

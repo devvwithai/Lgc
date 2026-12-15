@@ -125,13 +125,12 @@ export default function AdvantagesSection() {
                 ))}
               </div>
 
-              <a
-                href="#services"
-                aria-label="Explore our services"
-                className="group w-9 h-9 sm:w-10 sm:h-10 md:w-11 md:h-11 rounded-full border border-white/25 hover:border-[#9553FF]/55 hover:bg-[#9553FF]/[0.08] text-white flex items-center justify-center transition-[border-color,background-color] duration-200 ease-out shrink-0"
+              <div
+                aria-hidden="true"
+                className="group w-9 h-9 sm:w-10 sm:h-10 md:w-11 md:h-11 rounded-full border border-white/25 hover:border-[#9553FF]/55 hover:bg-[#9553FF]/[0.08] text-white flex items-center justify-center transition-[border-color,background-color] duration-200 ease-out shrink-0 select-none"
               >
                 <ArrowDownRight className="w-4 h-4 transition-transform duration-200 ease-out group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
-              </a>
+              </div>
             </div>
           </div>
 

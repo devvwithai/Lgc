@@ -122,13 +122,10 @@ export default function ServicesSection() {
                   </span>
                 </p>
 
-                <a
-                  href="#portfolio"
-                  className="mt-4 sm:mt-5 inline-flex items-center gap-2 rounded-full bg-[#F3DEC8] hover:bg-[#FAF0E4] text-[#141414] font-semibold text-xs px-5 py-2.5 shadow-md transition-all duration-300 ease-in-out hover:scale-[1.02] active:scale-[0.98] whitespace-nowrap cursor-pointer"
-                >
+                <span className="group mt-4 sm:mt-5 inline-flex items-center gap-2 rounded-full bg-[#F3DEC8] hover:bg-[#FAF0E4] text-[#141414] font-semibold text-xs px-5 py-2.5 shadow-md transition-all duration-300 ease-in-out hover:scale-[1.02] whitespace-nowrap select-none">
                   <span>Get Started</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
-                </a>
+                  <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </span>
               </div>
             </div>
 
@@ -179,9 +176,9 @@ export default function ServicesSection() {
                       </div>
 
                       <div className="mt-7 pt-1">
-                        <span className="inline-flex items-center gap-2 rounded-full bg-[#9553FF] text-white font-semibold text-xs px-5 py-2.5 whitespace-nowrap select-none">
+                        <span className="group inline-flex items-center gap-2 rounded-full bg-[#9553FF] text-white font-semibold text-xs px-5 py-2.5 whitespace-nowrap select-none">
                           <span>Get Started</span>
-                          <ArrowUpRight className="w-3.5 h-3.5" />
+                          <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                         </span>
                       </div>
                     </div>
@@ -228,9 +225,9 @@ export default function ServicesSection() {
                     </div>
 
                     <div className="mt-3">
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#9553FF] text-white font-semibold text-[11px] px-4 py-1.5 whitespace-nowrap select-none">
+                      <span className="group inline-flex items-center gap-1.5 rounded-full bg-[#9553FF] text-white font-semibold text-[11px] px-4 py-1.5 whitespace-nowrap select-none">
                         <span>Get Started</span>
-                        <ArrowUpRight className="w-3 h-3" />
+                        <ArrowUpRight className="w-3 h-3 transition-transform duration-200 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                       </span>
                     </div>
                   </div>

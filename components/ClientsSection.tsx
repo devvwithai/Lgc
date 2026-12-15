@@ -1,15 +1,10 @@
 'use client';
 
 import React, { useState, useRef, useEffect } from 'react';
+import Image from 'next/image';
 import { motion, AnimatePresence } from 'motion/react';
 import {
-  Swords,
-  Flame,
-  Crown,
-  Shield,
-  Play,
-  Radio,
-  Video,
+  Clock,
   Copy,
   Check,
   ExternalLink,
@@ -21,7 +16,7 @@ interface SmpPartner {
   name: string;
   ip: string;
   tag: string;
-  icon: React.ComponentType<{ className?: string }>;
+  logoSrc: string;
   floatDuration: string;
   floatDelay: string;
   staggerClass: string;
@@ -34,46 +29,56 @@ interface CreatorPartner {
   handle: string;
   url: string;
   tag: string;
+  logoSrc: string;
+  floatDuration: string;
+  floatDelay: string;
+  staggerClass: string;
+}
+
+interface ComingSoonPartner {
+  id: string;
+  type: 'coming-soon';
+  name: string;
+  subtext: string;
   icon: React.ComponentType<{ className?: string }>;
   floatDuration: string;
   floatDelay: string;
   staggerClass: string;
 }
 
-type CommunityPartner = SmpPartner | CreatorPartner;
+type CommunityPartner = SmpPartner | CreatorPartner | ComingSoonPartner;
 
 // Easily swap in your real SMP server IPs, Creator channel links, or custom logo images below
 const topRowPartners: CommunityPartner[] = [
   {
-    id: 'aether-smp',
+    id: 'psyduck-smp',
     type: 'smp',
-    name: 'AetherSMP',
-    ip: 'play.aethersmp.net',
+    name: 'Psyduck SMP',
+    ip: 'psyduck.hopto.org:25567',
     tag: 'Minecraft SMP',
-    icon: Swords,
+    logoSrc: '/assets/aistudio/psyducksmp_1879dbfa.jpg',
     floatDuration: '5.2s',
     floatDelay: '-0.6s',
     staggerClass: 'md:-translate-y-2',
   },
   {
-    id: 'kairo-plays',
+    id: 'zirox-yt',
     type: 'creator',
-    name: 'KairoPlays',
-    handle: 'youtube.com/@kairoplays',
-    url: 'https://youtube.com/@kairoplays',
+    name: 'Zirox YT',
+    handle: 'youtube.com/@ziroxytlive',
+    url: 'https://www.youtube.com/@ziroxytlive',
     tag: 'Creator · YouTube',
-    icon: Play,
+    logoSrc: '/assets/aistudio/ZiroxYT_dbba08eb.jpg',
     floatDuration: '5.8s',
     floatDelay: '-2.3s',
     staggerClass: 'md:translate-y-3',
   },
   {
-    id: 'obsidian-craft',
-    type: 'smp',
-    name: 'ObsidianCraft',
-    ip: 'mc.obsidiancraft.gg',
-    tag: 'Hardcore SMP',
-    icon: Flame,
+    id: 'coming-soon-1',
+    type: 'coming-soon',
+    name: 'Coming Soon',
+    subtext: '-- --',
+    icon: Clock,
     floatDuration: '4.9s',
     floatDelay: '-1.4s',
     staggerClass: 'md:-translate-y-1',
@@ -82,47 +87,41 @@ const topRowPartners: CommunityPartner[] = [
 
 const bottomRowPartners: CommunityPartner[] = [
   {
-    id: 'nova-streams',
-    type: 'creator',
-    name: 'NovaStreams',
-    handle: 'twitch.tv/novastreams',
-    url: 'https://twitch.tv/novastreams',
-    tag: 'Creator · Twitch',
-    icon: Radio,
+    id: 'coming-soon-2',
+    type: 'coming-soon',
+    name: 'Coming Soon',
+    subtext: '-- --',
+    icon: Clock,
     floatDuration: '5.6s',
     floatDelay: '-3.1s',
     staggerClass: 'md:translate-y-2',
   },
   {
-    id: 'void-realms',
-    type: 'smp',
-    name: 'VoidRealms',
-    ip: 'join.voidrealms.net',
-    tag: 'Lifesteal SMP',
-    icon: Crown,
+    id: 'coming-soon-3',
+    type: 'coming-soon',
+    name: 'Coming Soon',
+    subtext: '-- --',
+    icon: Clock,
     floatDuration: '6.0s',
     floatDelay: '-0.9s',
     staggerClass: 'md:-translate-y-3',
   },
   {
-    id: 'vexel-craft',
-    type: 'creator',
-    name: 'VexelCraft',
-    handle: 'youtube.com/@vexelcraft',
-    url: 'https://youtube.com/@vexelcraft',
-    tag: 'Creator · YouTube',
-    icon: Video,
+    id: 'coming-soon-4',
+    type: 'coming-soon',
+    name: 'Coming Soon',
+    subtext: '-- --',
+    icon: Clock,
     floatDuration: '5.1s',
     floatDelay: '-2.6s',
     staggerClass: 'md:translate-y-2.5',
   },
   {
-    id: 'frostbyte-smp',
-    type: 'smp',
-    name: 'FrostByte SMP',
-    ip: 'play.frostbytesmp.org',
-    tag: 'Modded SMP',
-    icon: Shield,
+    id: 'coming-soon-5',
+    type: 'coming-soon',
+    name: 'Coming Soon',
+    subtext: '-- --',
+    icon: Clock,
     floatDuration: '5.5s',
     floatDelay: '-1.8s',
     staggerClass: 'md:-translate-y-1.5',
@@ -153,7 +152,6 @@ function PartnerBadge({
   copiedId: string | null;
   onCopyIp: (id: string, ip: string) => void;
 }) {
-  const Icon = partner.icon;
   const isCopied = copiedId === partner.id;
 
   const wrapperStyle: React.CSSProperties = {
@@ -192,8 +190,15 @@ function PartnerBadge({
               )}
             </AnimatePresence>
 
-            <span className="w-10 h-10 rounded-xl bg-[#9553FF]/12 border border-[#9553FF]/25 text-[#C296FF] flex items-center justify-center shrink-0 transition-colors duration-200 group-hover:bg-[#9553FF]/20">
-              <Icon className="w-5 h-5" />
+            <span className="relative w-10 h-10 rounded-xl overflow-hidden bg-[#1D1B28] border border-[#9553FF]/35 shrink-0">
+              <Image
+                src={partner.logoSrc}
+                alt={`${partner.name} logo`}
+                fill
+                referrerPolicy="no-referrer"
+                sizes="40px"
+                className="object-cover"
+              />
             </span>
 
             <span className="min-w-0 flex flex-col">
@@ -215,6 +220,30 @@ function PartnerBadge({
     );
   }
 
+  if (partner.type === 'coming-soon') {
+    const Icon = partner.icon;
+    return (
+      <div className={`relative ${partner.staggerClass}`}>
+        <div className="animate-community-float" style={wrapperStyle}>
+          <div className="flex items-center gap-3 rounded-2xl bg-[#16161B]/75 border border-dashed border-white/[0.08] px-4 py-3 sm:px-5 sm:py-3.5 text-left opacity-65 select-none">
+            <span className="w-10 h-10 rounded-xl bg-white/[0.04] border border-white/[0.08] text-white/35 flex items-center justify-center shrink-0">
+              <Icon className="w-4 h-4" />
+            </span>
+
+            <span className="min-w-0 flex flex-col">
+              <span className="font-display font-semibold text-sm sm:text-[15px] text-white/55 tracking-tight leading-tight truncate">
+                {partner.name}
+              </span>
+              <span className="mt-0.5 text-[11px] font-mono text-white/30 truncate">
+                {partner.subtext}
+              </span>
+            </span>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className={`relative ${partner.staggerClass}`}>
       <div className="animate-community-float" style={wrapperStyle}>
@@ -225,8 +254,15 @@ function PartnerBadge({
           aria-label={`Visit ${partner.name} channel (opens in a new tab)`}
           className="group flex items-center gap-3 rounded-2xl bg-[#18181E] hover:bg-[#1E1E26] border border-white/[0.08] hover:border-[#F3DEC8]/40 px-4 py-3 sm:px-5 sm:py-3.5 text-left transition-[background-color,border-color,transform] duration-200 ease-out active:scale-[0.97]"
         >
-          <span className="w-10 h-10 rounded-xl bg-[#F3DEC8]/10 border border-[#F3DEC8]/25 text-[#F3DEC8] flex items-center justify-center shrink-0 transition-colors duration-200 group-hover:bg-[#F3DEC8]/18">
-            <Icon className="w-5 h-5" />
+          <span className="relative w-10 h-10 rounded-xl overflow-hidden bg-[#1D1B28] border border-[#F3DEC8]/35 shrink-0">
+            <Image
+              src={partner.logoSrc}
+              alt={`${partner.name} logo`}
+              fill
+              referrerPolicy="no-referrer"
+              sizes="40px"
+              className="object-cover"
+            />
           </span>
 
           <span className="min-w-0 flex flex-col">
@@ -255,7 +291,6 @@ function MobilePartnerCircle({
   copiedId: string | null;
   onCopyIp: (id: string, ip: string) => void;
 }) {
-  const Icon = partner.icon;
   const isCopied = copiedId === partner.id;
   const mobileOffset = index % 2 === 1 ? 'translate-y-1.5' : '-translate-y-1';
 
@@ -291,14 +326,23 @@ function MobilePartnerCircle({
             </AnimatePresence>
 
             <span
-              className={`relative w-14 h-14 rounded-full flex items-center justify-center border shadow-[0_8px_20px_rgba(0,0,0,0.35)] transition-[background-color,border-color,transform] duration-200 ease-out active:scale-95 ${
+              className={`relative w-14 h-14 rounded-full flex items-center justify-center border shadow-[0_8px_20px_rgba(0,0,0,0.35)] transition-[border-color,transform] duration-200 ease-out active:scale-95 ${
                 isCopied
-                  ? 'bg-[#261B3B] border-[#9553FF] text-white'
-                  : 'bg-[#191822] border-[#9553FF]/45 text-[#C296FF]'
+                  ? 'border-[#9553FF]'
+                  : 'border-[#9553FF]/55'
               }`}
             >
-              <Icon className="w-6 h-6" />
-              <span className="absolute -bottom-0.5 -right-0.5 w-5 h-5 rounded-full bg-[#121214] border border-[#9553FF]/50 text-[#C296FF] flex items-center justify-center">
+              <span className="relative w-full h-full rounded-full overflow-hidden block bg-[#191822]">
+                <Image
+                  src={partner.logoSrc}
+                  alt={`${partner.name} logo`}
+                  fill
+                  referrerPolicy="no-referrer"
+                  sizes="56px"
+                  className="object-cover"
+                />
+              </span>
+              <span className="absolute -bottom-0.5 -right-0.5 z-10 w-5 h-5 rounded-full bg-[#121214] border border-[#9553FF]/60 text-[#C296FF] flex items-center justify-center">
                 {isCopied ? (
                   <Check className="w-2.5 h-2.5 stroke-[2.5]" />
                 ) : (
@@ -316,6 +360,25 @@ function MobilePartnerCircle({
     );
   }
 
+  if (partner.type === 'coming-soon') {
+    const Icon = partner.icon;
+    return (
+      <div className={`relative ${mobileOffset}`}>
+        <div className="animate-community-float" style={wrapperStyle}>
+          <div className="relative flex flex-col items-center w-[74px] opacity-60 select-none">
+            <span className="relative w-14 h-14 rounded-full bg-[#16161B]/80 border border-dashed border-white/[0.14] text-white/35 flex items-center justify-center shadow-[0_8px_20px_rgba(0,0,0,0.28)]">
+              <Icon className="w-5 h-5" />
+            </span>
+
+            <span className="mt-1.5 w-full truncate text-center font-display font-medium text-[10px] leading-tight text-white/45">
+              {partner.name}
+            </span>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className={`relative ${mobileOffset}`}>
       <div className="animate-community-float" style={wrapperStyle}>
@@ -326,9 +389,18 @@ function MobilePartnerCircle({
           aria-label={`Visit ${partner.name} channel (opens in a new tab)`}
           className="group relative flex flex-col items-center w-[74px] focus-visible:outline-none"
         >
-          <span className="relative w-14 h-14 rounded-full bg-[#191822] border border-[#F3DEC8]/35 text-[#F3DEC8] flex items-center justify-center shadow-[0_8px_20px_rgba(0,0,0,0.35)] transition-[background-color,border-color,transform] duration-200 ease-out active:scale-95">
-            <Icon className="w-6 h-6" />
-            <span className="absolute -bottom-0.5 -right-0.5 w-5 h-5 rounded-full bg-[#121214] border border-[#F3DEC8]/45 text-[#F3DEC8] flex items-center justify-center">
+          <span className="relative w-14 h-14 rounded-full border border-[#F3DEC8]/45 flex items-center justify-center shadow-[0_8px_20px_rgba(0,0,0,0.35)] transition-[border-color,transform] duration-200 ease-out active:scale-95">
+            <span className="relative w-full h-full rounded-full overflow-hidden block bg-[#191822]">
+              <Image
+                src={partner.logoSrc}
+                alt={`${partner.name} logo`}
+                fill
+                referrerPolicy="no-referrer"
+                sizes="56px"
+                className="object-cover"
+              />
+            </span>
+            <span className="absolute -bottom-0.5 -right-0.5 z-10 w-5 h-5 rounded-full bg-[#121214] border border-[#F3DEC8]/55 text-[#F3DEC8] flex items-center justify-center">
               <ExternalLink className="w-2.5 h-2.5" />
             </span>
           </span>
