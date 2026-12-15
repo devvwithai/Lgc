@@ -6,13 +6,11 @@ import { motion, AnimatePresence } from 'motion/react';
 import {
   ArrowLeft,
   ArrowRight,
-  ArrowUpRight,
+  Clock,
   Terminal,
   BarChart3,
 } from 'lucide-react';
-import portfolioLaptop from '@/src/assets/images/portfolio_dashboard_laptop_1797115316135.jpg';
-import teamOffice from '@/src/assets/images/team_office_meeting_1797115315052.jpg';
-import eshopxBags from '@/src/assets/images/eshopx_shopping_bags_1797115317069.jpg';
+import serverTeaserPlaceholder from '@/src/assets/images/server_teaser_placeholder_1797365359106.jpg';
 import {
   PortfolioOrganicBackdrop,
   LightBandTopWave,
@@ -21,6 +19,7 @@ import {
 
 export interface CaseStudy {
   id: string;
+  slotLabel: string;
   title: string;
   industry: string;
   summary: string;
@@ -34,76 +33,60 @@ export interface CaseStudy {
 
 export const caseStudies: CaseStudy[] = [
   {
-    id: 'craftrealms',
-    title: 'CraftRealms Network',
-    industry: 'Minecraft & Multiplayer Game Hosting',
+    id: 'story-01',
+    slotLabel: 'Story 01 / 03',
+    title: 'Coming Soon',
+    industry: 'Game & SMP Hosting',
     summary:
-      'Moving to Legacy Cloud completely changed game nights for CraftRealms. Fast Ryzen nodes, smart DDoS protection, and nearby proxies wiped out lag spikes even with 1,200+ players online at once during weekend events.',
-    challenge:
-      'DDoS attacks and overloaded shared hosts kept tanking TPS right in the middle of big community events.',
-    solution:
-      'Set them up on dedicated Game Server nodes with NVMe storage, automatic backups, and always-on DDoS filtering.',
-    image: eshopxBags,
-    imageAlt: 'CraftRealms Network game hosting showcase',
+      'Real stories and verified server setups from communities hosted on Legacy Cloud are coming soon.',
+    challenge: '-- --',
+    solution: '-- --',
+    image: serverTeaserPlaceholder,
+    imageAlt: 'Legacy Cloud dark server rack teaser — real stories coming soon',
     metrics: [
-      { label: 'Uptime across every weekend launch', value: '99.99%' },
-      { label: 'Lower average ping for players', value: '-58%' },
-      {
-        label: 'Always-on DDoS protection shielding every single game server.',
-        value: '2.4 Tbps',
-      },
+      { label: '-- --', value: '--%' },
+      { label: '-- --', value: '--%' },
+      { label: '-- --', value: '-- --' },
     ],
-    stack: ['Game Servers', 'Minecraft Proxies', 'DDoS Shield', 'NVMe Storage'],
+    stack: ['Coming Soon'],
   },
   {
-    id: 'pulsebot',
-    title: 'PulseBot Audio',
-    industry: 'Discord Bot & Lavalink Hosting',
+    id: 'story-02',
+    slotLabel: 'Story 02 / 03',
+    title: 'Coming Soon',
+    industry: 'Discord Bots & Lavalink',
     summary:
-      'PulseBot runs across 40,000+ Discord servers using our Bot Hosting, VPS, and VDS nodes paired with dedicated Lavalink relays. Zero laggy audio, super quick restarts, and clean 10 Gbps links keep the music going 24/7.',
-    challenge:
-      'Cheap shared bot hosts kept cutting out voice streams, dropping shards, and slowing down updates.',
-    solution:
-      'Moved their bots onto isolated VPS and Bot Hosting nodes with dedicated Lavalink relays and fast custom domains.',
-    image: portfolioLaptop,
-    imageAlt: 'PulseBot Audio live server panel on laptop',
+      'Real stories and verified server setups from communities hosted on Legacy Cloud are coming soon.',
+    challenge: '-- --',
+    solution: '-- --',
+    image: serverTeaserPlaceholder,
+    imageAlt: 'Legacy Cloud dark server rack teaser — real stories coming soon',
     metrics: [
-      { label: 'Nonstop 24/7 bot & Lavalink uptime', value: '99.98%' },
-      { label: 'Faster bot restarts & responses', value: '+70%' },
-      {
-        label: 'Average time to spin up a brand-new server node.',
-        value: '45s',
-      },
+      { label: '-- --', value: '--%' },
+      { label: '-- --', value: '--%' },
+      { label: '-- --', value: '-- --' },
     ],
-    stack: ['Bot Hosting', 'Lavalink Nodes', 'KVM VPS / VDS', 'Custom Domains'],
+    stack: ['Coming Soon'],
   },
   {
-    id: 'novaai',
-    title: 'NovaAI Labs',
-    industry: 'Dedicated & GPU AI Servers',
+    id: 'story-03',
+    slotLabel: 'Story 03 / 03',
+    title: 'Coming Soon',
+    industry: 'Dedicated & VPS Nodes',
     summary:
-      'NovaAI switched to our Dedicated Servers, GPU AI servers, and Web Hosting to run their models faster without giant surprise cloud bills. Unmetered bandwidth and free SSL on their domains made launching a breeze.',
-    challenge:
-      'Big-name cloud providers hit them with huge bandwidth bills and noisy shared GPUs that slowed everything down.',
-    solution:
-      'Handed them dedicated bare-metal AI servers with unmetered 10 Gbps ports, Gen4 NVMe drives, and simple domain DNS.',
-    image: teamOffice,
-    imageAlt: 'NovaAI Labs developer workspace',
+      'Real stories and verified server setups from communities hosted on Legacy Cloud are coming soon.',
+    challenge: '-- --',
+    solution: '-- --',
+    image: serverTeaserPlaceholder,
+    imageAlt: 'Legacy Cloud dark server rack teaser — real stories coming soon',
     metrics: [
-      { label: 'Faster AI model response times', value: '3.2x' },
-      { label: 'Saved on monthly server bills', value: '-42%' },
-      {
-        label: 'Unmetered network speed included on every bare-metal box.',
-        value: '10 Gbps',
-      },
+      { label: '-- --', value: '--%' },
+      { label: '-- --', value: '--%' },
+      { label: '-- --', value: '-- --' },
     ],
-    stack: ['Dedicated Servers', 'GPU AI Servers', 'Web Hosting', 'Free DDoS Shield'],
+    stack: ['Coming Soon'],
   },
 ];
-
-interface WorkShowcaseSectionProps {
-  onSelectCaseStudy: (study: CaseStudy) => void;
-}
 
 const throughputBars = [
   { height: '38%', accent: false },
@@ -116,9 +99,7 @@ const throughputBars = [
   { height: '86%', accent: true },
 ];
 
-export default function WorkShowcaseSection({
-  onSelectCaseStudy,
-}: WorkShowcaseSectionProps) {
+export default function WorkShowcaseSection() {
   const [activeIndex, setActiveIndex] = useState(0);
   const current = caseStudies[activeIndex];
 
@@ -347,23 +328,38 @@ export default function WorkShowcaseSection({
               <AnimatePresence mode="wait">
                 <motion.div
                   key={current.id}
-                  initial={{ opacity: 0, x: 16 }}
+                  initial={{ opacity: 0, x: 14 }}
                   animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -16 }}
-                  transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                  exit={{ opacity: 0, x: -14 }}
+                  transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
                   className="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-8 lg:gap-9 items-center"
                 >
                   {/* Left Visual + Pagination Dots */}
                   <div className="lg:col-span-5 w-full min-w-0">
-                    <div className="relative aspect-[4/2.9] w-full rounded-[22px] sm:rounded-[24px] overflow-hidden bg-white shadow-md border border-black/[0.06]">
+                    <div className="relative aspect-[4/2.9] w-full rounded-[22px] sm:rounded-[24px] overflow-hidden bg-[#121216] shadow-md border border-black/[0.08]">
                       <Image
                         src={current.image}
                         alt={current.imageAlt}
                         fill
                         referrerPolicy="no-referrer"
                         sizes="(max-width: 1024px) 100vw, 460px"
-                        className="object-cover"
+                        className="object-cover object-center"
                       />
+                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0E0E13]/85 via-[#0E0E13]/35 to-transparent" />
+                      <div className="absolute inset-0 p-5 sm:p-6 flex flex-col justify-between">
+                        <span className="inline-flex items-center gap-1.5 self-start rounded-full bg-white/[0.09] border border-white/15 px-3 py-1 text-[10px] font-mono uppercase tracking-wider text-white/80">
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#9553FF]" />
+                          {current.slotLabel}
+                        </span>
+                        <div className="max-w-[60%]">
+                          <div className="font-display font-bold uppercase tracking-tight text-lg sm:text-xl text-white leading-tight">
+                            Coming Soon
+                          </div>
+                          <div className="mt-1 text-[11px] text-white/55 font-mono">
+                            {current.industry}
+                          </div>
+                        </div>
+                      </div>
                     </div>
 
                     {/* Interactive Pagination Dots */}
@@ -373,7 +369,7 @@ export default function WorkShowcaseSection({
                           key={study.id}
                           type="button"
                           onClick={() => setActiveIndex(idx)}
-                          aria-label={`View ${study.title} case study`}
+                          aria-label={`View ${study.slotLabel}`}
                           className={`h-2 rounded-full transition-all duration-300 ease-in-out cursor-pointer ${
                             idx === activeIndex
                               ? 'w-7 bg-[#9553FF]'
@@ -394,25 +390,26 @@ export default function WorkShowcaseSection({
                     </p>
                     <button
                       type="button"
-                      onClick={() => onSelectCaseStudy(current)}
-                      className="mt-5 sm:mt-6 inline-flex items-center gap-2 rounded-full bg-[#9553FF] hover:bg-[#823AF5] text-white font-semibold text-xs px-5 py-2.5 shadow-md transition-all duration-300 ease-in-out hover:scale-[1.02] active:scale-[0.98] whitespace-nowrap cursor-pointer"
+                      disabled
+                      aria-disabled="true"
+                      className="mt-5 sm:mt-6 inline-flex items-center gap-2 rounded-full bg-black/[0.06] border border-black/[0.08] text-[#6E6E7C] font-semibold text-xs px-5 py-2.5 whitespace-nowrap cursor-not-allowed select-none"
                     >
-                      <span>Check out the setup</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" />
+                      <Clock className="w-3.5 h-3.5" />
+                      <span>Coming Soon</span>
                     </button>
                   </div>
 
-                  {/* Right Vertical Verified Outcome Metrics — clean mobile horizontal cards -> exact desktop right-aligned stack */}
+                  {/* Right Vertical Placeholder Metrics — clean mobile horizontal cards -> exact desktop right-aligned stack */}
                   <div className="lg:col-span-3 grid grid-cols-1 gap-3 lg:gap-6 lg:justify-items-end w-full min-w-0">
-                    {current.metrics.map((metric) => (
+                    {current.metrics.map((metric, metricIdx) => (
                       <div
-                        key={metric.value}
-                        className="w-full max-w-full lg:w-auto flex items-center justify-between gap-3 sm:gap-4 rounded-2xl bg-white/80 border border-black/[0.06] px-4 py-3.5 shadow-xs lg:block lg:bg-transparent lg:border-0 lg:p-0 lg:shadow-none lg:text-right lg:max-w-[215px] transition-all duration-300 ease-in-out"
+                        key={`${current.id}-metric-${metricIdx}`}
+                        className="w-full max-w-full lg:w-auto flex items-center justify-between gap-3 sm:gap-4 rounded-2xl bg-white/80 border border-black/[0.06] px-4 py-3.5 shadow-xs lg:block lg:bg-transparent lg:border-0 lg:p-0 lg:shadow-none lg:text-right lg:max-w-[215px]"
                       >
-                        <div className="min-w-0 flex-1 text-xs lg:text-[11px] leading-snug text-[#5C5C68] lg:text-[#737380] break-words">
+                        <div className="min-w-0 flex-1 text-xs lg:text-[11px] leading-snug text-[#5C5C68] lg:text-[#737380] break-words font-mono">
                           {metric.label}
                         </div>
-                        <div className="lg:mt-1 font-display font-extrabold text-xl sm:text-3xl lg:text-4xl tracking-tight text-[#141414] tabular-nums shrink-0">
+                        <div className="lg:mt-1 font-display font-extrabold text-xl sm:text-3xl lg:text-4xl tracking-tight text-[#141414]/45 tabular-nums shrink-0">
                           {metric.value}
                         </div>
                       </div>

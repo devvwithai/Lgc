@@ -23,10 +23,6 @@ import {
 } from 'lucide-react';
 import { InnotecLogo } from './BrandMarks';
 
-interface NavbarProps {
-  onOpenModal: (topic?: string) => void;
-}
-
 type DropdownKey = 'Services' | 'About Us' | 'Resources' | 'Contact';
 
 interface NavSubItem {
@@ -106,7 +102,7 @@ const navDropdowns: Record<DropdownKey, NavSubItem[]> = {
   Contact: [
     {
       label: 'Chat With Us',
-      href: '#contact-action',
+      href: '#footer',
       desc: 'Need custom specs? Tell us what you are building',
       icon: Mail,
     },
@@ -130,7 +126,7 @@ const navItems: (
   { type: 'dropdown', label: 'Contact', align: 'right' },
 ];
 
-export default function Navbar({ onOpenModal }: NavbarProps) {
+export default function Navbar() {
   const [openMenu, setOpenMenu] = useState<DropdownKey | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileAccordion, setMobileAccordion] = useState<DropdownKey | null>(
@@ -189,13 +185,10 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
     };
   }, []);
 
-  const handleLinkAction = (href: string, label: string) => {
+  const handleLinkAction = () => {
     handleCloseImmediately();
     setMobileOpen(false);
     setMobileAccordion(null);
-    if (href === '#contact-action') {
-      onOpenModal(label);
-    }
   };
 
   const handleToggleMobile = () => {
@@ -300,17 +293,8 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
                         {navDropdowns[entry.label].map((sub) => (
                           <a
                             key={sub.label}
-                            href={
-                              sub.href === '#contact-action'
-                                ? '#contact'
-                                : sub.href
-                            }
-                            onClick={(e) => {
-                              if (sub.href === '#contact-action') {
-                                e.preventDefault();
-                              }
-                              handleLinkAction(sub.href, sub.label);
-                            }}
+                            href={sub.href}
+                            onClick={handleLinkAction}
                             className="block rounded-xl px-3.5 py-2.5 hover:bg-white/[0.055] transition-colors duration-150"
                           >
                             <div className="text-[13px] font-semibold text-white/95">
@@ -332,20 +316,16 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
 
         {/* Zone 3: Client Area CTA (icon-only circle on mobile, full pill on desktop) + Mobile Drawer Toggle */}
         <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
-          <button
-            type="button"
-            onClick={() => {
-              setMobileOpen(false);
-              setMobileAccordion(null);
-              onOpenModal('Client Area Access');
-            }}
+          <a
+            href="#services"
+            onClick={handleLinkAction}
             aria-label="Client Area"
             title="Client Area"
             className="group inline-flex items-center justify-center lg:gap-2 w-9 h-9 sm:w-10 sm:h-10 lg:w-auto lg:h-auto lg:px-5 lg:py-2.5 rounded-full bg-[#F3DEC8] hover:bg-[#FAF0E4] text-[#141414] font-semibold text-[13px] transition-[transform,background-color,box-shadow] duration-200 ease-out hover:-translate-y-[1px] hover:shadow-[0_4px_14px_rgba(149,83,255,0.14)] active:translate-y-0 active:scale-[0.95] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9553FF]/60"
           >
             <User className="w-4 h-4 transition-transform duration-200 group-hover:scale-105 shrink-0" />
             <span className="hidden lg:inline">Client Area</span>
-          </button>
+          </a>
 
           <button
             type="button"
@@ -411,7 +391,7 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
                         delay: idx * 0.025,
                         ease: [0.16, 1, 0.3, 1],
                       }}
-                      onClick={() => handleLinkAction(entry.href, entry.label)}
+                      onClick={handleLinkAction}
                       className="group flex items-center justify-between py-3 px-3.5 rounded-2xl bg-[#18181E]/70 hover:bg-[#1E1E26] border border-white/[0.05] text-[15px] font-medium text-white/90 hover:text-white active:scale-[0.985] transition-[background-color,color,transform] duration-150"
                     >
                       <span>{entry.label}</span>
@@ -498,17 +478,8 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
                                 return (
                                   <a
                                     key={sub.label}
-                                    href={
-                                      sub.href === '#contact-action'
-                                        ? '#contact'
-                                        : sub.href
-                                    }
-                                    onClick={(e) => {
-                                      if (sub.href === '#contact-action') {
-                                        e.preventDefault();
-                                      }
-                                      handleLinkAction(sub.href, sub.label);
-                                    }}
+                                    href={sub.href}
+                                    onClick={handleLinkAction}
                                     className="group flex items-center gap-3 rounded-xl px-2.5 py-2.5 hover:bg-white/[0.05] active:scale-[0.985] transition-[background-color,transform] duration-150"
                                   >
                                     <span className="w-8 h-8 rounded-lg bg-[#9553FF]/10 border border-[#9553FF]/20 text-[#B47BFF] flex items-center justify-center shrink-0">

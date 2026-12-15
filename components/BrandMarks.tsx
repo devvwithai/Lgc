@@ -1,15 +1,20 @@
 import React from 'react';
+import Image from 'next/image';
 import { Cloud } from 'lucide-react';
 
 export function InnotecLogo({ className = '' }: { className?: string }) {
   return (
-    <span className={`inline-flex items-center gap-2.5 select-none ${className}`}>
-      <span className="inline-flex items-center gap-[3px]" aria-hidden="true">
-        <span className="w-[3px] h-5 rounded-full bg-[#9553FF]" />
-        <span className="w-[5px] h-5 rounded-l-full border-l-[3px] border-y-[2px] border-[#9553FF]/85" />
-        <span className="w-4 h-4 rounded-full border-[3px] border-[#9553FF]" />
-      </span>
-      <span className="font-display font-bold text-xl tracking-tight text-white">
+    <span className={`inline-flex items-center gap-3 select-none ${className}`}>
+      <Image
+        src="/assets/aistudio/20261215_184216_95eaf764.png"
+        alt="Legacy Cloud logo"
+        width={52}
+        height={52}
+        priority
+        referrerPolicy="no-referrer"
+        className="w-10 h-10 sm:w-12 sm:h-12 md:w-[52px] md:h-[52px] object-contain shrink-0"
+      />
+      <span className="font-display font-bold text-xl sm:text-[22px] tracking-tight text-white">
         Legacy Cloud
       </span>
     </span>

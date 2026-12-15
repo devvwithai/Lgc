@@ -1,80 +1,72 @@
 'use client';
 
 import React, { useState } from 'react';
-import Image, { StaticImageData } from 'next/image';
 import { motion, AnimatePresence } from 'motion/react';
-import { ArrowLeft, ArrowRight, Quote } from 'lucide-react';
-import womanPortrait from '@/src/assets/images/collaborate_woman_laptop_1797115315964.jpg';
-import heroPortrait from '@/src/assets/images/hero_man_laptop_1797115314640.jpg';
-import footerMan from '@/src/assets/images/footer_man_pointing_1797115318162.jpg';
-import teamOffice from '@/src/assets/images/team_office_meeting_1797115315052.jpg';
+import { ArrowLeft, ArrowRight, Quote, Clock } from 'lucide-react';
 
 interface Testimonial {
+  id: string;
   quote: string;
   name: string;
   role: string;
   accent: 'purple' | 'cream';
-  avatar: StaticImageData;
-  avatarPos: string;
+  initials?: string;
+  isPlaceholder?: boolean;
 }
 
 const testimonialPages: Testimonial[][] = [
   [
     {
+      id: 'psyduck-smp',
       quote:
-        'Moving our 800-player Minecraft SMP over to Legacy Cloud was a total game-changer. Zero TPS drops, super quick modpack installs, and their DDoS shield tanked a massive attack without kicking a single player.',
-      name: 'Marcus D.',
-      role: 'Minecraft Server Owner',
+        'Honestly the best hosting out there—best ping and zero lag. Their AI auto server setup is goated. We run an 8GB server with 30+ players online at the same time and it handles it smoothly without a single drop.',
+      name: 'Psyduck SMP',
+      role: 'Minecraft SMP Owner',
       accent: 'purple',
-      avatar: womanPortrait,
-      avatarPos: 'object-top',
+      initials: 'PS',
     },
     {
+      id: 'aayush-devkota',
       quote:
-        'I run three verified Discord bots and a couple of Lavalink nodes here. Setup literally took under a minute, my bots never go offline, and support actually answers like real people on Discord.',
-      name: 'Ryan K.',
-      role: 'Discord Bot Dev',
+        'Got a free 6GB server just from boosting their Discord, and the experience has been awesome. Zero lag—even though it is free, it feels like a paid server with all features, proper support, and top-tier performance. With hosting this good, I will always boost them.',
+      name: 'Aayush Devkota',
+      role: 'Discord Booster & Server Owner',
       accent: 'cream',
-      avatar: heroPortrait,
-      avatarPos: 'object-top',
+      initials: 'AD',
     },
     {
-      quote:
-        'We moved our websites, domains, and VPS boxes to Legacy Cloud last month. Everything loads way faster, our VDS handles traffic spikes like nothing, and there are zero surprise charges on the bill.',
-      name: 'Elena V.',
-      role: 'Founder, ScaleCart',
+      id: 'coming-soon-1',
+      quote: 'More community reviews coming soon...',
+      name: 'Coming Soon',
+      role: '-- --',
       accent: 'purple',
-      avatar: teamOffice,
-      avatarPos: 'object-center',
+      isPlaceholder: true,
     },
   ],
   [
     {
-      quote:
-        "Legacy Cloud's Dedicated Servers keep our modded Rust and FiveM servers running silky smooth all wipe long. Automatic backups and the clean control panel save me hours every week.",
-      name: 'Devon T.',
-      role: 'FiveM & Rust Admin',
+      id: 'coming-soon-2',
+      quote: 'More community reviews coming soon...',
+      name: 'Coming Soon',
+      role: '-- --',
       accent: 'cream',
-      avatar: footerMan,
-      avatarPos: 'object-top',
+      isPlaceholder: true,
     },
     {
-      quote:
-        'Running our GPU AI servers on Legacy Cloud cut our monthly bill by over 40% compared to big cloud hosts—plus the NVMe drives are blazing fast and support actually knows Linux.',
-      name: 'Priya N.',
-      role: 'Indie AI Builder',
+      id: 'coming-soon-3',
+      quote: 'More community reviews coming soon...',
+      name: 'Coming Soon',
+      role: '-- --',
       accent: 'purple',
-      avatar: womanPortrait,
-      avatarPos: 'object-top',
+      isPlaceholder: true,
     },
     {
-      quote:
-        'We host dozens of client sites, test VPS nodes, and custom domains on Legacy Cloud. Getting a server online in 60 seconds with free SSL makes launching new projects effortless.',
-      name: 'Alex H.',
-      role: 'Full-Stack Web Dev',
+      id: 'coming-soon-4',
+      quote: 'More community reviews coming soon...',
+      name: 'Coming Soon',
+      role: '-- --',
       accent: 'cream',
-      avatar: heroPortrait,
-      avatarPos: 'object-top',
+      isPlaceholder: true,
     },
   ],
 ];
@@ -137,37 +129,61 @@ export default function TestimonialsSection() {
             >
               {testimonialPages[page].map((item) => (
                 <article
-                  key={item.name}
+                  key={item.id}
                   className="w-full max-w-full rounded-[22px] sm:rounded-[24px] bg-[#1B1B1F]/95 backdrop-blur-md border border-white/[0.07] p-5 sm:p-7 flex flex-col justify-between md:min-h-[290px] hover:border-white/15 hover:-translate-y-0.5 transition-all duration-300 ease-in-out"
                 >
                   <div>
                     <Quote
                       className={`w-8 h-8 sm:w-10 sm:h-10 mb-3.5 sm:mb-5 rotate-180 ${
-                        item.accent === 'purple'
-                          ? 'text-[#9553FF]'
-                          : 'text-[#F3DEC8]'
+                        item.isPlaceholder
+                          ? item.accent === 'purple'
+                            ? 'text-[#9553FF]/50'
+                            : 'text-[#F3DEC8]/50'
+                          : item.accent === 'purple'
+                            ? 'text-[#9553FF]'
+                            : 'text-[#F3DEC8]'
                       }`}
                       fill="currentColor"
                       aria-hidden="true"
                     />
-                    <p className="text-[13px] leading-[1.7] text-white/78">
-                      &ldquo;{item.quote}&rdquo;
+                    <p
+                      className={`text-[13px] leading-[1.7] ${
+                        item.isPlaceholder
+                          ? 'text-white/45 italic'
+                          : 'text-white/78'
+                      }`}
+                    >
+                      {item.isPlaceholder ? (
+                        item.quote
+                      ) : (
+                        <>&ldquo;{item.quote}&rdquo;</>
+                      )}
                     </p>
                   </div>
 
                   <div className="mt-5 sm:mt-7 pt-4 sm:pt-5 border-t border-white/[0.06] flex items-center gap-3.5">
-                    <div className="relative w-10 h-10 sm:w-11 sm:h-11 rounded-full overflow-hidden ring-2 ring-white/10 shrink-0">
-                      <Image
-                        src={item.avatar}
-                        alt={item.name}
-                        fill
-                        referrerPolicy="no-referrer"
-                        sizes="44px"
-                        className={`object-cover ${item.avatarPos}`}
-                      />
-                    </div>
+                    {item.isPlaceholder ? (
+                      <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/[0.05] border border-white/10 text-white/35 flex items-center justify-center shrink-0">
+                        <Clock className="w-4 h-4" />
+                      </div>
+                    ) : (
+                      <div
+                        className={`w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center font-display font-bold text-xs sm:text-sm tracking-tight shrink-0 ${
+                          item.accent === 'purple'
+                            ? 'bg-[#9553FF]/18 border border-[#9553FF]/45 text-[#D8B9FF]'
+                            : 'bg-[#F3DEC8]/14 border border-[#F3DEC8]/40 text-[#F3DEC8]'
+                        }`}
+                        aria-hidden="true"
+                      >
+                        {item.initials}
+                      </div>
+                    )}
                     <div className="min-w-0 flex-1">
-                      <div className="font-display font-bold text-sm text-white truncate">
+                      <div
+                        className={`font-display font-bold text-sm truncate ${
+                          item.isPlaceholder ? 'text-white/55' : 'text-white'
+                        }`}
+                      >
                         {item.name}
                       </div>
                       <div className="text-[11px] text-white/50 mt-0.5 truncate">

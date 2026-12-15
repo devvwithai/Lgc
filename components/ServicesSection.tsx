@@ -12,10 +12,6 @@ import {
 } from 'lucide-react';
 import { ServicesOrganicBackdrop } from './OrganicShapes';
 
-interface ServicesSectionProps {
-  onOpenModal: (topic?: string) => void;
-}
-
 interface ServiceItem {
   id: string;
   title: string;
@@ -67,7 +63,7 @@ const services: ServiceItem[] = [
   },
 ];
 
-export default function ServicesSection({ onOpenModal }: ServicesSectionProps) {
+export default function ServicesSection() {
 
   return (
     <section
@@ -126,14 +122,13 @@ export default function ServicesSection({ onOpenModal }: ServicesSectionProps) {
                   </span>
                 </p>
 
-                <button
-                  type="button"
-                  onClick={() => onOpenModal('Help me pick a hosting plan')}
+                <a
+                  href="#portfolio"
                   className="mt-4 sm:mt-5 inline-flex items-center gap-2 rounded-full bg-[#F3DEC8] hover:bg-[#FAF0E4] text-[#141414] font-semibold text-xs px-5 py-2.5 shadow-md transition-all duration-300 ease-in-out hover:scale-[1.02] active:scale-[0.98] whitespace-nowrap cursor-pointer"
                 >
                   <span>Get Started</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
-                </button>
+                </a>
               </div>
             </div>
 

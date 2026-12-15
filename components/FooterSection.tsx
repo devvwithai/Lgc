@@ -7,11 +7,7 @@ import { Instagram, Facebook, Linkedin } from 'lucide-react';
 import footerMan from '@/src/assets/images/footer_man_pointing_1797115318162.jpg';
 import { FooterOrganicBackdrop } from './OrganicShapes';
 
-interface FooterSectionProps {
-  onOpenModal: (topic?: string) => void;
-}
-
-export default function FooterSection({ onOpenModal }: FooterSectionProps) {
+export default function FooterSection() {
   return (
     <footer
       id="footer"
@@ -46,13 +42,12 @@ export default function FooterSection({ onOpenModal }: FooterSectionProps) {
                   </h3>
                   <ul className="space-y-2.5 text-[13px] sm:text-sm text-white/88">
                     <li>
-                      <button
-                        type="button"
-                        onClick={() => onOpenModal('Hosting Sales Inquiry')}
-                        className="hover:text-white hover:underline underline-offset-4 transition-colors cursor-pointer"
+                      <a
+                        href="#footer"
+                        className="hover:text-white hover:underline underline-offset-4 transition-colors"
                       >
                         Contact us
-                      </button>
+                      </a>
                     </li>
                     <li>
                       <a
@@ -71,13 +66,12 @@ export default function FooterSection({ onOpenModal }: FooterSectionProps) {
                       </a>
                     </li>
                     <li>
-                      <button
-                        type="button"
-                        onClick={() => onOpenModal('Acceptable Use & Privacy Policy')}
-                        className="hover:text-white hover:underline underline-offset-4 transition-colors cursor-pointer"
+                      <a
+                        href="#footer"
+                        className="hover:text-white hover:underline underline-offset-4 transition-colors"
                       >
                         Privacy Policy
-                      </button>
+                      </a>
                     </li>
                   </ul>
                 </div>
@@ -97,31 +91,28 @@ export default function FooterSection({ onOpenModal }: FooterSectionProps) {
                       </a>
                     </li>
                     <li>
-                      <button
-                        type="button"
-                        onClick={() => onOpenModal('Network Uptime & Status Inquiry')}
-                        className="hover:text-white hover:underline underline-offset-4 transition-all duration-300 ease-in-out cursor-pointer text-left"
+                      <a
+                        href="#portfolio"
+                        className="hover:text-white hover:underline underline-offset-4 transition-all duration-300 ease-in-out"
                       >
                         Network Status
-                      </button>
+                      </a>
                     </li>
                     <li>
-                      <button
-                        type="button"
-                        onClick={() => onOpenModal('Terms of Service')}
-                        className="hover:text-white hover:underline underline-offset-4 transition-all duration-300 ease-in-out cursor-pointer text-left"
+                      <a
+                        href="#footer"
+                        className="hover:text-white hover:underline underline-offset-4 transition-all duration-300 ease-in-out"
                       >
                         Terms of Service
-                      </button>
+                      </a>
                     </li>
                     <li>
-                      <button
-                        type="button"
-                        onClick={() => onOpenModal('SLA & Privacy Policy')}
-                        className="hover:text-white hover:underline underline-offset-4 transition-all duration-300 ease-in-out cursor-pointer text-left"
+                      <a
+                        href="#footer"
+                        className="hover:text-white hover:underline underline-offset-4 transition-all duration-300 ease-in-out"
                       >
                         Uptime SLA
-                      </button>
+                      </a>
                     </li>
                   </ul>
                 </div>
@@ -131,10 +122,6 @@ export default function FooterSection({ onOpenModal }: FooterSectionProps) {
               <div className="mt-8 sm:mt-10 flex items-center gap-4 lg:justify-end lg:pr-4">
                 <a
                   href="#footer"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onOpenModal('Connect with Legacy Cloud on Instagram');
-                  }}
                   aria-label="Legacy Cloud on Instagram"
                   className="w-11 h-11 rounded-full bg-white/15 backdrop-blur-md hover:bg-white/25 text-white flex items-center justify-center transition-all duration-300 ease-in-out hover:scale-105"
                 >
@@ -142,10 +129,6 @@ export default function FooterSection({ onOpenModal }: FooterSectionProps) {
                 </a>
                 <a
                   href="#footer"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onOpenModal('Connect with Legacy Cloud on Facebook');
-                  }}
                   aria-label="Legacy Cloud on Facebook"
                   className="w-11 h-11 rounded-full bg-white/15 backdrop-blur-md hover:bg-white/25 text-white flex items-center justify-center transition-all duration-300 ease-in-out hover:scale-105"
                 >
@@ -153,10 +136,6 @@ export default function FooterSection({ onOpenModal }: FooterSectionProps) {
                 </a>
                 <a
                   href="#footer"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onOpenModal('Connect with Legacy Cloud on LinkedIn');
-                  }}
                   aria-label="Legacy Cloud on LinkedIn"
                   className="w-11 h-11 rounded-full bg-white/15 backdrop-blur-md hover:bg-white/25 text-white flex items-center justify-center transition-all duration-300 ease-in-out hover:scale-105"
                 >

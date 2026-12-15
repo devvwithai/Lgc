@@ -4,24 +4,23 @@ import React from 'react';
 import Image from 'next/image';
 import { motion } from 'motion/react';
 import { Check } from 'lucide-react';
-import collaborateWoman from '@/src/assets/images/collaborate_woman_laptop_1797115315964.jpg';
 import { CollaborateOrganicBackdrop } from './OrganicShapes';
 
 const benefits = [
   {
-    title: '99.99% Uptime Promise',
+    title: '99.99% Uptime',
     description:
-      'Rock-solid data centers that keep your game worlds, bots, and sites online day and night',
+      'Our nodes stay rock-solid so your SMP, bots, and sites never randomly go down in the middle of a game night.',
   },
   {
     title: 'Free DDoS Protection',
     description:
-      'Always-on filtering blocks attacks automatically so your players and users never feel a lag spike',
+      'If someone tries to hit your server offline, our shield blocks it automatically before your players even feel a ping spike.',
   },
   {
-    title: 'Online In Seconds',
+    title: 'Online in Seconds',
     description:
-      'Spin up VPS, VDS, Minecraft, Lavalink, web hosting, or domains fast—with friendly 24/7 human help',
+      "From VPS and Minecraft to bots and domains, you're live in under a minute—with real humans around 24/7 if you need help.",
   },
 ];
 
@@ -51,19 +50,19 @@ export default function WhyCollaborateSection() {
 
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 items-stretch">
             {/* Left Content + Frosted Light Benefit Card — cleared below top-right SVG step on phones/tablets */}
-            <div className="lg:col-span-7 px-5 pb-6 pt-20 sm:px-8 sm:pb-8 sm:pt-22 lg:p-12 flex flex-col justify-center min-w-0">
+            <div className="lg:col-span-7 px-5 pb-4 pt-20 sm:px-8 sm:pb-6 sm:pt-22 lg:p-12 flex flex-col justify-center min-w-0">
               <h2 className="font-display font-bold uppercase tracking-tight leading-[1.1] text-2xl sm:text-3xl lg:text-[34px] text-white break-words">
-                WHY HOST WITH
+                WHY GAMERS &amp; DEVS
                 <br />
-                LEGACY CLOUD?
+                PICK LEGACY CLOUD?
               </h2>
 
               <p className="mt-3.5 sm:mt-4 text-[13px] sm:text-sm leading-relaxed text-white/92 max-w-[520px]">
-                Nobody wants to spend their weekend fighting lag spikes or
-                waiting days for support. Whether you&apos;re launching a
-                Minecraft server, running a VPS or VDS, hosting Discord bots on
-                Lavalink, testing AI servers, or setting up web hosting and a
-                domain—we make sure everything just works.
+                Nobody wants to waste their weekend fighting lag spikes or
+                waiting forever for support. Whether you&apos;re spinning up a
+                modded Minecraft SMP, running a VPS or VDS, hosting Discord bots
+                on Lavalink, testing AI servers, or setting up web hosting—we
+                keep it fast, simple, and headache-free.
               </p>
 
               {/* Floating Frosted White Glassmorphic Benefit Card */}
@@ -86,45 +85,16 @@ export default function WhyCollaborateSection() {
               </div>
             </div>
 
-            {/* Right Studio Portrait Column — organically feathered into the curved SVG backdrop on mobile AND desktop */}
-            <div className="lg:col-span-5 relative aspect-[4/4.1] sm:aspect-[16/11] lg:aspect-auto lg:min-h-[500px] lg:mt-[76px] overflow-hidden rounded-b-[30px] lg:rounded-bl-none lg:rounded-tr-[40px] lg:rounded-br-[40px]">
-              {/* Mobile top-edge feather mask */}
-              <div
-                className="lg:hidden relative w-full h-full"
-                style={{
-                  WebkitMaskImage:
-                    'linear-gradient(to bottom, transparent 0%, #000 18%, #000 100%)',
-                  maskImage:
-                    'linear-gradient(to bottom, transparent 0%, #000 18%, #000 100%)',
-                }}
-              >
+            {/* Right Transparent Minecraft Iron Golem Cutout — seamlessly anchored to bottom edge over purple/peach gradient */}
+            <div className="lg:col-span-5 relative flex items-end justify-center lg:justify-end pt-4 px-4 sm:px-6 lg:px-4 lg:pt-8 lg:mt-[76px] overflow-hidden rounded-b-[30px] lg:rounded-bl-none lg:rounded-tr-[40px] lg:rounded-br-[40px]">
+              <div className="relative w-full max-w-[270px] sm:max-w-[320px] lg:max-w-[410px] h-[270px] sm:h-[330px] lg:h-[445px]">
                 <Image
-                  src={collaborateWoman}
-                  alt="Legacy Cloud hosting specialist reviewing server telemetry on a laptop"
+                  src="/assets/aistudio/backgroundremove_vleclub_5a70a5ae.png"
+                  alt="Minecraft Iron Golem holding a red poppy flower"
                   fill
                   referrerPolicy="no-referrer"
-                  sizes="100vw"
-                  className="object-cover object-top"
-                />
-              </div>
-
-              {/* Desktop left-edge feather mask */}
-              <div
-                className="hidden lg:block relative w-full h-full"
-                style={{
-                  WebkitMaskImage:
-                    'linear-gradient(to right, transparent 0%, #000 18%, #000 100%)',
-                  maskImage:
-                    'linear-gradient(to right, transparent 0%, #000 18%, #000 100%)',
-                }}
-              >
-                <Image
-                  src={collaborateWoman}
-                  alt="Legacy Cloud hosting specialist reviewing server telemetry on a laptop"
-                  fill
-                  referrerPolicy="no-referrer"
-                  sizes="480px"
-                  className="object-cover object-top"
+                  sizes="(max-width: 640px) 270px, (max-width: 1024px) 320px, 410px"
+                  className="object-contain object-bottom drop-shadow-[0_18px_28px_rgba(24,10,54,0.28)]"
                 />
               </div>
             </div>

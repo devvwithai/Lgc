@@ -16,16 +16,15 @@ import {
   HeroOrganicBlobsOverlay,
 } from './OrganicShapes';
 
-interface HeroSectionProps {
-  onOpenModal: (problemText?: string) => void;
-}
-
-export default function HeroSection({ onOpenModal }: HeroSectionProps) {
+export default function HeroSection() {
   const [problem, setProblem] = useState('');
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    onOpenModal(problem.trim() || 'Help me pick the right server or domain');
+    const target = document.getElementById('services');
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth' });
+    }
     setProblem('');
   };
 
@@ -40,9 +39,10 @@ export default function HeroSection({ onOpenModal }: HeroSectionProps) {
             transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-7 flex flex-col min-w-0 w-full max-w-full"
           >
-            <h1 className="font-display font-bold uppercase tracking-[-0.025em] leading-[1.09] text-[24px] min-[375px]:text-[28px] sm:text-[42px] md:text-[50px] lg:text-[54px] xl:text-[58px] text-white break-words">
+            <h1 className="font-display font-bold uppercase tracking-[-0.025em] leading-[1.16] sm:leading-[1.09] text-[clamp(19px,5.65vw,27px)] sm:text-[42px] md:text-[50px] lg:text-[54px] xl:text-[58px] text-white break-words">
               YOUR <span className="text-[#9553FF]">SERVER.</span>
-              <br />
+              <span className="sm:hidden"> </span>
+              <br className="hidden sm:inline" />
               YOUR RULES.
               <br />
               ZERO <span className="text-[#9553FF]">LAG.</span>
