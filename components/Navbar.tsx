@@ -203,7 +203,7 @@ export default function Navbar() {
       ref={navRef}
       className="sticky top-0 z-50 w-full max-w-full px-3 sm:px-5 md:px-6 pt-3 sm:pt-4 pointer-events-none transform-gpu"
     >
-      <div className="pointer-events-auto w-full max-w-[1160px] mx-auto rounded-full bg-[#141419]/86 border border-white/[0.11] shadow-[0_10px_28px_rgba(0,0,0,0.38)] px-3.5 sm:px-5 md:px-6 h-14 sm:h-16 md:h-[68px] flex items-center justify-between gap-2 sm:gap-4 md:gap-8">
+      <div className="pointer-events-auto w-full max-w-[1160px] mx-auto rounded-2xl bg-[#141419]/86 border border-white/[0.11] shadow-[0_10px_28px_rgba(0,0,0,0.38)] px-3.5 sm:px-5 md:px-6 h-14 sm:h-16 md:h-[68px] flex items-center justify-between gap-2 sm:gap-4 md:gap-8">
         {/* Zone 1: Brand Wordmark */}
         <a
           href="#"
@@ -375,7 +375,7 @@ export default function Navbar() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:hidden pointer-events-auto mt-2.5 w-full max-w-[1160px] mx-auto overflow-hidden rounded-[24px] bg-[#141419]/95 border border-white/[0.1] shadow-[0_18px_36px_rgba(0,0,0,0.52)]"
+            className="lg:hidden pointer-events-auto mt-2.5 w-full max-w-[1160px] mx-auto overflow-hidden rounded-2xl bg-[#141419]/95 border border-white/[0.1] shadow-[0_18px_36px_rgba(0,0,0,0.52)]"
           >
             <div className="px-3.5 sm:px-5 pt-3 pb-4 flex flex-col gap-1.5 max-h-[calc(100vh-5.75rem)] overflow-y-auto">
               {navItems.map((entry, idx) => {
