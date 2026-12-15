@@ -2,9 +2,8 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
-import { motion } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 import { ArrowUpRight, ArrowDownRight } from 'lucide-react';
-import heroPortrait from '@/src/assets/images/hero_chill_dev_1797203753529.jpg';
 import {
   PaperMcWordmark,
   VirtualizorWordmark,
@@ -18,6 +17,7 @@ import {
 
 export default function HeroSection() {
   const [problem, setProblem] = useState('');
+  const prefersReducedMotion = useReducedMotion();
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -124,22 +124,33 @@ export default function HeroSection() {
                 {/* Flowing inline SVG organic purple wave blobs */}
                 <HeroOrganicBlobsOverlay />
 
-                <Image
-                  src={heroPortrait}
-                  alt="Friendly gamer and indie developer smiling with a laptop on Legacy Cloud"
-                  fill
-                  priority
-                  referrerPolicy="no-referrer"
-                  sizes="(max-width: 640px) 380px, (max-width: 1024px) 440px, 465px"
-                  className="object-cover object-top scale-[1.03] mix-blend-normal"
-                />
-
-                {/* Subtle matching SVG organic lavender ribbon glaze for seamless depth */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 opacity-25 mix-blend-soft-light"
-                >
-                  <HeroOrganicBlobsOverlay />
+                <div className="relative z-10 w-full h-full pt-2.5 pb-2.5 sm:pt-3 sm:pb-3 pl-6 sm:pl-8 pr-2 sm:pr-3">
+                  <motion.div
+                    animate={
+                      prefersReducedMotion
+                        ? undefined
+                        : {
+                            y: [3, -5, 3],
+                            rotate: [-0.7, 0.85, -0.7],
+                          }
+                    }
+                    transition={{
+                      duration: 4.8,
+                      repeat: Infinity,
+                      ease: 'easeInOut',
+                    }}
+                    className="relative w-full h-full will-change-transform"
+                  >
+                    <Image
+                      src="/assets/aistudio/astro_bot_purple.png"
+                      alt="Legacy Cloud 3D robot mascot with glowing purple visor and cape"
+                      fill
+                      priority
+                      referrerPolicy="no-referrer"
+                      sizes="(max-width: 640px) 380px, (max-width: 1024px) 440px, 465px"
+                      className="object-contain object-center drop-shadow-[0_18px_30px_rgba(32,8,78,0.42)]"
+                    />
+                  </motion.div>
                 </div>
               </HeroOrganicClipFrame>
 

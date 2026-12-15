@@ -1,67 +1,71 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import Image, { StaticImageData } from 'next/image';
+import Image from 'next/image';
 import { motion, AnimatePresence } from 'motion/react';
 import { ArrowDownRight, Users, SlidersHorizontal, X } from 'lucide-react';
-import teamBanner from '@/src/assets/images/team_office_meeting_1797115315052.jpg';
 import legacyPurpleHands from '@/src/assets/images/legacy_purple_hands_1797206350919.jpg';
-import heroPortrait from '@/src/assets/images/hero_man_laptop_1797115314640.jpg';
-import womanPortrait from '@/src/assets/images/collaborate_woman_laptop_1797115315964.jpg';
-import footerMan from '@/src/assets/images/footer_man_pointing_1797115318162.jpg';
 import { AdvantagesOrganicClipFrame } from './OrganicShapes';
 
 interface TeamMember {
   id: string;
+  letter: string;
   name: string;
+  shortRole: string;
   role: string;
-  handle: string;
   bio: string;
   focus: string[];
-  src: StaticImageData;
-  pos: string;
+  comingSoon?: boolean;
 }
 
 const teamMembers: TeamMember[] = [
   {
-    id: 'alex',
-    name: 'Alex Chen',
-    role: 'Systems Architect',
-    handle: '@alex.sys',
-    bio: 'Linux nerd and longtime Minecraft server admin who obsesses over kernel tweaks and Ryzen single-thread speed. Usually tuning bare-metal nodes with an iced coffee in hand or messing around with redstone after hours.',
-    focus: ['Ryzen Bare-Metal', 'Linux & KVM', 'Minecraft SMPs'],
-    src: heroPortrait,
-    pos: 'object-top',
+    id: 'raiyan',
+    letter: 'R',
+    name: 'Raiyan Chowdhury',
+    shortRole: 'Founder & Owner',
+    role: 'Founder & Owner',
+    bio: 'Raiyan is the founder and handles overall hosting management. He knows game server management inside out, handles networking, and is a dedicated server expert—making sure everything runs smoothly behind the scenes.',
+    focus: [
+      'Hosting Management',
+      'Game Servers',
+      'Networking',
+      'Dedicated Servers',
+    ],
   },
   {
-    id: 'sarah',
-    name: 'Sarah Lin',
-    role: 'Network & DDoS Lead',
-    handle: '@sarah.net',
-    bio: 'Keeps pings ultra-low and DDoS attacks off your servers 24/7. When she is not tuning BGP routes and L7 filtering, you will catch her clutching Valorant lobbies or modding custom mechanical keyboards.',
-    focus: ['Low-Ping Routing', 'L7 DDoS Shield', '10 Gbps Peering'],
-    src: womanPortrait,
-    pos: 'object-top',
+    id: 'susobhan',
+    letter: 'S',
+    name: 'Susobhan Baidya',
+    shortRole: 'Co-Founder & Lead Tech',
+    role: 'Co-Founder, Lead Technician & Developer',
+    bio: "Susobhan handles around 90% of our technical side. He's a Pterodactyl and game server expert, experienced with VPS management and Virtualizor, and takes care of bot management along with overall hosting development and tech support.",
+    focus: [
+      'Pterodactyl & Game Servers',
+      'VPS & Virtualizor',
+      'Bot Management',
+      'Dev & Tech Support',
+    ],
   },
   {
-    id: 'david',
-    name: 'David Park',
-    role: 'Panel & Dev Tools',
-    handle: '@dave.dev',
-    bio: 'Builds our fast, clutter-free control panel and one-click modpack installers so you spend less time fighting config files and more time playing. Huge Rust and Valheim fan who cannot stand slow dashboards.',
-    focus: ['Control Panel UX', 'Modpack Setup', 'Docker Nodes'],
-    src: footerMan,
-    pos: 'object-top',
+    id: 'coming-soon-1',
+    letter: 'C',
+    name: 'Coming Soon',
+    shortRole: 'Coming Soon',
+    role: '',
+    bio: 'New team member joining soon.',
+    focus: [],
+    comingSoon: true,
   },
   {
-    id: 'maya',
-    name: 'Maya Patel',
-    role: '24/7 Support & Ops',
-    handle: '@maya.ops',
-    bio: 'The friendly human answering your ticket at 3 AM when a sudden plugin update breaks your SMP. She runs three Discord bot communities herself and knows exactly how stressful launch night can get.',
-    focus: ['Real Human Support', 'Discord & Lavalink', 'Smooth Migrations'],
-    src: teamBanner,
-    pos: 'object-center',
+    id: 'coming-soon-2',
+    letter: 'C',
+    name: 'Coming Soon',
+    shortRole: 'Coming Soon',
+    role: '',
+    bio: 'New team member joining soon.',
+    focus: [],
+    comingSoon: true,
   },
 ];
 
@@ -103,16 +107,20 @@ export default function AdvantagesSection() {
                 {teamMembers.map((member) => (
                   <div
                     key={member.id}
-                    className="relative w-8 h-8 sm:w-10 sm:h-10 md:w-11 md:h-11 rounded-full overflow-hidden ring-2 ring-[#121214] bg-[#25252B] shadow-md transition-transform duration-300 ease-in-out hover:-translate-y-0.5"
+                    aria-label={
+                      member.comingSoon
+                        ? 'Coming Soon team member'
+                        : `${member.name} — ${member.role}`
+                    }
+                    className={`relative w-8 h-8 sm:w-10 sm:h-10 md:w-11 md:h-11 rounded-full overflow-hidden ring-2 ring-[#121214] shadow-md flex items-center justify-center select-none transition-transform duration-300 ease-in-out hover:-translate-y-0.5 ${
+                      member.comingSoon
+                        ? 'bg-gradient-to-br from-[#231D34] via-[#1B1729] to-[#14111E] border border-white/12 text-[#CBB2FF]/75'
+                        : 'bg-gradient-to-br from-[#5B29B8] via-[#2C1954] to-[#171127] border border-[#C69BFF]/35 text-white'
+                    }`}
                   >
-                    <Image
-                      src={member.src}
-                      alt={`${member.name} — ${member.role}`}
-                      fill
-                      referrerPolicy="no-referrer"
-                      sizes="44px"
-                      className={`object-cover ${member.pos}`}
-                    />
+                    <span className="font-display font-bold text-xs sm:text-sm md:text-[15px] leading-none tracking-tight">
+                      {member.letter}
+                    </span>
                   </div>
                 ))}
               </div>
@@ -149,30 +157,47 @@ export default function AdvantagesSection() {
                     key={member.id}
                     type="button"
                     onClick={() => setSelectedMember(member)}
-                    aria-label={`View profile of ${member.name}, ${member.role}`}
-                    className="group relative h-[86px] sm:h-[92px] md:h-[82px] lg:h-[96px] rounded-[16px] bg-[#161224]/45 hover:bg-[#161224]/65 border border-white/25 hover:border-white/55 p-1.5 text-left shadow-[0_10px_24px_rgba(14,8,30,0.28),inset_0_1px_0_rgba(255,255,255,0.28)] transition-[transform,border-color,background-color] duration-200 ease-out hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
+                    aria-label={
+                      member.comingSoon
+                        ? 'Coming Soon — New team member joining soon'
+                        : `View profile of ${member.name}, ${member.role}`
+                    }
+                    className="group relative h-[86px] sm:h-[92px] md:h-[82px] lg:h-[96px] rounded-[16px] bg-[#161224]/45 hover:bg-[#161224]/68 border border-white/25 hover:border-white/55 p-1.5 text-left shadow-[0_10px_24px_rgba(14,8,30,0.28),inset_0_1px_0_rgba(255,255,255,0.28)] transition-[transform,border-color,background-color] duration-200 ease-out hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
                   >
-                    <div className="relative w-full h-full rounded-[11px] overflow-hidden bg-[#1E192E]/70">
-                      <Image
-                        src={member.src}
-                        alt={`${member.name} — ${member.role}`}
-                        fill
-                        referrerPolicy="no-referrer"
-                        sizes="(max-width: 768px) 130px, 140px"
-                        className={`object-cover ${member.pos} opacity-90 group-hover:opacity-100 transition-[transform,opacity] duration-300 ease-out group-hover:scale-105`}
+                    <div
+                      className={`relative w-full h-full rounded-[11px] overflow-hidden flex items-center justify-center border ${
+                        member.comingSoon
+                          ? 'bg-gradient-to-br from-[#231B38]/88 via-[#19132A]/92 to-[#120E20]/95 border-white/12'
+                          : 'bg-gradient-to-br from-[#3D1D7A]/88 via-[#21143E]/92 to-[#140E26]/96 border-[#C89EFF]/28'
+                      }`}
+                    >
+                      {/* Subtle soft inner top-left highlight for clean glass feel */}
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/[0.11] via-transparent to-black/25"
                       />
 
-                      {/* Subtle purple tint when idle that clears on hover */}
-                      <div className="pointer-events-none absolute inset-0 bg-[#6A28E8]/18 group-hover:bg-transparent transition-colors duration-200" />
+                      {/* Centered bold letter avatar */}
+                      <span
+                        className={`relative z-10 font-display font-bold text-2xl sm:text-[26px] md:text-2xl lg:text-[28px] leading-none select-none transition-transform duration-200 ease-out -translate-y-2 md:translate-y-0 md:group-hover:-translate-y-2 md:group-hover:scale-95 ${
+                          member.comingSoon
+                            ? 'text-[#DFC4FF]/80'
+                            : 'text-white drop-shadow-[0_2px_10px_rgba(149,83,255,0.45)]'
+                        }`}
+                      >
+                        {member.letter}
+                      </span>
 
-                      {/* Smooth hover overlay revealing name & role (always visible subtly on touch devices) */}
-                      <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0E0B18]/95 via-[#0E0B18]/78 to-transparent px-2 pb-1.5 pt-5 opacity-100 md:opacity-0 md:translate-y-1.5 md:group-hover:opacity-100 md:group-hover:translate-y-0 md:group-focus-visible:opacity-100 md:group-focus-visible:translate-y-0 transition-[opacity,transform] duration-200 ease-out">
-                        <div className="font-display font-bold text-[10.5px] lg:text-[11px] leading-tight text-white truncate">
+                      {/* Smooth hover overlay revealing name (or Coming Soon for C boxes) */}
+                      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-[#0D0A17]/95 via-[#0D0A17]/80 to-transparent px-2 pb-1.5 pt-4 opacity-100 md:opacity-0 md:translate-y-1.5 md:group-hover:opacity-100 md:group-hover:translate-y-0 md:group-focus-visible:opacity-100 md:group-focus-visible:translate-y-0 transition-[opacity,transform] duration-200 ease-out text-center">
+                        <div className="font-display font-bold text-[10px] lg:text-[11px] leading-tight text-white truncate">
                           {member.name}
                         </div>
-                        <div className="text-[8.5px] lg:text-[9.5px] leading-tight text-[#DFC4FF] truncate">
-                          {member.role}
-                        </div>
+                        {!member.comingSoon && (
+                          <div className="text-[8.5px] lg:text-[9px] leading-tight text-[#DFC4FF] truncate">
+                            {member.shortRole}
+                          </div>
+                        )}
                       </div>
                     </div>
                   </button>
@@ -275,31 +300,35 @@ export default function AdvantagesSection() {
               {/* Profile Content */}
               <div className="px-6 pb-6 -mt-11 relative">
                 <div className="flex items-end gap-4">
-                  <div className="relative w-20 h-20 rounded-[18px] overflow-hidden ring-4 ring-[#16161C] bg-[#22222B] shadow-lg shrink-0">
-                    <Image
-                      src={selectedMember.src}
-                      alt={selectedMember.name}
-                      fill
-                      referrerPolicy="no-referrer"
-                      sizes="80px"
-                      className={`object-cover ${selectedMember.pos}`}
-                    />
+                  <div
+                    className={`relative w-20 h-20 rounded-[18px] overflow-hidden ring-4 ring-[#16161C] shadow-lg shrink-0 flex items-center justify-center border ${
+                      selectedMember.comingSoon
+                        ? 'bg-gradient-to-br from-[#261F3B] via-[#1B162C] to-[#13101F] border-white/15'
+                        : 'bg-gradient-to-br from-[#642CD0] via-[#2D1859] to-[#161028] border-[#C9A0FF]/35'
+                    }`}
+                  >
+                    <span
+                      className={`font-display font-bold text-3xl leading-none select-none ${
+                        selectedMember.comingSoon
+                          ? 'text-[#DFC4FF]/85'
+                          : 'text-white'
+                      }`}
+                    >
+                      {selectedMember.letter}
+                    </span>
                   </div>
                   <div className="min-w-0 pb-0.5">
                     <h3
                       id="team-modal-name"
-                      className="font-display font-bold text-xl text-white leading-tight truncate"
+                      className="font-display font-bold text-xl text-white leading-tight"
                     >
                       {selectedMember.name}
                     </h3>
-                    <div className="mt-0.5 flex items-center gap-2 flex-wrap">
-                      <span className="text-xs font-semibold text-[#B987FF]">
+                    {selectedMember.role && (
+                      <p className="mt-1 text-xs font-semibold text-[#B987FF] leading-snug">
                         {selectedMember.role}
-                      </span>
-                      <span className="text-[11px] font-mono text-white/45">
-                        {selectedMember.handle}
-                      </span>
-                    </div>
+                      </p>
+                    )}
                   </div>
                 </div>
 
@@ -307,16 +336,18 @@ export default function AdvantagesSection() {
                   {selectedMember.bio}
                 </p>
 
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {selectedMember.focus.map((item) => (
-                    <span
-                      key={item}
-                      className="rounded-lg bg-white/[0.06] border border-white/[0.09] px-2.5 py-1 text-[11px] font-medium text-white/80"
-                    >
-                      {item}
-                    </span>
-                  ))}
-                </div>
+                {selectedMember.focus.length > 0 && (
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {selectedMember.focus.map((item) => (
+                      <span
+                        key={item}
+                        className="rounded-lg bg-white/[0.06] border border-white/[0.09] px-2.5 py-1 text-[11px] font-medium text-white/80"
+                      >
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+                )}
 
                 <div className="mt-5 pt-4 border-t border-white/[0.08] flex justify-end">
                   <button

@@ -15,76 +15,76 @@ const leftFaqs: FaqItem[] = [
     id: 'uptime',
     question: 'Will my server actually stay online?',
     answer:
-      'Yep! We back every VPS, VDS, Dedicated Server, Game Server, and Bot Hosting plan with a 99.99% uptime promise. Our machines sit in top-tier data centers with backup power and fast multi-route networks so your world or app stays live.',
+      "We run all VPS, VDS, Dedicated, Game, and Bot servers on a 99.99% uptime setup. Good data centers, backup power, and multi-route networks so your server doesn't drop randomly.",
   },
   {
     id: 'ddos',
-    question: 'Is DDoS protection included for free?',
+    question: 'Is DDoS protection really free?',
     answer:
-      'Yes—every single server comes with always-on DDoS protection at zero extra cost. It filters out both huge network floods and game-specific attacks automatically without messing up your ping.',
+      'Yes. Every server gets always-on DDoS filtering at no extra cost. It blocks large network floods and game-specific attacks automatically without adding ping spikes.',
   },
   {
     id: 'setup-time',
-    question: 'How long does setup take after I order?',
+    question: 'How fast do I get my server after ordering?',
     answer:
-      'VPS Hosting, Game Servers, Bot Hosting, Web Hosting, and Domains go live automatically in about 60 seconds. Custom bare-metal Dedicated and AI Servers are usually ready within 1 to 4 hours.',
+      'VPS, VDS, Game Servers, Bot Hosting, Web Hosting, and Domains usually deploy automatically in under 60 seconds. Bare-metal Dedicated and AI GPU servers take about 1 to 4 hours to set up.',
   },
   {
     id: 'domains',
-    question: 'Can I grab a domain and set up DNS here too?',
+    question: 'Can I register a domain and manage DNS here?',
     answer:
-      'For sure! You can register a brand-new domain or transfer one you already own right inside your Legacy Cloud dashboard—complete with free SSL certificates and fast DNS management.',
+      'Yeah, you can buy a new domain or transfer an existing one directly from the dashboard, with free SSL and fast DNS controls.',
   },
   {
     id: 'minecraft-lavalink',
     question: 'Do you support Minecraft, FiveM, and Lavalink?',
     answer:
-      '100%! Our Game Servers have 1-click installers for Minecraft (Paper, Forge, Fabric, Purpur), FiveM, and Rust. And our Bot Hosting supports 24/7 Lavalink music nodes along with Node.js, Python, and Java.',
+      'Yes. Game servers have one-click installers for PaperMC, Forge, Fabric, Purpur, FiveM, and Rust. Bot hosting supports 24/7 Lavalink nodes plus Node.js, Python, and Java.',
   },
   {
     id: 'vps-vs-vds',
-    question: "What's the difference between VPS, VDS, and Dedicated?",
+    question: 'What is the actual difference between VPS, VDS, and Dedicated?',
     answer:
-      'A VPS is great for everyday apps, bots, and sites on fast shared CPUs. A VDS gives you your own dedicated CPU threads for steady speed, and a Dedicated Server hands you the whole physical machine.',
+      'VPS shares CPU cores and is great for smaller apps, bots, and sites. VDS gives you dedicated CPU threads so performance stays steady. Dedicated gives you the entire physical server to yourself.',
   },
 ];
 
 const rightFaqs: FaqItem[] = [
   {
-    id: 'upgrades',
-    question: 'Can I upgrade my RAM or storage later?',
+    id: 'discord-boosts',
+    question: 'Do you give free servers for Discord boosts?',
     answer:
-      'Anytime! You can bump up your RAM, CPU, or NVMe storage straight from your panel in a few clicks—no wiping your world, no losing files, and barely any downtime.',
+      'Yes—if you boost our Discord server, you can claim a free 6GB server with full features and support. Just open a ticket or check the Discord rewards channel after boosting.',
+  },
+  {
+    id: 'upgrades',
+    question: 'Can I upgrade RAM, CPU, or storage later?',
+    answer:
+      'Yes, anytime from your dashboard. You can bump up RAM, CPU, or NVMe storage in a few clicks without wiping your files or losing your server data.',
   },
   {
     id: 'ai-servers',
     question: 'Do you have GPU servers for AI projects?',
     answer:
-      'Yes! We offer dedicated GPU AI servers loaded with high-VRAM cards, fast NVMe drives, and ready-to-go CUDA setups—great for running LLMs, image models, or training runs.',
+      'Yes, we offer dedicated GPU AI servers with high-VRAM cards, NVMe drives, and CUDA-ready setups for running LLMs, image models, or training workloads.',
   },
   {
     id: 'locations',
     question: 'Where are your server locations?',
     answer:
-      'We have low-ping locations across North America, Europe, and Asia-Pacific so your friends, players, and visitors always connect to a server close to them.',
+      'We have nodes across North America, Europe, and Asia-Pacific so you can pick the closest location for low ping to your players and users.',
   },
   {
-    id: 'backups',
-    question: 'Are backups included in case something breaks?',
+    id: 'backups-migrations',
+    question: 'Are backups included and how do migrations work?',
     answer:
-      'Yep! Game Servers, Bot Hosting, Web Hosting, and VPS plans all let you schedule automatic backups and roll back in one click if a bad plugin or update breaks things.',
-  },
-  {
-    id: 'migrations',
-    question: 'Can you help move my server from another host?',
-    answer:
-      'Happy to! Just open a ticket or hop in our Discord, and our team will help move your Minecraft world, Discord bot, website, or VPS over to Legacy Cloud with almost zero downtime.',
+      "Automated backups are available on Game, Bot, Web, and VPS plans with one-click restore. Moving from another host? Open a ticket or ping us on Discord and we'll migrate your world, bot, or site with almost zero downtime.",
   },
   {
     id: 'support',
-    question: 'How fast can I get help if I run into an issue?',
+    question: 'How fast is support if something breaks?',
     answer:
-      'Our team is around 24/7 on live tickets and Discord. You will always talk to a real human who knows hosting inside and out—never a frustrating bot loop.',
+      'Our team is active 24/7 on tickets and Discord. You talk directly to real people who actually use and manage servers—no endless bot loops.',
   },
 ];
 

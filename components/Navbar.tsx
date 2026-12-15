@@ -201,9 +201,9 @@ export default function Navbar() {
   return (
     <header
       ref={navRef}
-      className="sticky top-0 z-50 w-full max-w-full bg-[#121214] border-b border-white/[0.07] transform-gpu"
+      className="sticky top-0 z-50 w-full max-w-full px-3 sm:px-5 md:px-6 pt-3 sm:pt-4 pointer-events-none transform-gpu"
     >
-      <div className="w-full max-w-[1200px] mx-auto px-4 sm:px-6 md:px-8 h-16 md:h-20 flex items-center justify-between gap-2 sm:gap-4 md:gap-8">
+      <div className="pointer-events-auto w-full max-w-[1160px] mx-auto rounded-full bg-[#141419]/86 border border-white/[0.11] shadow-[0_10px_28px_rgba(0,0,0,0.38)] px-3.5 sm:px-5 md:px-6 h-14 sm:h-16 md:h-[68px] flex items-center justify-between gap-2 sm:gap-4 md:gap-8">
         {/* Zone 1: Brand Wordmark */}
         <a
           href="#"
@@ -285,11 +285,11 @@ export default function Navbar() {
                       transition={{ duration: 0.14, ease: [0.16, 1, 0.3, 1] }}
                       onMouseEnter={() => handleOpenMenu(entry.label)}
                       onMouseLeave={handleScheduleClose}
-                      className={`absolute top-full pt-2.5 z-50 ${
+                      className={`absolute top-full pt-3.5 z-50 ${
                         entry.align === 'right' ? 'right-0' : 'left-0'
                       }`}
                     >
-                      <div className="w-72 rounded-2xl bg-[#1A1A1E] border border-white/[0.09] p-2 shadow-[0_14px_34px_rgba(0,0,0,0.42)]">
+                      <div className="w-72 rounded-2xl bg-[#16161C]/95 border border-white/[0.1] p-2 shadow-[0_14px_34px_rgba(0,0,0,0.48)]">
                         {navDropdowns[entry.label].map((sub) => (
                           <a
                             key={sub.label}
@@ -367,7 +367,7 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Full-Width Solid Dark Accordion Navigation Drawer (zero blur for zero scroll lag) */}
+      {/* Floating Rounded Mobile Accordion Navigation Drawer (zero blur for zero scroll lag) */}
       <AnimatePresence initial={false}>
         {mobileOpen && (
           <motion.div
@@ -375,9 +375,9 @@ export default function Navbar() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:hidden overflow-hidden bg-[#131317] border-b border-white/[0.08] shadow-[0_18px_36px_rgba(0,0,0,0.48)]"
+            className="lg:hidden pointer-events-auto mt-2.5 w-full max-w-[1160px] mx-auto overflow-hidden rounded-[24px] bg-[#141419]/95 border border-white/[0.1] shadow-[0_18px_36px_rgba(0,0,0,0.52)]"
           >
-            <div className="px-4 sm:px-6 pt-3 pb-5 flex flex-col gap-1.5 max-h-[calc(100vh-4.25rem)] overflow-y-auto">
+            <div className="px-3.5 sm:px-5 pt-3 pb-4 flex flex-col gap-1.5 max-h-[calc(100vh-5.75rem)] overflow-y-auto">
               {navItems.map((entry, idx) => {
                 if (entry.type === 'link') {
                   return (
