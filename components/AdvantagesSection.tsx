@@ -34,20 +34,6 @@ const teamMembers: TeamMember[] = [
     ],
   },
   {
-    id: 'susobhan',
-    letter: 'S',
-    name: 'Susobhan Baidya',
-    shortRole: 'Co-Founder & Lead Tech',
-    role: 'Co-Founder, Lead Technician & Developer',
-    bio: "Susobhan handles around 90% of our technical side. He's a Pterodactyl and game server expert, experienced with VPS management and Virtualizor, and takes care of bot management along with overall hosting development and tech support.",
-    focus: [
-      'Pterodactyl & Game Servers',
-      'VPS & Virtualizor',
-      'Bot Management',
-      'Dev & Tech Support',
-    ],
-  },
-  {
     id: 'coming-soon-1',
     letter: 'C',
     name: 'Coming Soon',
@@ -59,6 +45,16 @@ const teamMembers: TeamMember[] = [
   },
   {
     id: 'coming-soon-2',
+    letter: 'C',
+    name: 'Coming Soon',
+    shortRole: 'Coming Soon',
+    role: '',
+    bio: 'New team member joining soon.',
+    focus: [],
+    comingSoon: true,
+  },
+  {
+    id: 'coming-soon-3',
     letter: 'C',
     name: 'Coming Soon',
     shortRole: 'Coming Soon',
